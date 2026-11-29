@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "configurationFiles": [
+    "agent-setup-app/AGENTS.md",
+    "agent-setup-app/CLAUDE.md",
+    "agent-setup-app/docs/agent-setup.md",
+    "agent-setup-app/docs/agents/issue-tracker.md",
+    "agent-setup-app/docs/agents/domain.md",
+    "agent-setup-app/tools/capture-command.mjs",
+    "agent-setup-app/tools/render-transcript.mjs"
+  ],
+  "skills": [
+    {
+      "name": "grill-with-docs",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/grill-with-docs",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/grill-with-docs",
+      "entry": "agent-setup-app/.claude/skills/grill-with-docs/SKILL.md",
+      "capabilities": [
+        "requirements"
+      ],
+      "dependsOn": [
+        "grilling",
+        "domain-modeling"
+      ],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/grill-with-docs/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/grill-with-docs/SKILL.md",
+          "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/grill-with-docs/agents/openai.yaml",
+          "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+        }
+      ]
+    },
+    {
+      "name": "grilling",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/productivity/grilling",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/grilling",
+      "entry": "agent-setup-app/.claude/skills/grilling/SKILL.md",
+      "capabilities": [],
+      "dependsOn": [],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/grilling/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/grilling/SKILL.md",
+          "sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/grilling/agents/openai.yaml",
+          "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+        }
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/domain-modeling",
+      "entry": "agent-setup-app/.claude/skills/domain-modeling/SKILL.md",
+      "capabilities": [],
+      "dependsOn": [],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/domain-modeling/ADR-FORMAT.md",
+          "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/domain-modeling/GLOSSARY-FORMAT.md",
+          "sha256": "c47981e9c51c558c1f6a6ba342c1b81e90eafd5447ed776255d17b56a4ad6e8c"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/domain-modeling/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/domain-modeling/SKILL.md",
+          "sha256": "b2252b42dbbc27ab8a3a3144104d6211793e36fc8ab6b4853d609884ad4effc6"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/domain-modeling/agents/openai.yaml",
+          "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+        }
+      ]
+    },
+    {
+      "name": "research",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/research",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/research",
+      "entry": "agent-setup-app/.claude/skills/research/SKILL.md",
+      "capabilities": [
+        "research"
+      ],
+      "dependsOn": [],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/research/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/research/SKILL.md",
+          "sha256": "6bfd345a94ae792df5ec0ed569f16e2d408d7a659835f7d80993f8aafc7f6728"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/research/agents/openai.yaml",
+          "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+        }
+      ]
+    },
+    {
+      "name": "tdd",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/tdd",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/tdd",
+      "entry": "agent-setup-app/.claude/skills/tdd/SKILL.md",
+      "capabilities": [
+        "tdd"
+      ],
+      "dependsOn": [
+        "codebase-design"
+      ],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/tdd/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/tdd/SKILL.md",
+          "sha256": "4ad33d5aa9a7fde57b397d040027ca920458c16ff93e2fcf6034110a675626ac"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/tdd/agents/openai.yaml",
+          "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/tdd/mocking.md",
+          "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/tdd/tests.md",
+          "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+        }
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/codebase-design",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/codebase-design",
+      "entry": "agent-setup-app/.claude/skills/codebase-design/SKILL.md",
+      "capabilities": [],
+      "dependsOn": [],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/codebase-design/DEEPENING.md",
+          "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/codebase-design/DESIGN-IT-TWICE.md",
+          "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/codebase-design/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/codebase-design/SKILL.md",
+          "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/codebase-design/agents/openai.yaml",
+          "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+        }
+      ]
+    },
+    {
+      "name": "code-review",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/code-review",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/code-review",
+      "entry": "agent-setup-app/.claude/skills/code-review/SKILL.md",
+      "capabilities": [
+        "review"
+      ],
+      "dependsOn": [
+        "setup-matt-pocock-skills"
+      ],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/code-review/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/code-review/SKILL.md",
+          "sha256": "55faf7661f8c8cb6d94e3157dcb1e7874a9e4c3eed8a9dd6acce795c5e2e0739"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/code-review/agents/openai.yaml",
+          "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+        }
+      ]
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "source": "https://github.com/mattpocock/skills/tree/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/setup-matt-pocock-skills",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "root": "agent-setup-app/.claude/skills/setup-matt-pocock-skills",
+      "entry": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/SKILL.md",
+      "capabilities": [],
+      "dependsOn": [],
+      "files": [
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/SKILL.md",
+          "sha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/agents/openai.yaml",
+          "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/domain.md",
+          "sha256": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+          "sha256": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+          "sha256": "947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+          "sha256": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e"
+        },
+        {
+          "path": "agent-setup-app/.claude/skills/setup-matt-pocock-skills/triage-labels.md",
+          "sha256": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+        }
+      ]
+    }
+  ]
+}
