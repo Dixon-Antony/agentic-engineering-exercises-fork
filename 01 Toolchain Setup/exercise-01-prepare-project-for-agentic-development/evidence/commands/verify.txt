@@ -1,0 +1,111 @@
+Command: npm run evidence:verify
+Repository commit: 224876b2c38c4acb69782fbf22bc356b005f7367
+Started at: 2026-11-29T18:45:35.228Z
+Finished at: 2026-11-29T18:45:55.627Z
+Duration ms: 20399
+
+STDOUT
+
+> agent-setup-app@0.1.0 evidence:verify
+> npm run agent:check && npm run verify:implementation && node ./scripts/verify-follow-up.mjs content
+
+
+> agent-setup-app@0.1.0 agent:check
+> npm run test:integrity && npm run test:starter && npm run lint && npm run test && npm run format && npm run typecheck && npm run build
+
+
+> agent-setup-app@0.1.0 test:integrity
+> node ../../../scripts/verify-protected-inputs.mjs ./challenge-integrity.json
+
+Verified 39 protected challenge inputs.
+
+> agent-setup-app@0.1.0 test:starter
+> node ./scripts/agent-check.mjs
+
+agent-check passed for Prepare a Project for Agentic Development
+
+> agent-setup-app@0.1.0 lint
+> node ./scripts/lint-check.mjs
+
+lint-check passed
+
+> agent-setup-app@0.1.0 test
+> npm run test:behavior
+
+
+> agent-setup-app@0.1.0 test:behavior
+> node --test --test-reporter=tap ./tests/routing.test.mjs
+
+TAP version 13
+# Subtest: revenue risk at the configured boundary retains the named owner
+ok 1 - revenue risk at the configured boundary retains the named owner
+  ---
+  duration_ms: 0.8065
+  type: 'test'
+  ...
+# Subtest: stale restricted cases require owner approval at the time boundary
+ok 2 - stale restricted cases require owner approval at the time boundary
+  ---
+  duration_ms: 0.2992
+  type: 'test'
+  ...
+# Subtest: ordinary cases without an owner use the configured default
+ok 3 - ordinary cases without an owner use the configured default
+  ---
+  duration_ms: 0.2397
+  type: 'test'
+  ...
+# Subtest: low severity self-serve cases use the lifecycle queue
+ok 4 - low severity self-serve cases use the lifecycle queue
+  ---
+  duration_ms: 0.2036
+  type: 'test'
+  ...
+# Subtest: triage ordering preserves the caller's array
+ok 5 - triage ordering preserves the caller's array
+  ---
+  duration_ms: 1.2547
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 975.9984
+
+> agent-setup-app@0.1.0 format
+> node ./scripts/format-check.mjs
+
+format-check passed
+
+> agent-setup-app@0.1.0 typecheck
+> node ./node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false
+
+
+> agent-setup-app@0.1.0 build
+> node ../../../scripts/run-vite-build.mjs
+
+[36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-lc3pCq/dist/[22m[32mindex.html                 [39m[1m[2m  0.42 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-lc3pCq/dist/[22m[35massets/index-BA_JkmbT.css  [39m[1m[2m  1.44 kB[22m[1m[22m[2m │ gzip:  0.68 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-lc3pCq/dist/[22m[36massets/index-cwsXPtzu.js   [39m[1m[2m196.70 kB[22m[1m[22m[2m │ gzip: 61.98 kB[22m
+[32m✓ built in 1.23s[39m
+
+> agent-setup-app@0.1.0 verify:implementation
+> node ./scripts/verify-implementation.mjs
+
+Verified setup: 8 skills and 42 portable files. Runtime use requires readiness evidence.
+PASS submitted artifacts, source citations, evidence snapshot, and required checks. Semantic accuracy also requires reviewer assessment.
+
+STDERR
+
+
+exit code: 0
