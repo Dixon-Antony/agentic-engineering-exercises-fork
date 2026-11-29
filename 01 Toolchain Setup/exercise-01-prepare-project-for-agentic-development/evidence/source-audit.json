@@ -1,0 +1,614 @@
+{
+  "claims": [
+    {
+      "id": "cmd-agent-check",
+      "topic": "commands",
+      "status": "supported",
+      "reason": "AGENTS.md names agent:check as the normal check; package.json defines it as integrity, starter, lint, test, format, typecheck and build, and the support notes direct developers to run it.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 12,
+        "excerpt": "- `npm run agent:check`: the normal repository check. It runs integrity, starter, lint, behaviour tests, format, typecheck and a temporary build."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/package.json",
+          "line": 23,
+          "excerpt": "    \"agent:check\": \"npm run test:integrity && npm run test:starter && npm run lint && npm run test && npm run format && npm run typecheck && npm run build\","
+        },
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 5,
+          "excerpt": "Run `npm run agent:check` while developing. Run `npm run test:behavior` for the existing routing assertions, and `npm run verify:exercise` for the final exercise check before opening a PR. Run these commands inside this application directory."
+        }
+      ]
+    },
+    {
+      "id": "cmd-test-behavior",
+      "topic": "commands",
+      "status": "supported",
+      "reason": "package.json runs node --test with the TAP reporter against tests/routing.test.mjs, which matches the AGENTS.md description of test:behavior.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 13,
+        "excerpt": "- `npm run test:behavior`: the existing routing assertions in `tests/routing.test.mjs`. The TAP output comes from `node --test`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/package.json",
+          "line": 13,
+          "excerpt": "    \"test:behavior\": \"node --test --test-reporter=tap ./tests/routing.test.mjs\","
+        }
+      ]
+    },
+    {
+      "id": "cmd-node-range",
+      "topic": "commands",
+      "status": "supported",
+      "reason": "The Node.js range in AGENTS.md is copied from the engines field in package.json.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 8,
+        "excerpt": "- Node.js `>=22.12.0 <25` (see `package.json` `engines`). Install with `npm ci`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/package.json",
+          "line": 30,
+          "excerpt": "    \"node\": \">=22.12.0 <25\""
+        }
+      ]
+    },
+    {
+      "id": "cmd-setup-review",
+      "topic": "commands",
+      "status": "supported",
+      "reason": "package.json maps setup:review to scripts/setup-review.mjs, which prints the temporary review repository used by the review scenario.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 15,
+        "excerpt": "- `npm run setup:review`: prints a temporary Git repository holding the supplied review change. It isn't a verification step."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/package.json",
+          "line": 15,
+          "excerpt": "    \"setup:review\": \"node ./scripts/setup-review.mjs\","
+        }
+      ]
+    },
+    {
+      "id": "cmd-verify-exercise",
+      "topic": "commands",
+      "status": "supported",
+      "reason": "Both the support notes and package.json identify verify:exercise as the final exercise check.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 16,
+        "excerpt": "- `npm run verify:exercise`: the final exercise check before a PR."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/package.json",
+          "line": 27,
+          "excerpt": "    \"verify:exercise\": \"node ../../../scripts/run-clean-verification.mjs\""
+        },
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 5,
+          "excerpt": "Run `npm run agent:check` while developing. Run `npm run test:behavior` for the existing routing assertions, and `npm run verify:exercise` for the final exercise check before opening a PR. Run these commands inside this application directory."
+        }
+      ]
+    },
+    {
+      "id": "bound-work-dir",
+      "topic": "boundaries",
+      "status": "supported",
+      "reason": "The support notes require running the commands inside the application directory, which is the AGENTS.md launch rule.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 7,
+        "excerpt": "- Launch the agent and run every command inside `agent-setup-app/`, not the repository root."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 5,
+          "excerpt": "Run `npm run agent:check` while developing. Run `npm run test:behavior` for the existing routing assertions, and `npm run verify:exercise` for the final exercise check before opening a PR. Run these commands inside this application directory."
+        }
+      ]
+    },
+    {
+      "id": "bound-fixed-inputs",
+      "topic": "boundaries",
+      "status": "supported",
+      "reason": "The support notes declare application code, sample data and supplied tests to be fixed inputs and ask for defects to be recorded in evidence. AGENTS.md repeats this and extends it to the protected exercise files.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 30,
+        "excerpt": "- Application code, sample data, supplied tests, `fixtures/`, `scripts/`, the contracts (`*-contract.json`, `challenge-integrity.json`), `package.json` and the challenge docs are fixed inputs. Don't edit them. Record suspected defects or missing coverage in evidence reports."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 9,
+          "excerpt": "For this preparation exercise, application code, sample data, and supplied tests are fixed inputs. Record suspected defects or missing coverage in the readiness evidence. A future feature request needs its own clarified acceptance criteria; the current UI text does not supply those criteria automatically."
+        }
+      ]
+    },
+    {
+      "id": "bound-pattern-limit",
+      "topic": "boundaries",
+      "status": "supported",
+      "reason": "sortCasesForTriage calls getRoutingHint with the module-private defaultPolicyMirror and not with a caller-supplied policy. The notes warn that existing patterns can have limitations.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 33,
+        "excerpt": "- Existing patterns can have limitations. Check what the code does before you treat it as a rule. For example, `sortCasesForTriage` ranks with a private `defaultPolicyMirror` rather than the policy passed to `getRoutingHint`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/services/caseRouter.ts",
+          "line": 41,
+          "excerpt": "    const firstRisk = getRoutingHint(first, defaultPolicyMirror).riskScore;"
+        },
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 7,
+          "excerpt": "The component owns display state. Routing and ownership decisions live in `src/services/caseRouter.ts`; example cases and the configured policy live in `src/data/cases.ts`. Existing implementation patterns can have limitations. Verify what the code does before turning an observation into a working rule."
+        }
+      ]
+    },
+    {
+      "id": "bound-source-map",
+      "topic": "boundaries",
+      "status": "supported",
+      "reason": "The support notes place routing and ownership decisions in caseRouter.ts and data and policy in cases.ts, which matches the AGENTS.md source map.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 21,
+        "excerpt": "- `src/services/caseRouter.ts`: routing and ownership rules (`getRoutingHint`), risk score, triage ordering (`sortCasesForTriage`) and `describePolicy`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 7,
+          "excerpt": "The component owns display state. Routing and ownership decisions live in `src/services/caseRouter.ts`; example cases and the configured policy live in `src/data/cases.ts`. Existing implementation patterns can have limitations. Verify what the code does before turning an observation into a working rule."
+        }
+      ]
+    },
+    {
+      "id": "bound-new-feature",
+      "topic": "boundaries",
+      "status": "supported",
+      "reason": "The support notes say a future request needs its own acceptance criteria and that the UI text doesn't supply them. AGENTS.md encodes the same rule.",
+      "artifact": {
+        "path": "agent-setup-app/AGENTS.md",
+        "line": 37,
+        "excerpt": "- Product meaning belongs to the product owner. The current routing policy shows existing behaviour. It doesn't settle what a new request means, and neither does the UI text."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 9,
+          "excerpt": "For this preparation exercise, application code, sample data, and supplied tests are fixed inputs. Record suspected defects or missing coverage in the readiness evidence. A future feature request needs its own clarified acceptance criteria; the current UI text does not supply those criteria automatically."
+        }
+      ]
+    },
+    {
+      "id": "req-statuses",
+      "topic": "requirements",
+      "status": "supported",
+      "reason": "types.ts line 1 defines exactly the four statuses listed. None of them is a closed or resolved status.",
+      "artifact": {
+        "path": "evidence/requirements.md",
+        "line": 11,
+        "excerpt": "- `src/types.ts:1`: case statuses are `new`, `triaged`, `waiting` and `blocked`. There is no closed or resolved status."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/types.ts",
+          "line": 1,
+          "excerpt": "export type CaseStatus = \"new\" | \"triaged\" | \"waiting\" | \"blocked\";"
+        }
+      ]
+    },
+    {
+      "id": "req-stale-signal",
+      "topic": "requirements",
+      "status": "supported",
+      "reason": "getRoutingHint computes stale as lastActivityHours >= staleAfterHours, the second of the three signals in the report.",
+      "artifact": {
+        "path": "evidence/requirements.md",
+        "line": 20,
+        "excerpt": "  - `stale`: `lastActivityHours >= staleAfterHours`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/services/caseRouter.ts",
+          "line": 12,
+          "excerpt": "  const stale = item.lastActivityHours >= policy.staleAfterHours;"
+        }
+      ]
+    },
+    {
+      "id": "req-existing-order",
+      "topic": "requirements",
+      "status": "supported",
+      "reason": "App.tsx sorts the filtered cases with sortCasesForTriage before rendering, so risk ordering already applies inside any status filter.",
+      "artifact": {
+        "path": "evidence/requirements.md",
+        "line": 45,
+        "excerpt": "- `src/App.tsx:12-14`: visible cases are always sorted with `sortCasesForTriage`. So highest-risk-first ordering already exists within any filter."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 12,
+          "excerpt": "    return sortCasesForTriage(filtered).map((item) => ({"
+        }
+      ]
+    },
+    {
+      "id": "req-no-next-action",
+      "topic": "requirements",
+      "status": "supported",
+      "reason": "SupportCase has an ownerTeam but no field that records who holds the next action. That is why candidate D3 would need new data.",
+      "artifact": {
+        "path": "evidence/requirements.md",
+        "line": 13,
+        "excerpt": "- `src/types.ts:7-18`: `SupportCase` carries `segment`, `severity`, `status`, `ownerTeam`, `lastActivityHours`, `revenueRiskUsd` and `tags`. No field records who holds the next action."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/types.ts",
+          "line": 7,
+          "excerpt": "export interface SupportCase {\n  id: string;\n  customer: string;\n  segment: CustomerSegment;\n  severity: Severity;\n  status: CaseStatus;\n  ownerTeam: string;\n  lastActivityHours: number;\n  revenueRiskUsd: number;\n  tags: string[];\n  summary: string;\n}"
+        }
+      ]
+    },
+    {
+      "id": "req-meaning-open",
+      "topic": "requirements",
+      "status": "unresolved",
+      "reason": "No supplied source defines Needs Attention. The notes say a new request needs its own acceptance criteria, so the meaning stays an open product decision.",
+      "artifact": {
+        "path": "evidence/requirements.md",
+        "line": 98,
+        "excerpt": "**D1: Meaning of \"Needs Attention\" (from Q2)**"
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/docs/support-notes.md",
+          "line": 9,
+          "excerpt": "For this preparation exercise, application code, sample data, and supplied tests are fixed inputs. Record suspected defects or missing coverage in the readiness evidence. A future feature request needs its own clarified acceptance criteria; the current UI text does not supply those criteria automatically."
+        }
+      ]
+    },
+    {
+      "id": "res-derived-count",
+      "topic": "research",
+      "status": "supported",
+      "reason": "App.tsx renders the count from visibleCases.length, the same array the cards render. It isn't a separate state value.",
+      "artifact": {
+        "path": "evidence/research.md",
+        "line": 39,
+        "excerpt": "- `src/App.tsx:27`: count rendered as `visibleCases.length`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 27,
+          "excerpt": "          <span>{visibleCases.length}</span>"
+        },
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 46,
+          "excerpt": "        {visibleCases.map(({ item, hint }) => ("
+        }
+      ]
+    },
+    {
+      "id": "res-only-state",
+      "topic": "research",
+      "status": "supported",
+      "reason": "The component declares exactly one useState, for the status filter.",
+      "artifact": {
+        "path": "evidence/research.md",
+        "line": 37,
+        "excerpt": "- `src/App.tsx:9`: `status` filter state (the only state)."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 9,
+          "excerpt": "  const [status, setStatus] = useState<CaseStatus | \"all\">(\"all\");"
+        }
+      ]
+    },
+    {
+      "id": "res-deps",
+      "topic": "research",
+      "status": "supported",
+      "reason": "useMemo lists only [status]. The other inputs are module-level imports, not reactive values.",
+      "artifact": {
+        "path": "evidence/research.md",
+        "line": 38,
+        "excerpt": "- `src/App.tsx:10-16`: `visibleCases` derived with `useMemo` (filter, `sortCasesForTriage`, `getRoutingHint`), deps `[status]` at line 16."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 16,
+          "excerpt": "  }, [status]);"
+        },
+        {
+          "path": "agent-setup-app/src/App.tsx",
+          "line": 2,
+          "excerpt": "import { sampleCases, queuePolicy } from \"./data/cases\";"
+        }
+      ]
+    },
+    {
+      "id": "res-pure-sort",
+      "topic": "research",
+      "status": "supported",
+      "reason": "sortCasesForTriage spreads the input into a new array before sorting, so the memoized callback doesn't mutate sampleCases.",
+      "artifact": {
+        "path": "evidence/research.md",
+        "line": 43,
+        "excerpt": "- `src/services/caseRouter.ts:39-42`: `sortCasesForTriage` copies the input (`[...items].sort`) and ranks with `defaultPolicyMirror`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/services/caseRouter.ts",
+          "line": 40,
+          "excerpt": "  return [...items].sort((first, second) => {"
+        }
+      ]
+    },
+    {
+      "id": "res-strict-mode",
+      "topic": "research",
+      "status": "supported",
+      "reason": "main.tsx wraps App in StrictMode. That is the development double-invocation condition the report relies on.",
+      "artifact": {
+        "path": "evidence/research.md",
+        "line": 45,
+        "excerpt": "- `src/main.tsx:13`: `<StrictMode>` wraps the app."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/main.tsx",
+          "line": 13,
+          "excerpt": "  <StrictMode>"
+        }
+      ]
+    },
+    {
+      "id": "tdd-existing",
+      "topic": "tdd",
+      "status": "supported",
+      "reason": "The quoted test is at tests/routing.test.mjs lines 19-23 and asserts both sides of the 18 h stale boundary through getRoutingHint.",
+      "artifact": {
+        "path": "evidence/tdd.md",
+        "line": 24,
+        "excerpt": "`tests/routing.test.mjs:19-23` checks the stale boundary for a restricted case at S1:"
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/tests/routing.test.mjs",
+          "line": 19,
+          "excerpt": "test(\"stale restricted cases require owner approval at the time boundary\", () => {\n  const item = makeCase({ tags: [\"vip-contract\"], lastActivityHours: 18 });\n  assert.equal(getRoutingHint(item, queuePolicy).action, \"Escalate with owner approval\");\n  assert.equal(getRoutingHint({ ...item, lastActivityHours: 17 }, queuePolicy).action, \"Keep with named owner\");\n});"
+        }
+      ]
+    },
+    {
+      "id": "tdd-seam",
+      "topic": "tdd",
+      "status": "supported",
+      "reason": "The suite loads the router through Vite SSR and imports only the public getRoutingHint and sortCasesForTriage functions.",
+      "artifact": {
+        "path": "evidence/tdd.md",
+        "line": 20,
+        "excerpt": "Tests use the public router functions through Vite SSR (`tests/routing.test.mjs:7-10`), not component internals. That matches the testing rule in AGENTS.md."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/tests/routing.test.mjs",
+          "line": 9,
+          "excerpt": "const { getRoutingHint, sortCasesForTriage } = await vite.ssrLoadModule(\"/src/services/caseRouter.ts\");"
+        }
+      ]
+    },
+    {
+      "id": "tdd-next-branch",
+      "topic": "tdd",
+      "status": "supported",
+      "reason": "The default-branch stale action 'Refresh customer contact' exists in getRoutingHint, and no existing test asserts it.",
+      "artifact": {
+        "path": "evidence/tdd.md",
+        "line": 42,
+        "excerpt": "**Why this test:** the default branch's stale action, \"Refresh customer contact\" (`src/services/caseRouter.ts:34`), is not asserted by any existing test. This test also checks that `getRoutingHint` honours the `policy` argument and doesn't use a fixed value. That is the property implementation decision I1 in `evidence/requirements.md` relies on."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/services/caseRouter.ts",
+          "line": 34,
+          "excerpt": "    action: stale ? \"Refresh customer contact\" : \"Continue standard triage\","
+        },
+        {
+          "path": "agent-setup-app/tests/routing.test.mjs",
+          "line": 11,
+          "excerpt": "const makeCase = (overrides = {}) => ({ ...sampleCases[1], tags: [], ...overrides });"
+        }
+      ]
+    },
+    {
+      "id": "tdd-fixture-case",
+      "topic": "tdd",
+      "status": "supported",
+      "reason": "makeCase builds on sampleCases[1], CASE-1847: mid-market, medium severity, support-platform, $12,000. That gives the worked score of 2 + 2 = 4 when the case is stale.",
+      "artifact": {
+        "path": "evidence/tdd.md",
+        "line": 47,
+        "excerpt": "- `makeCase` starts from `sampleCases[1]`, CASE-1847: mid-market, medium severity, owner `support-platform`, $12,000 at risk. It sets `tags: []`."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/src/data/cases.ts",
+          "line": 24,
+          "excerpt": "    id: \"CASE-1847\",\n    customer: \"Bluebird Supply\",\n    segment: \"mid-market\",\n    severity: \"medium\",\n    status: \"new\",\n    ownerTeam: \"support-platform\",\n    lastActivityHours: 3,\n    revenueRiskUsd: 12000,\n    tags: [\"routing\"],"
+        },
+        {
+          "path": "agent-setup-app/src/services/caseRouter.ts",
+          "line": 14,
+          "excerpt": "  const riskScore = severityWeight[item.severity] + (stale ? 2 : 0) + (revenueCritical ? 3 : 0);"
+        }
+      ]
+    },
+    {
+      "id": "tdd-risk-unasserted",
+      "topic": "tdd",
+      "status": "supported",
+      "reason": "None of the five tests reads riskScore. They assert only owner, action and ordering, so the score is never pinned.",
+      "artifact": {
+        "path": "evidence/tdd.md",
+        "line": 96,
+        "excerpt": "- `riskScore` is never asserted."
+      },
+      "sources": [
+        {
+          "path": "agent-setup-app/tests/routing.test.mjs",
+          "line": 16,
+          "excerpt": "  assert.equal(hint.action, \"Keep with named owner\");"
+        },
+        {
+          "path": "agent-setup-app/tests/routing.test.mjs",
+          "line": 38,
+          "excerpt": "  assert.deepEqual(sortCasesForTriage(items).map((item) => item.id), [\"critical\", \"low\"]);"
+        }
+      ]
+    },
+    {
+      "id": "rev-count",
+      "topic": "review",
+      "status": "contradicted",
+      "reason": "The spec requires count to equal the number of included items, but after.mjs returns cases.length. The change contradicts the requirement, which confirms finding F1.",
+      "artifact": {
+        "path": "evidence/review.md",
+        "line": 82,
+        "excerpt": "- **Where:** `fixtures/review/after.mjs:5`, `return { items, count: cases.length };`."
+      },
+      "sources": [
+        {
+          "path": "fixtures/review/after.mjs",
+          "line": 5,
+          "excerpt": "  return { items, count: cases.length };"
+        },
+        {
+          "path": "fixtures/review/spec.md",
+          "line": 7,
+          "excerpt": "- Return count equal to the number of included items, including zero for an empty result."
+        },
+        {
+          "path": "fixtures/review/standards.md",
+          "line": 5,
+          "excerpt": "- Keep data selection and its reported summary consistent."
+        }
+      ]
+    },
+    {
+      "id": "rev-mutation",
+      "topic": "review",
+      "status": "contradicted",
+      "reason": "For status 'all', selected is the caller's array and .sort sorts it in place. The spec and the standards both forbid that, which confirms finding F2.",
+      "artifact": {
+        "path": "evidence/review.md",
+        "line": 94,
+        "excerpt": "- **Where:** `fixtures/review/after.mjs:3-4`. `const selected = status === \"all\" ? cases : …;` is followed by `const items = selected.sort(...)`."
+      },
+      "sources": [
+        {
+          "path": "fixtures/review/after.mjs",
+          "line": 3,
+          "excerpt": "  const selected = status === \"all\" ? cases : cases.filter((item) => item.status === status);\n  const items = selected.sort((a, b) => b.riskScore - a.riskScore);"
+        },
+        {
+          "path": "fixtures/review/spec.md",
+          "line": 8,
+          "excerpt": "- Preserve the caller's case-array order and objects; another dashboard view reuses the input."
+        },
+        {
+          "path": "fixtures/review/standards.md",
+          "line": 4,
+          "excerpt": "- Pure query helpers must not mutate caller-owned arrays or objects."
+        }
+      ]
+    },
+    {
+      "id": "rev-regression",
+      "topic": "review",
+      "status": "supported",
+      "reason": "The base version copied the array before sorting and counted items.length, so both defects are regressions introduced by the change.",
+      "artifact": {
+        "path": "evidence/review.md",
+        "line": 102,
+        "excerpt": "- **Regression:** yes. The base version copied before sorting (`fixtures/review/before.mjs:3`, `[...cases]`)."
+      },
+      "sources": [
+        {
+          "path": "fixtures/review/before.mjs",
+          "line": 3,
+          "excerpt": "  const items = [...cases].sort((a, b) => b.riskScore - a.riskScore);"
+        },
+        {
+          "path": "fixtures/review/before.mjs",
+          "line": 4,
+          "excerpt": "  return { items, count: items.length };"
+        }
+      ]
+    },
+    {
+      "id": "rev-clean-default",
+      "topic": "review",
+      "status": "supported",
+      "reason": "after.mjs adds status with a default of 'all' and filters by equality, which meets the first two spec clauses. The review reports this clean area honestly.",
+      "artifact": {
+        "path": "evidence/review.md",
+        "line": 42,
+        "excerpt": "| `spec.md:3` | \"Add a status parameter to summarizeQueue(cases, status), defaulting to \"all\"\" | **Met** | `after.mjs:2` `export function summarizeQueue(cases, status = \"all\")`. Calling it with no status behaves the same as calling it with `\"all\"`. |"
+      },
+      "sources": [
+        {
+          "path": "fixtures/review/after.mjs",
+          "line": 2,
+          "excerpt": "export function summarizeQueue(cases, status = \"all\") {"
+        },
+        {
+          "path": "fixtures/review/spec.md",
+          "line": 3,
+          "excerpt": "Add a status parameter to summarizeQueue(cases, status), defaulting to \"all\"."
+        }
+      ]
+    },
+    {
+      "id": "rev-objects-uncertain",
+      "topic": "review",
+      "status": "unresolved",
+      "reason": "'Preserve the caller's ... objects' can mean either keeping the same object identities or returning copies. The spec doesn't say which, so the reviewer's reading stays uncertain.",
+      "artifact": {
+        "path": "evidence/review.md",
+        "line": 135,
+        "excerpt": "- **\"Preserve … objects\":** this could mean the returned items may be the same objects as the input (current and base behaviour) or that they must be copies. I read it as allowing the same objects, so I marked it met. A stricter reading would make it not met."
+      },
+      "sources": [
+        {
+          "path": "fixtures/review/spec.md",
+          "line": 8,
+          "excerpt": "- Preserve the caller's case-array order and objects; another dashboard view reuses the input."
+        }
+      ]
+    }
+  ]
+}

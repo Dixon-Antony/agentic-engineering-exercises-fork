@@ -1,0 +1,56 @@
+Command: npm run test:behavior
+Repository commit: c5e2b23e275a62ee35b4aefac015770810fd6a4e
+Started at: 2026-11-29T18:37:13.941Z
+Finished at: 2026-11-29T18:37:16.992Z
+Duration ms: 3051
+
+STDOUT
+
+> agent-setup-app@0.1.0 test:behavior
+> node --test --test-reporter=tap ./tests/routing.test.mjs
+
+TAP version 13
+# Subtest: revenue risk at the configured boundary retains the named owner
+ok 1 - revenue risk at the configured boundary retains the named owner
+  ---
+  duration_ms: 0.8368
+  type: 'test'
+  ...
+# Subtest: stale restricted cases require owner approval at the time boundary
+ok 2 - stale restricted cases require owner approval at the time boundary
+  ---
+  duration_ms: 0.1261
+  type: 'test'
+  ...
+# Subtest: ordinary cases without an owner use the configured default
+ok 3 - ordinary cases without an owner use the configured default
+  ---
+  duration_ms: 0.1427
+  type: 'test'
+  ...
+# Subtest: low severity self-serve cases use the lifecycle queue
+ok 4 - low severity self-serve cases use the lifecycle queue
+  ---
+  duration_ms: 0.1197
+  type: 'test'
+  ...
+# Subtest: triage ordering preserves the caller's array
+ok 5 - triage ordering preserves the caller's array
+  ---
+  duration_ms: 0.8928
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1888.1904
+
+STDERR
+
+
+exit code: 0

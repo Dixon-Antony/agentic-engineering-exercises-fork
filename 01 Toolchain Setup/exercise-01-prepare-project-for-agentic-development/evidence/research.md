@@ -1,0 +1,56 @@
+Research note. Question: in this React application, should a filtered case list and its displayed count be (a) stored separately in state, (b) synchronized into state with an Effect, or (c) derived from the current inputs during render? Does `useMemo` change the correctness guarantees? Date: 2026-11-30. Method: I read `agent-setup-app/src/App.tsx`, `src/services/caseRouter.ts`, `src/data/cases.ts`, `src/main.tsx`, `vite.config.ts`, `package.json` and `package-lock.json`. I then retrieved three official react.dev pages with WebFetch and took passages from them. Nothing here is cited from memory. This is research only and proposes no code changes.
+
+## Recommendation
+
+**What the sources document**
+
+1. **Derive during render rather than storing redundant state.** *Choosing the State Structure*, "Principles for structuring state" / "Avoid redundant state": "If you can calculate some information from the component's props or its existing state variables during rendering, you **should not** put that information into that component's state." The same list includes "Avoid contradictions in state" and "Avoid duplication in state", because duplicated data "is difficult to keep them in sync". This rules out option (a), separate state.
+2. **Don't synchronize derived values with an Effect.** *You Might Not Need an Effect*, "Updating state based on props or state": redundant state plus an Effect is "more complicated than necessary. It is inefficient too: it does an entire render pass with a stale value ... then immediately re-renders with the updated value." The page continues: "When something can be calculated from the existing props or state, don't put it in state. Instead, calculate it during rendering." It calls this faster, simpler, and "less error-prone (you avoid bugs caused by different state variables getting out of sync with each other)." This rules out option (b), Effect sync.
+3. **The filtered-list case is covered directly.** *You Might Not Need an Effect*, "Caching expensive calculations": the page's own example is a `visibleTodos` filtered list stored in state and updated from an Effect, which it calls "both unnecessary and inefficient". Its replacement is a plain calculation during render, "fine if getFilteredTodos() is not slow", with `useMemo` added only when the calculation is slow. The function wrapped in `useMemo` "runs during rendering, so this only works for pure calculations."
+4. **`useMemo` is a performance optimization, not a correctness mechanism.** *useMemo* reference, Usage > "Skipping expensive recalculations" (Note): "You should only rely on `useMemo` as a performance optimization. If your code doesn't work without it, find the underlying problem and fix it first."
+5. **React may discard the cache.** *useMemo* reference, Reference > Caveats: "React will not throw away the cached value unless there is a specific reason to do that". Examples given are editing the component file in development and the component suspending during the initial mount, both in development and in production. Future features such as virtualized lists may also discard it. "This should be fine if you rely on `useMemo` solely as a performance optimization. Otherwise, a state variable or a ref may be more appropriate."
+6. **Strict Mode double-calls the calculation.** Same Caveats list: "In Strict Mode, React will call your calculation function twice ... This is development-only behavior ... If your calculation function is pure (as it should be), this should not affect your logic."
+7. **Dependencies must cover every reactive value.** *useMemo* reference, Reference > Parameters: `dependencies` is "The list of all reactive values referenced inside of the `calculateValue` code. Reactive values include props, state, and all the variables and functions declared directly inside your component body." React compares each one with `Object.is`.
+8. **When memoization is worth it.** *useMemo*, "Should you add useMemo everywhere?": it is "only valuable in a few cases". These are a noticeably slow calculation whose dependencies rarely change, a value passed to a `memo` component, or a value used as a Hook dependency. "There is no benefit to wrapping a calculation in useMemo in other cases. There is no significant harm to doing that either", but code "becomes less readable". *You Might Not Need an Effect*, DeepDive "How to tell if a calculation is expensive?": "unless you're creating or looping over thousands of objects, it's probably not expensive". It suggests memoizing only when measured time is about `1ms` or more, and adds that "`useMemo` won't make the first render faster."
+9. **React Compiler.** Both pages say React Compiler can memoize automatically and reduces the need for manual `useMemo`. Neither page says the compiler changes the purity or correctness requirements above.
+
+**Our recommendation (not stated by the sources)**
+
+- **Option (c), derive during render, is the correct model, and `App.tsx` already follows it.** The only state is the `status` filter (`src/App.tsx:9`). The filtered, sorted and annotated list is computed from `status` and imported data inside the render body (`src/App.tsx:10-16`). The count is `visibleCases.length` (`src/App.tsx:27`), and the cards are rendered from the same array (`src/App.tsx:46`). Because the count and the list come from one array in one render, they can't drift apart. Option (a) would add two more pieces of state that every filter change has to keep in step. Option (b) would also cost one render where the count or list is stale. The sources name both as error-prone or inefficient (points 1 and 2).
+- **`useMemo` doesn't change the correctness guarantees.** Correctness comes from the calculation being a pure function of its inputs, which is recomputed whenever they change. `useMemo` only decides whether to reuse the last result. If React drops the cache (point 5) or calls the function twice (point 6, and `src/main.tsx:13` enables `StrictMode`), the output is the same. That holds only because the callback is pure. `sortCasesForTriage` copies its input before sorting (`[...items].sort`, `src/services/caseRouter.ts:40`), so it doesn't mutate `sampleCases`. The `filter` and `map` calls at `src/App.tsx:11-12` don't mutate it either. If the `useMemo` were removed, the component would behave the same and only recompute on every render.
+- **The dependency list is complete under the documented rule.** The callback reads `status` (state), `sampleCases` and `queuePolicy`, which are module-level imports (`src/App.tsx:2`; exported constants at `src/data/cases.ts:3` and `src/data/cases.ts:10`), and the imported functions `sortCasesForTriage` and `getRoutingHint` (`src/App.tsx:3`). None of the imports is declared in the component body, so none is a reactive value (point 7). That makes `[status]` (`src/App.tsx:16`) complete. One caveat: this holds only while the imported data is never mutated at runtime. A mutation there would bypass React entirely, with or without `useMemo`.
+- **Whether `useMemo` is needed here is a performance question, not a correctness one.** The data is a small in-memory sample array (`src/data/cases.ts:10`), and the only state change in this component is the filter, which is also the only dependency. By the "Should you add useMemo everywhere?" criteria (point 8), the memo probably gives little or no benefit, and removing it would cause no harm either. This is an inference. Performance was not measured.
+- **Observation, not a `useMemo` issue.** Triage ordering inside `sortCasesForTriage` uses a private `defaultPolicyMirror` (`src/services/caseRouter.ts:41-42`, `src/services/caseRouter.ts:51`), not the `queuePolicy` passed to `getRoutingHint` at `src/App.tsx:14`. This doesn't affect the state, Effect or derive question, but it means the displayed hints and the ordering may come from different policies. It's recorded here for the product owner and engineering, not as a change to make.
+
+## Sources
+
+Primary sources retrieved (WebFetch, 2026-11-30):
+
+- https://react.dev/learn/you-might-not-need-an-effect. Sections used: "Updating state based on props or state"; "Caching expensive calculations", including the DeepDive "How to tell if a calculation is expensive?" and the React Compiler note.
+- https://react.dev/reference/react/useMemo. Sections used: Reference > `useMemo(calculateValue, dependencies)` > Parameters (`dependencies`) and Caveats; Usage > "Skipping expensive recalculations" (Note on performance optimization only); DeepDive "Should you add useMemo everywhere?"; the React Compiler note at the top of the page.
+- https://react.dev/learn/choosing-the-state-structure. Sections used: "Principles for structuring state"; "Avoid redundant state"; "Avoid contradictions in state".
+
+Codebase references (paths relative to `agent-setup-app/`):
+
+- `src/App.tsx:1`: imports `useMemo` and `useState`.
+- `src/App.tsx:2-3`: module-level imports `sampleCases`, `queuePolicy`, `describePolicy`, `getRoutingHint`, `sortCasesForTriage`.
+- `src/App.tsx:9`: `status` filter state (the only state).
+- `src/App.tsx:10-16`: `visibleCases` derived with `useMemo` (filter, `sortCasesForTriage`, `getRoutingHint`), deps `[status]` at line 16.
+- `src/App.tsx:27`: count rendered as `visibleCases.length`.
+- `src/App.tsx:37`: `setStatus(option)`, the only state update.
+- `src/App.tsx:46`: list rendered from the same `visibleCases` array.
+- `src/data/cases.ts:3`, `src/data/cases.ts:10`: exported module constants `queuePolicy` and `sampleCases`.
+- `src/services/caseRouter.ts:39-42`: `sortCasesForTriage` copies the input (`[...items].sort`) and ranks with `defaultPolicyMirror`.
+- `src/services/caseRouter.ts:51`: `defaultPolicyMirror` definition.
+- `src/main.tsx:13`: `<StrictMode>` wraps the app.
+- `vite.config.ts`: `react()` from `@vitejs/plugin-react` with no React Compiler or Babel plugin configured.
+- `package.json:33-34`: `"react": "^19.2.0"`, `"react-dom": "^19.2.0"`. The installed version is 19.2.8 (`node_modules/react/package.json:7`; `package-lock.json:1597`).
+
+## Limitations
+
+- **React Compiler:** it isn't configured in `vite.config.ts` and isn't listed in `package.json`, so the code relies on manual `useMemo`. Compiler behaviour itself was not researched.
+- **Performance not measured:** the claim that the memo gives little benefit is an inference from the data size and the docs' heuristics. No `console.time` or profiler measurement was taken.
+- **Docs version vs installed React:** the react.dev pages were read live on 2026-11-30 and describe current React. They don't state which minor version they target. The installed version is 19.2.8. I didn't check versioned docs or React source for differences.
+- **Lint coverage:** the docs say a React-configured linter verifies dependencies. This project's `lint` script is a custom `scripts/lint-check.mjs` (`package.json:20`), and I didn't check whether it enforces `react-hooks/exhaustive-deps`. Dependency completeness was checked by hand.
+- **Policy mismatch:** whether triage ordering should use `queuePolicy` rather than `defaultPolicyMirror` is a product and engineering decision. Engineering, with the product owner, has to answer it. It is unresolved here.
+- **Retrieval failures:** None.
