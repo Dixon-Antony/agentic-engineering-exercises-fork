@@ -1,0 +1,101 @@
+Command: npm run evidence:verify
+Repository commit: 99ae0b4189679863a88ae20fd748caf4cba2c4a9
+Started at: 2026-11-30T05:55:52.876Z
+Finished at: 2026-11-30T05:56:02.983Z
+Duration ms: 10107
+
+STDOUT
+
+> agent-hooks-app@0.1.0 evidence:verify
+> npm run agent:check && npm run verify:implementation && node ./scripts/check-submission.mjs content
+
+
+> agent-hooks-app@0.1.0 agent:check
+> npm run test:integrity && npm run lint && npm run test && npm run test:behavior && npm run format && npm run typecheck && npm run build
+
+
+> agent-hooks-app@0.1.0 test:integrity
+> node ../../../scripts/verify-protected-inputs.mjs ./challenge-integrity.json
+
+Verified 40 protected challenge inputs.
+
+> agent-hooks-app@0.1.0 lint
+> node ./scripts/lint-check.mjs
+
+lint-check passed
+
+> agent-hooks-app@0.1.0 test
+> node ./scripts/agent-check.mjs
+
+agent-check passed for Enforce Team Engineering Rules with Agent Hooks
+
+> agent-hooks-app@0.1.0 test:behavior
+> node --test ./tests/approval.test.mjs
+
+TAP version 13
+# Subtest: ordinary local work remains editable
+ok 1 - ordinary local work remains editable
+  ---
+  duration_ms: 1.1294
+  type: 'test'
+  ...
+# Subtest: each protected category requires approval independently
+ok 2 - each protected category requires approval independently
+  ---
+  duration_ms: 0.1278
+  type: 'test'
+  ...
+# Subtest: critical work requires approval even without a protected category
+ok 3 - critical work requires approval even without a protected category
+  ---
+  duration_ms: 0.1354
+  type: 'test'
+  ...
+# Subtest: supplied workflow classifications retain their baseline counts
+ok 4 - supplied workflow classifications retain their baseline counts
+  ---
+  duration_ms: 0.1025
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 563.5422
+
+> agent-hooks-app@0.1.0 format
+> node ./scripts/format-check.mjs
+
+format-check passed
+
+> agent-hooks-app@0.1.0 typecheck
+> node ./node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false
+
+
+> agent-hooks-app@0.1.0 build
+> node ../../../scripts/run-vite-build.mjs
+
+[36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-ZGbRUp/dist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-ZGbRUp/dist/[22m[35massets/index-pMZd1Y7N.css  [39m[1m[2m  0.95 kB[22m[1m[22m[2m │ gzip:  0.48 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-ZGbRUp/dist/[22m[36massets/index-D__tThbS.js   [39m[1m[2m195.80 kB[22m[1m[22m[2m │ gzip: 61.47 kB[22m
+[32m✓ built in 665ms[39m
+
+> agent-hooks-app@0.1.0 verify:implementation
+> node ./scripts/verify-implementation.mjs
+
+Release Readiness implementation verified.
+PASS submitted artifacts, source citations, evidence snapshot, and required checks. Semantic accuracy also requires reviewer assessment.
+
+STDERR
+
+
+exit code: 0
