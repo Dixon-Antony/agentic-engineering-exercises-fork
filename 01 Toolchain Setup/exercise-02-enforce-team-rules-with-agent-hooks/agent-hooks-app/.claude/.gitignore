@@ -1,0 +1,3 @@
+# Runtime state and logs written by hooks/team-rules.mjs. Copy them to ../evidence/raw/ to keep them.
+hook-state/
+settings.local.json
