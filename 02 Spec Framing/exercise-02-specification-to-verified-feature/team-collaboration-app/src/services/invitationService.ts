@@ -42,8 +42,57 @@ function replaceInvitation(invitations: readonly TeamInvitation[], updated: Team
   return invitations.map((invitation) => (invitation.id === updated.id ? updated : invitation));
 }
 
-export function createInvitation(_state: InvitationState, _input: CreateInvitationInput): InvitationActionResult {
-  throw new Error("Invitation lifecycle is not implemented");
+const DAY_MS = 86_400_000;
+const INVITATION_ROLES: readonly InvitationRole[] = ["member", "guest"];
+
+function isValidEmail(normalized: string): boolean {
+  if (/\s/.test(normalized)) return false;
+  const parts = normalized.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  return local.length > 0 && domain.length > 0 && domain.includes(".");
+}
+
+// Mirrors canManageInvitations in ./teamPolicy (INV-01). It is duplicated because this module cannot have
+// runtime imports (design §2); tests/learner/createInvitation.test.ts asserts the two stay in agreement.
+function isAuthorizedActor(state: InvitationState, actorId: string): boolean {
+  const actor = state.members.find((member) => member.id === actorId);
+  return actor !== undefined && actor.status === "active" && state.policy.inviteRoles.includes(actor.role);
+}
+
+function addDays(nowIso: string, days: number): string {
+  return new Date(Date.parse(nowIso) + days * DAY_MS).toISOString();
+}
+
+export function createInvitation(state: InvitationState, input: CreateInvitationInput): InvitationActionResult {
+  if (!isAuthorizedActor(state, input.actorId)) return reject(state, "UNAUTHORIZED");
+  if (!INVITATION_ROLES.includes(input.role)) return reject(state, "INVALID_ROLE");
+  if (input.role === "guest" && !state.policy.allowGuestInvites) return reject(state, "GUEST_DISABLED");
+
+  const email = normalizeEmail(input.email);
+  if (!isValidEmail(email)) return reject(state, "INVALID_EMAIL");
+  if (findInvitation(state, input.invitationId)) return reject(state, "DUPLICATE_INVITATION_ID");
+  if (hasMemberEmail(state.members, email)) return reject(state, "MEMBER_EXISTS");
+
+  const pendingForEmail = state.invitations.some(
+    (invitation) =>
+      invitation.status === "pending" &&
+      normalizeEmail(invitation.email) === email &&
+      !isInvitationExpired(invitation, input.now)
+  );
+  if (pendingForEmail) return reject(state, "INVITATION_PENDING");
+
+  const invitation: TeamInvitation = {
+    id: input.invitationId,
+    email,
+    role: input.role,
+    invitedBy: input.actorId,
+    createdAt: input.now,
+    expiresAt: addDays(input.now, state.policy.defaultInviteExpiryDays),
+    status: "pending"
+  };
+
+  return succeed({ ...state, invitations: [...state.invitations, invitation] }, invitation);
 }
 
 export function acceptInvitation(state: InvitationState, input: AcceptInvitationInput): InvitationActionResult {
