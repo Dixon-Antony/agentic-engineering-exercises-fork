@@ -72,3 +72,22 @@ test("INV-07: successful creation on deeply frozen input returns a new invitatio
   assert.equal(result.state.invitations.length, 2);
   assert.deepEqual(result.state.invitations[0], original.invitations[0]);
 });
+
+test("INV-03 (review R-01): a mixed-case, padded stored member email still blocks a new invitation", () => {
+  const state = makeState();
+  state.members = state.members.map((member) =>
+    member.id === "USR-244" ? { ...member, email: "  Iris@Example.Test " } : member
+  );
+  expectRejected(createInvitation(state, input({ email: "iris@example.test" })), "MEMBER_EXISTS", structuredClone(state));
+});
+
+test("INV-01 (review R-05): a suspended owner or admin is unauthorized even though their role is in inviteRoles", () => {
+  for (const actorId of ["USR-201", "USR-228"]) {
+    const state = makeState();
+    state.members = state.members.map((member) => (member.id === actorId ? { ...member, status: "suspended" as const } : member));
+    const actor = state.members.find((member) => member.id === actorId);
+    assert.ok(actor && state.policy.inviteRoles.includes(actor.role), "precondition: the role itself is allowed");
+    assert.equal(canManageInvitations(actor, state.policy), false);
+    expectRejected(createInvitation(state, input({ actorId })), "UNAUTHORIZED", structuredClone(state));
+  }
+});

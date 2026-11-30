@@ -47,3 +47,9 @@ test("INV-06/INV-07: successful revocation on deeply frozen input builds a new i
   assert.equal(result.state.invitations[1], state.invitations[1], "untouched invitations are shared, not copied");
   assert.equal(result.state.members, state.members);
 });
+
+test("INV-01 (review R-05): a suspended owner cannot revoke even though owner is in inviteRoles", () => {
+  const state = makeState([makeInvitation()]);
+  state.members = state.members.map((member) => (member.id === "USR-201" ? { ...member, status: "suspended" as const } : member));
+  expectRejected(revokeInvitation(state, revoke("INV-401", "USR-201")), "UNAUTHORIZED", structuredClone(state));
+});
