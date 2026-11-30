@@ -116,9 +116,9 @@ export function TeamInvitations({ state, feedback, onCreate, onAccept, onRevoke 
                     ) : null}
                   </td>
                   <td>{memberName(invitation.invitedBy)}</td>
-                  <td className="invite-actions">
+                  <td>
                     {pending ? (
-                      <>
+                      <div className="invite-actions">
                         <button
                           type="button"
                           onClick={() => onAccept(invitation.id)}
@@ -134,7 +134,7 @@ export function TeamInvitations({ state, feedback, onCreate, onAccept, onRevoke 
                         >
                           Revoke
                         </button>
-                      </>
+                      </div>
                     ) : null}
                   </td>
                 </tr>

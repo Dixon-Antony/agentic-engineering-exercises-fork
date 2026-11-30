@@ -56,6 +56,11 @@ body {
   border: 1px solid #d8dee9;
   border-radius: 8px;
   background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.member-card > * {
+  min-width: 0;
 }
 
 .member-card h2 {
@@ -122,6 +127,7 @@ body {
 
 .invite-form label {
   display: grid;
+  min-width: 0;
   gap: 6px;
   color: #526178;
   font-size: 13px;
@@ -130,6 +136,8 @@ body {
 
 .invite-form input,
 .invite-form select {
+  width: 100%;
+  min-width: 0;
   padding: 9px 10px;
   border: 1px solid #d8dee9;
   border-radius: 6px;
