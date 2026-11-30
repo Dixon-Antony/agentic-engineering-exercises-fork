@@ -1,0 +1,25 @@
+{
+  "stages": [
+    {
+      "stage": "specify",
+      "source": "specs/subscription-management/spec.md",
+      "path": "evidence/workflow/specified.md",
+      "capturedAt": "2026-11-30T06:22:43.573Z",
+      "sha256": "d9584eb98af69ddb4835fc77008254d3dffda1ce0d8d3900fad3e3d55a937144"
+    },
+    {
+      "stage": "clarify",
+      "source": "specs/subscription-management/spec.md",
+      "path": "evidence/workflow/clarified.md",
+      "capturedAt": "2026-11-30T07:09:47.425Z",
+      "sha256": "93e9fa8e6eb4271313bac5fd896ad411b2048b69ab1fb4c0ffd71f43bec88e0b"
+    },
+    {
+      "stage": "checklist",
+      "source": "specs/subscription-management/checklists/spec-review.md",
+      "path": "evidence/workflow/generated-checklist.md",
+      "capturedAt": "2026-11-30T07:11:20.292Z",
+      "sha256": "b3413522a6617a2e0f82853b255992f1d4f7f4b22405835654c135c84e6d3b4d"
+    }
+  ]
+}

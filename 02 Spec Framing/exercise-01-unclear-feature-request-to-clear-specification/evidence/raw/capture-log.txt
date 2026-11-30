@@ -1,0 +1,10 @@
+2026-11-30T06:22:42.756Z $ npm run workflow:capture -- specify
+
+Captured specify output. Retain the real invocation transcript separately.
+exit 0
+2026-11-30T07:09:46.023Z $ npm run workflow:capture -- clarify
+Captured clarify output. Retain the real invocation transcript separately.
+exit 0
+2026-11-30T07:11:19.569Z $ npm run workflow:capture -- checklist
+Captured checklist output. Retain the real invocation transcript separately.
+exit 0
