@@ -1,0 +1,63 @@
+Command: npm run evidence:verify
+Repository commit: 799e0ea43a386bac80a0ba79d054d192b3b4da76
+Started at: 2026-11-30T07:30:27.145Z
+Finished at: 2026-11-30T07:30:36.741Z
+Duration ms: 9596
+
+STDOUT
+
+> subscription-management-app@0.1.0 evidence:verify
+> npm run agent:check && npm run spec:verify && node ./scripts/verify-evidence.mjs content
+
+
+> subscription-management-app@0.1.0 agent:check
+> npm run test:integrity && npm run lint && npm run test && npm run format && npm run typecheck && npm run build
+
+
+> subscription-management-app@0.1.0 test:integrity
+> node ../../../scripts/verify-protected-inputs.mjs ./challenge-integrity.json
+
+Verified 42 protected challenge inputs.
+
+> subscription-management-app@0.1.0 lint
+> node ./scripts/lint-check.mjs
+
+lint-check passed
+
+> subscription-management-app@0.1.0 test
+> node ./scripts/agent-check.mjs
+
+agent-check passed for Turn an Unclear Feature Request into a Clear Specification; starter challenge files are unchanged.
+
+> subscription-management-app@0.1.0 format
+> node ./scripts/format-check.mjs
+
+format-check passed
+
+> subscription-management-app@0.1.0 typecheck
+> node ./node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false
+
+
+> subscription-management-app@0.1.0 build
+> node ../../../scripts/run-vite-build.mjs
+
+[36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-115Hbb/dist/[22m[32mindex.html                 [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-115Hbb/dist/[22m[35massets/index-Bg3FOqgl.css  [39m[1m[2m  0.95 kB[22m[1m[22m[2m │ gzip:  0.48 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-115Hbb/dist/[22m[36massets/index-Bke73uU5.js   [39m[1m[2m194.88 kB[22m[1m[22m[2m │ gzip: 61.30 kB[22m
+[32m✓ built in 727ms[39m
+
+> subscription-management-app@0.1.0 spec:verify
+> node ./scripts/verify-spec.mjs
+
+Specification structure, decision dependencies, criteria, and review dispositions verified.
+PASS submitted artifacts, source citations, evidence snapshot, and required checks. Semantic accuracy also requires reviewer assessment.
+
+STDERR
+
+
+exit code: 0
