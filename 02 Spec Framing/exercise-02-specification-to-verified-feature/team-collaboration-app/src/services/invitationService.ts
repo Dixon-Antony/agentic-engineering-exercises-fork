@@ -18,7 +18,7 @@ function normalizeEmail(raw: string): string {
   return raw.trim().toLowerCase();
 }
 
-function isInvitationExpired(invitation: TeamInvitation, now: string): boolean {
+export function isInvitationExpired(invitation: TeamInvitation, now: string): boolean {
   return Date.parse(now) >= Date.parse(invitation.expiresAt);
 }
 
