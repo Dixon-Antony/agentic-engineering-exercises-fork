@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { isInvitationExpired } from "../services/invitationService";
 import type { InvitationRole, InvitationState } from "../types";
 
@@ -15,6 +15,9 @@ interface TeamInvitationsProps {
   onRevoke: (invitationId: string, actorId: string) => void;
 }
 
+// How often the "expired" badge is re-evaluated while the page is idle (review R-07).
+const EXPIRY_REFRESH_MS = 30_000;
+
 function formatExpiry(iso: string): string {
   return new Date(iso).toLocaleString();
 }
@@ -23,7 +26,12 @@ export function TeamInvitations({ state, feedback, onCreate, onAccept, onRevoke 
   const [actorId, setActorId] = useState(state.members[0]?.id ?? "");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<InvitationRole>("member");
-  const now = new Date().toISOString();
+  const [now, setNow] = useState(() => new Date().toISOString());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date().toISOString()), EXPIRY_REFRESH_MS);
+    return () => window.clearInterval(timer);
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
