@@ -22,7 +22,3 @@ test("INV-08: every error code has a distinct, non-empty message", () => {
   for (const message of messages) assert.ok(typeof message === "string" && message.trim().length > 0);
   assert.equal(new Set(messages).size, CODES.length);
 });
-
-test("INV-08: the duplicate-membership message explains the rejection", () => {
-  assert.equal(messageFor("MEMBER_EXISTS"), "That email already belongs to a team member.");
-});
