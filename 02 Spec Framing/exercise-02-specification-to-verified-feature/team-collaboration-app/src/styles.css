@@ -83,3 +83,161 @@ body {
   margin: 0;
   font-weight: 800;
 }
+
+.invitations {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid #d8dee9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.invitations-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.invitations-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.policy-note {
+  margin: 0;
+  color: #526178;
+  font-size: 14px;
+}
+
+.invite-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.invite-form label {
+  display: grid;
+  gap: 6px;
+  color: #526178;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.invite-form input,
+.invite-form select {
+  padding: 9px 10px;
+  border: 1px solid #d8dee9;
+  border-radius: 6px;
+  font: inherit;
+  color: #172033;
+  background: #ffffff;
+}
+
+.invitations button {
+  padding: 9px 14px;
+  border: 1px solid #1f4fd1;
+  border-radius: 6px;
+  background: #1f4fd1;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.invitations button.secondary {
+  background: #ffffff;
+  color: #1f4fd1;
+}
+
+.invitations button:focus-visible,
+.invite-form input:focus-visible,
+.invite-form select:focus-visible {
+  outline: 2px solid #1f4fd1;
+  outline-offset: 2px;
+}
+
+.feedback {
+  min-height: 1.4em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.feedback-success {
+  color: #146c43;
+}
+
+.feedback-error {
+  color: #b42318;
+}
+
+.empty {
+  margin: 0;
+  color: #526178;
+}
+
+.invite-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.invite-table th,
+.invite-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e9f0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.invite-table th {
+  color: #6b7280;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.invite-id {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.invite-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge-pending {
+  background: #fff4d6;
+  color: #8a5a00;
+}
+
+.badge-accepted {
+  background: #dcf5e7;
+  color: #146c43;
+}
+
+.badge-revoked {
+  background: #eceef2;
+  color: #4b5563;
+}
+
+.badge-expired {
+  margin-left: 6px;
+  background: #fde4e1;
+  color: #b42318;
+}
