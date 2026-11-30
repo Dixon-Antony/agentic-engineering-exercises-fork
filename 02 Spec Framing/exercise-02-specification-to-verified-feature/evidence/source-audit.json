@@ -1,0 +1,78 @@
+{
+  "claims": [
+    {
+      "id": "requirements-inv03-stored-normalization",
+      "topic": "requirements",
+      "status": "supported",
+      "reason": "INV-03 requires trimming and lowercasing before storage and comparison. The support incident is a mixed-case duplicate of an existing member. The after report states that stored member emails are normalized when compared, and the final learner test and capture show this covered after review finding R-01.",
+      "artifact": {
+        "path": "evidence/after.md",
+        "line": 34,
+        "excerpt": "  - Incoming and stored member emails are normalized when compared (INV-03)."
+      },
+      "sources": [
+        {
+          "path": "docs/invitation-contract.md",
+          "line": 21,
+          "excerpt": "Trim and lowercase email addresses before storage and comparison. Require one @, nonempty local/domain parts, a dot within the domain, and no whitespace. Reject invalid addresses with `INVALID_EMAIL`."
+        },
+        {
+          "path": "team-collaboration-app/docs/support-incidents.md",
+          "line": 7,
+          "excerpt": "An administrator invited `IRIS@EXAMPLE.TEST` even though `iris@example.test` was already a member. The duplicate was discovered only after both identities appeared in an export."
+        },
+        {
+          "path": "evidence/runs/final-1.txt",
+          "line": 239,
+          "excerpt": "# Subtest: INV-03 (review R-01): a mixed-case, padded stored member email still blocks a new invitation"
+        }
+      ]
+    },
+    {
+      "id": "testing-first-red",
+      "topic": "testing",
+      "status": "supported",
+      "reason": "The first learner regression was committed with production code unchanged. The red capture fails with the starter's not-implemented error (missing behaviour), the green capture passes the same unchanged file, and the reviewer noted the red does not isolate the D-1 guard (R-04). A guard-only mutation log supplements that.",
+      "artifact": {
+        "path": "evidence/after.md",
+        "line": 44,
+        "excerpt": "- The red capture `red-1` at `50a652e` ran the new D-1 regression against the unchanged starter. It failed with `error: 'Invitation lifecycle is not implemented'`, exit code 1."
+      },
+      "sources": [
+        {
+          "path": "evidence/runs/red-1.txt",
+          "line": 16,
+          "excerpt": "  error: 'Invitation lifecycle is not implemented'"
+        },
+        {
+          "path": "evidence/runs/green-completed.txt",
+          "line": 125,
+          "excerpt": "# Subtest: D-1: accepting an invitation whose email already belongs to a member is rejected without mutation"
+        }
+      ]
+    },
+    {
+      "id": "review-findings-resolved",
+      "topic": "review",
+      "status": "supported",
+      "reason": "The independent reviewer reported two Important findings, both untested normalization rules shown by surviving mutants, and five Minor ones. The comparison report records that both Important findings were addressed with tests and that only Minor findings were deferred, matching the reviewer's own words and the author's disposition table.",
+      "artifact": {
+        "path": "evidence/comparison.md",
+        "line": 20,
+        "excerpt": "- **Review fixes.** Both Important findings (R-01, R-02) were addressed with mutation-killing learner tests. R-05, R-06 and R-07 were addressed, and only the Minor findings R-03 and R-04 were deferred. The first R-04 mutation run removed the wrong guard line. It was redone, and the log names the exact line removed."
+      },
+      "sources": [
+        {
+          "path": "evidence/review-session.txt",
+          "line": 1165,
+          "excerpt": "      \"severity\": \"Important\","
+        },
+        {
+          "path": "evidence/author-session.txt",
+          "line": 4759,
+          "excerpt": "| R-01 | Important | **Addressed** | Valid gap. Mutation M1 (comparing stored emails without normalizing) passed both suites. Added create and accept tests with a mixed-case, padded stored member email; both fail against M1. | `tests/learner/createInvitation.test.ts`, `tests/learner/acceptInvitation.test.ts` | `f40cbbe` |"
+        }
+      ]
+    }
+  ]
+}

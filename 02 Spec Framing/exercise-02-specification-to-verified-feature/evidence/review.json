@@ -1,0 +1,47 @@
+{
+  "reviewedCommit": "1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Important",
+      "location": "team-collaboration-app/src/services/invitationService.ts:38",
+      "concern": "INV-03 requires normalizing stored emails as well as incoming ones before comparison, and the 'Duplicate membership' support incident is exactly a mixed-case stored identity (IRIS@EXAMPLE.TEST vs iris@example.test). The code is correct (normalizeEmail(member.email)), but nothing tests it: every fixture member email is already lowercase. Mutation M1 (replace with member.email === normalizedEmail) passes all 22 supplied and 27 learner tests. A future refactor could drop the stored-side normalization and both createInvitation's MEMBER_EXISTS check and the D-1 acceptance check would silently stop blocking, for example a seeded member 'Iris@Example.Test' invited as 'iris@example.test'. Add a learner test with a mixed-case, padded stored member email for both create and accept."
+    },
+    {
+      "id": "R-02",
+      "severity": "Important",
+      "location": "team-collaboration-app/src/services/invitationService.ts:111",
+      "concern": "INV-05 says the new member's name and email are both the normalized invitation email. Only email is checked against a non-normalized stored invitation (supplied guest test checks .email and .role); the one test that checks name uses an already-normalized email. Mutation M7 (name: invitation.email) passes both suites, so accepting an invitation stored as '  Guest@Example.Test  ' could produce a member named '  Guest@Example.Test  ' with no test failing. Add a learner assertion on the full member shape for a padded mixed-case invitation."
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "team-collaboration-app/src/services/invitationService.ts:105",
+      "concern": "D-1 narrows INV-05 ('Only a pending, unexpired invitation may be accepted ... Add one active member'): a pending, unexpired invitation whose email belongs to a member is now rejected with MEMBER_EXISTS, a code INV-05 does not list for acceptance. It does not conflict with the supplied tests and is correctly ordered and scoped (reachable only from seeded state), and it is recorded. However, design §7 still lists it as an open product-owner question while the design §6 header says 'Decision (human partner)'. Merging makes an unconfirmed product rule part of the shipped behavior. Record the product-owner answer (or explicitly accept the risk) before merge, and keep the removal path in §7 accurate."
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/invitationRegressions.test.ts:30",
+      "concern": "The captured red (evidence/runs/red-1.txt) fails because the starter throws 'Invitation lifecycle is not implemented', not because the D-1 guard is missing. The guard then arrives in 8e28b77 together with the entire acceptInvitation implementation, so the retained sequence never shows this test failing for the D-1 reason specifically. I confirmed by mutation that the test does discriminate (removing the guard fails it), but the evidence alone does not demonstrate that. Note this in the evidence narrative, or show a capture of the test failing against an acceptInvitation without the guard."
+    },
+    {
+      "id": "R-05",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/createInvitation.test.ts:49",
+      "concern": "The INV-01 parity test cannot detect loss of the 'active' check: the only suspended fixture (Owen) has role guest, which is never in inviteRoles, so the status check never decides the outcome. Mutation M6 (drop actor.status === 'active') passes the full learner suite and is caught only by one supplied create test. Nothing tests revoke by a suspended actor whose role is in inviteRoles (suspended-owner policy bypass incident). Add a suspended owner/admin case to the parity loop and a revoke-by-suspended-owner test."
+    },
+    {
+      "id": "R-06",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/invitationMessages.test.ts:27",
+      "concern": "This test asserts the MEMBER_EXISTS message equals the literal string in invitationMessages.ts. It mirrors the implementation, so it only fails when the copy is edited and verifies no behavior. Either drop it or replace it with a behavioral check (e.g. the UI shows messageFor(code) on rejection)."
+    },
+    {
+      "id": "R-07",
+      "severity": "Minor",
+      "location": "team-collaboration-app/src/components/TeamInvitations.tsx:26",
+      "concern": "now is computed once per render, so the 'expired' badge stays out of date until something else re-renders: a pending row that passes expiresAt while the page is idle keeps showing as not expired. The service still rejects correctly with INVITATION_EXPIRED, so this is display polish only (INV-08: show expiry), but the table can disagree with the next action's result. Consider a periodic tick or recomputing on interaction."
+    }
+  ]
+}

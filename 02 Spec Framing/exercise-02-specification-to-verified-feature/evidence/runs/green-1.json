@@ -1,0 +1,23 @@
+{
+  "stage": "green",
+  "commit": "8e28b77a605daff0a85ff501ae9a2879c5f4862a",
+  "startedAt": "2026-11-30T09:08:01.419Z",
+  "finishedAt": "2026-11-30T09:08:01.664Z",
+  "exitCode": 0,
+  "files": {
+    "team-collaboration-app/src/App.tsx": "ddc98ad31263c4185a461373df63f675d6f46fe177ba5d9d39fce393600fb0a5",
+    "team-collaboration-app/src/data/team.ts": "0dc4775a9bd2d9a616364b9fa055cb16b91aaddc386d5bcdecf892b3f55f85a6",
+    "team-collaboration-app/src/legacy/quickInvite.ts": "9890a45e4238f42bee4f53095d9a1674cc1cd7a695b63d2593f6cab48407b691",
+    "team-collaboration-app/src/main.tsx": "a3c01e26da2169530930ba2e7124859d5d7083d1a0215f171b9eb7c74236997b",
+    "team-collaboration-app/src/services/invitationService.ts": "1f3d6785ae814755736cf55cb2a30fcffccd34cc2aca02993ee84cadfd5e5e4b",
+    "team-collaboration-app/src/services/teamPolicy.ts": "d6625c28944bd05c8a817adcc57e22379f34580da593be04e2478f641047c7a3",
+    "team-collaboration-app/src/styles.css": "b097352aeb613e4a795e53ce456fb6c061e8f594477683c045250bbdf3ff0c82",
+    "team-collaboration-app/src/types.ts": "2fcd1f698f017607ba8e1e2a333efb4ae6f77f05f6b78b7bef6453e33d7d0423",
+    "team-collaboration-app/tests/invitationService.test.ts": "fb1d07de214cf41f70d186006d5d752ccfade27729bb856a4a6c979d1bc9d3ea",
+    "team-collaboration-app/tests/learner/acceptInvitation.test.ts": "d98f39b2afb6fe61a9a1dcc14687498341e0177f3d5a2a3b5728ab89a131afb2",
+    "team-collaboration-app/tests/learner/fixtures.ts": "85e310263e43fa6f2f9c93e2693b74018fb1d8538476af2243bc00542d72fc67",
+    "team-collaboration-app/tests/learner/invitationRegressions.test.ts": "87a6a36436348d6dfc01626b8759eef1855751603ba7f57c98282136692f2d69"
+  },
+  "output": "evidence/runs/green-1.txt",
+  "outputSha256": "70d9f4fc1f4cb72d8c7c4761be4899cbef63993d3331d4e376b1bba3bed96186"
+}

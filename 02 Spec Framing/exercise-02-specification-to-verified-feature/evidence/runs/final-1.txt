@@ -1,0 +1,362 @@
+Command: node scripts/verify-feature.mjs
+Repository commit: d0bc0c11e7a65463cdbecb0613640ba4e73206d6
+Started at: 2026-11-30T11:05:00.517Z
+Finished at: 2026-11-30T11:05:01.327Z
+
+TAP version 13
+# (node:30212) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authorized creation normalizes email and uses the configured expiry
+ok 1 - authorized creation normalizes email and uses the configured expiry
+  ---
+  duration_ms: 4.1332
+  type: 'test'
+  ...
+# Subtest: an active admin listed in inviteRoles may create an invitation
+ok 2 - an active admin listed in inviteRoles may create an invitation
+  ---
+  duration_ms: 0.2883
+  type: 'test'
+  ...
+# Subtest: members and suspended actors cannot create invitations
+ok 3 - members and suspended actors cannot create invitations
+  ---
+  duration_ms: 0.4326
+  type: 'test'
+  ...
+# Subtest: target roles and the guest policy are enforced
+ok 4 - target roles and the guest policy are enforced
+  ---
+  duration_ms: 1.4984
+  type: 'test'
+  ...
+# Subtest: invalid email addresses are rejected without mutation
+ok 5 - invalid email addresses are rejected without mutation
+  ---
+  duration_ms: 0.2121
+  type: 'test'
+  ...
+# Subtest: existing member email comparison is case-insensitive
+ok 6 - existing member email comparison is case-insensitive
+  ---
+  duration_ms: 0.1317
+  type: 'test'
+  ...
+# Subtest: an unexpired pending invitation blocks a case-insensitive duplicate
+ok 7 - an unexpired pending invitation blocks a case-insensitive duplicate
+  ---
+  duration_ms: 0.2447
+  type: 'test'
+  ...
+# Subtest: an expired pending invitation does not block a replacement
+ok 8 - an expired pending invitation does not block a replacement
+  ---
+  duration_ms: 0.1429
+  type: 'test'
+  ...
+# Subtest: duplicate invitation identifiers are rejected
+ok 9 - duplicate invitation identifiers are rejected
+  ---
+  duration_ms: 0.3033
+  type: 'test'
+  ...
+# Subtest: accepting a pending invitation adds one member and finalizes the invitation
+ok 10 - accepting a pending invitation adds one member and finalizes the invitation
+  ---
+  duration_ms: 0.5951
+  type: 'test'
+  ...
+# Subtest: expired invitations cannot be accepted
+ok 11 - expired invitations cannot be accepted
+  ---
+  duration_ms: 0.1736
+  type: 'test'
+  ...
+# Subtest: accepted and revoked invitations cannot be accepted
+ok 12 - accepted and revoked invitations cannot be accepted
+  ---
+  duration_ms: 0.1413
+  type: 'test'
+  ...
+# Subtest: acceptance rejects a duplicate member identifier
+ok 13 - acceptance rejects a duplicate member identifier
+  ---
+  duration_ms: 0.0973
+  type: 'test'
+  ...
+# Subtest: an authorized actor may revoke a pending invitation only once
+ok 14 - an authorized actor may revoke a pending invitation only once
+  ---
+  duration_ms: 0.1927
+  type: 'test'
+  ...
+# Subtest: unauthorized actors and expired invitations cannot be revoked
+ok 15 - unauthorized actors and expired invitations cannot be revoked
+  ---
+  duration_ms: 0.1195
+  type: 'test'
+  ...
+# Subtest: unknown invitation identifiers are rejected
+ok 16 - unknown invitation identifiers are rejected
+  ---
+  duration_ms: 0.0956
+  type: 'test'
+  ...
+# Subtest: workspace policy can remove an owner's invitation permission
+ok 17 - workspace policy can remove an owner's invitation permission
+  ---
+  duration_ms: 0.1599
+  type: 'test'
+  ...
+# Subtest: expiry uses the policy value rather than a hard-coded week
+ok 18 - expiry uses the policy value rather than a hard-coded week
+  ---
+  duration_ms: 0.1599
+  type: 'test'
+  ...
+# Subtest: an invitation expiring exactly now permits a new invitation with a new ID
+ok 19 - an invitation expiring exactly now permits a new invitation with a new ID
+  ---
+  duration_ms: 0.1711
+  type: 'test'
+  ...
+# Subtest: accepting a guest normalizes member identity and cannot be repeated
+ok 20 - accepting a guest normalizes member identity and cannot be repeated
+  ---
+  duration_ms: 0.1936
+  type: 'test'
+  ...
+# Subtest: finalized invitations allow a new invitation but never a reused ID
+ok 21 - finalized invitations allow a new invitation but never a reused ID
+  ---
+  duration_ms: 0.2107
+  type: 'test'
+  ...
+# Subtest: rejected creation preserves deeply frozen input and result state
+ok 22 - rejected creation preserves deeply frozen input and result state
+  ---
+  duration_ms: 0.3203
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.212
+TAP version 13
+# (node:18728) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-05: repeating acceptance on the returned state never adds a second member
+ok 1 - INV-05: repeating acceptance on the returned state never adds a second member
+  ---
+  duration_ms: 5.4197
+  type: 'test'
+  ...
+# Subtest: INV-07: finalized and unknown invitations take precedence over expiry on accept
+ok 2 - INV-07: finalized and unknown invitations take precedence over expiry on accept
+  ---
+  duration_ms: 1.4123
+  type: 'test'
+  ...
+# Subtest: INV-04: acceptance succeeds one millisecond before expiry
+ok 3 - INV-04: acceptance succeeds one millisecond before expiry
+  ---
+  duration_ms: 1.5092
+  type: 'test'
+  ...
+# Subtest: INV-04: expiry compares instants, not strings, when now carries an offset
+ok 4 - INV-04: expiry compares instants, not strings, when now carries an offset
+  ---
+  duration_ms: 0.617
+  type: 'test'
+  ...
+# Subtest: INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged
+ok 5 - INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged
+  ---
+  duration_ms: 2.1644
+  type: 'test'
+  ...
+# Subtest: D-1 (review R-01): a mixed-case stored member email blocks acceptance of a normalized invitation
+ok 6 - D-1 (review R-01): a mixed-case stored member email blocks acceptance of a normalized invitation
+  ---
+  duration_ms: 0.7922
+  type: 'test'
+  ...
+# Subtest: INV-05 (review R-02): the new member's name and email are both the normalized invitation email
+ok 7 - INV-05 (review R-02): the new member's name and email are both the normalized invitation email
+  ---
+  duration_ms: 0.4642
+  type: 'test'
+  ...
+# (node:17860) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-03: clearly invalid email shapes are rejected without mutation
+ok 8 - INV-03: clearly invalid email shapes are rejected without mutation
+  ---
+  duration_ms: 4.935
+  type: 'test'
+  ...
+# Subtest: INV-03: padded mixed-case input is accepted and stored normalized
+ok 9 - INV-03: padded mixed-case input is accepted and stored normalized
+  ---
+  duration_ms: 2.49
+  type: 'test'
+  ...
+# Subtest: INV-03: a suspended member's email still counts as an existing member
+ok 10 - INV-03: a suspended member's email still counts as an existing member
+  ---
+  duration_ms: 0.6404
+  type: 'test'
+  ...
+# Subtest: INV-01/INV-07: an unknown actor is unauthorized
+ok 11 - INV-01/INV-07: an unknown actor is unauthorized
+  ---
+  duration_ms: 0.6703
+  type: 'test'
+  ...
+# Subtest: INV-07: authorization is checked before email validation
+ok 12 - INV-07: authorization is checked before email validation
+  ---
+  duration_ms: 0.3087
+  type: 'test'
+  ...
+# Subtest: INV-01: service authorization agrees with teamPolicy.canManageInvitations for every fixture member
+ok 13 - INV-01: service authorization agrees with teamPolicy.canManageInvitations for every fixture member
+  ---
+  duration_ms: 0.5618
+  type: 'test'
+  ...
+# Subtest: INV-07: successful creation on deeply frozen input returns a new invitations array
+ok 14 - INV-07: successful creation on deeply frozen input returns a new invitations array
+  ---
+  duration_ms: 0.7839
+  type: 'test'
+  ...
+# Subtest: INV-03 (review R-01): a mixed-case, padded stored member email still blocks a new invitation
+ok 15 - INV-03 (review R-01): a mixed-case, padded stored member email still blocks a new invitation
+  ---
+  duration_ms: 0.5323
+  type: 'test'
+  ...
+# Subtest: INV-01 (review R-05): a suspended owner or admin is unauthorized even though their role is in inviteRoles
+ok 16 - INV-01 (review R-05): a suspended owner or admin is unauthorized even though their role is in inviteRoles
+  ---
+  duration_ms: 0.9198
+  type: 'test'
+  ...
+# (node:12928) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-08: the first demo ID starts at 501
+ok 17 - INV-08: the first demo ID starts at 501
+  ---
+  duration_ms: 1.4958
+  type: 'test'
+  ...
+# Subtest: INV-08: the next ID is one past the highest numeric suffix for the prefix
+ok 18 - INV-08: the next ID is one past the highest numeric suffix for the prefix
+  ---
+  duration_ms: 0.3166
+  type: 'test'
+  ...
+# Subtest: INV-08: IDs with other prefixes or non-numeric suffixes are ignored
+ok 19 - INV-08: IDs with other prefixes or non-numeric suffixes are ignored
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: INV-08: demo member IDs never collide with the fixture members
+ok 20 - INV-08: demo member IDs never collide with the fixture members
+  ---
+  duration_ms: 0.3416
+  type: 'test'
+  ...
+# (node:19332) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-08: every error code has a distinct, non-empty message
+ok 21 - INV-08: every error code has a distinct, non-empty message
+  ---
+  duration_ms: 1.2507
+  type: 'test'
+  ...
+# (node:42740) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+ok 22 - D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+  ---
+  duration_ms: 3.1968
+  type: 'test'
+  ...
+# (node:35128) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-04: expiry is reached when now equals expiresAt
+ok 23 - INV-04: expiry is reached when now equals expiresAt
+  ---
+  duration_ms: 1.2267
+  type: 'test'
+  ...
+# Subtest: INV-04: an invitation is not expired one millisecond earlier
+ok 24 - INV-04: an invitation is not expired one millisecond earlier
+  ---
+  duration_ms: 0.2252
+  type: 'test'
+  ...
+# Subtest: INV-04: an invitation is expired after expiresAt
+ok 25 - INV-04: an invitation is expired after expiresAt
+  ---
+  duration_ms: 0.2781
+  type: 'test'
+  ...
+# Subtest: INV-04: offset timestamps are compared as instants
+ok 26 - INV-04: offset timestamps are compared as instants
+  ---
+  duration_ms: 0.2529
+  type: 'test'
+  ...
+# (node:5916) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-07: authorization precedes not-found on revoke
+ok 27 - INV-07: authorization precedes not-found on revoke
+  ---
+  duration_ms: 3.2082
+  type: 'test'
+  ...
+# Subtest: INV-07: finalized and unknown invitations take precedence over expiry on revoke
+ok 28 - INV-07: finalized and unknown invitations take precedence over expiry on revoke
+  ---
+  duration_ms: 0.582
+  type: 'test'
+  ...
+# Subtest: INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+ok 29 - INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+  ---
+  duration_ms: 0.291
+  type: 'test'
+  ...
+# Subtest: INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+ok 30 - INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+  ---
+  duration_ms: 0.3772
+  type: 'test'
+  ...
+# Subtest: INV-01 (review R-05): a suspended owner cannot revoke even though owner is in inviteRoles
+ok 31 - INV-01 (review R-05): a suspended owner cannot revoke even though owner is in inviteRoles
+  ---
+  duration_ms: 0.2702
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.4394
+PASS invitation behavior, learner regressions, and basic UI wiring. Recorded browser review verifies usability.
+
+exit code: 0

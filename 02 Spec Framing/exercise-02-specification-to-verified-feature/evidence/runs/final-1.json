@@ -1,0 +1,31 @@
+{
+  "stage": "final",
+  "commit": "d0bc0c11e7a65463cdbecb0613640ba4e73206d6",
+  "startedAt": "2026-11-30T11:05:00.517Z",
+  "finishedAt": "2026-11-30T11:05:01.327Z",
+  "exitCode": 0,
+  "files": {
+    "team-collaboration-app/src/App.tsx": "9852b5af8321c93659d175d0c83a2162a207936f5925cb8e16fa45f10745f88c",
+    "team-collaboration-app/src/components/TeamInvitations.tsx": "b7268febf046f20c05f22669592b8c76694f32dbbaeb359ae9368ffc7781bce2",
+    "team-collaboration-app/src/data/team.ts": "0dc4775a9bd2d9a616364b9fa055cb16b91aaddc386d5bcdecf892b3f55f85a6",
+    "team-collaboration-app/src/legacy/quickInvite.ts": "9890a45e4238f42bee4f53095d9a1674cc1cd7a695b63d2593f6cab48407b691",
+    "team-collaboration-app/src/main.tsx": "a3c01e26da2169530930ba2e7124859d5d7083d1a0215f171b9eb7c74236997b",
+    "team-collaboration-app/src/services/invitationService.ts": "10f58e159f442025eb0250ddae496e092e61eee79cbdd3b4c90630477f3c5cf8",
+    "team-collaboration-app/src/services/teamPolicy.ts": "d6625c28944bd05c8a817adcc57e22379f34580da593be04e2478f641047c7a3",
+    "team-collaboration-app/src/styles.css": "3e319af3195df1dce30171b2b9c30cb3e6cac4f9453c766295793e18cdf7e7af",
+    "team-collaboration-app/src/types.ts": "2fcd1f698f017607ba8e1e2a333efb4ae6f77f05f6b78b7bef6453e33d7d0423",
+    "team-collaboration-app/src/ui/demoIds.ts": "019bb53d139130ffeaffd1df6830489175754f6d6d382b10d70efe5af18e315b",
+    "team-collaboration-app/src/ui/invitationMessages.ts": "91d70890487ba984b8a1896eb3b58562a389678aa32d8ff784ac6ca62377893a",
+    "team-collaboration-app/tests/invitationService.test.ts": "fb1d07de214cf41f70d186006d5d752ccfade27729bb856a4a6c979d1bc9d3ea",
+    "team-collaboration-app/tests/learner/acceptInvitation.test.ts": "a3d9ed6b88a6d8be7df4a1ab4b743a805ff8e3b5199a7efa5cff7fa47bb7fd85",
+    "team-collaboration-app/tests/learner/createInvitation.test.ts": "9b05d8ef5defcbf2b635bc3cb7803b19f2ecc7bb68f3fbb490044da534cda051",
+    "team-collaboration-app/tests/learner/demoIds.test.ts": "3990812263d6771efc7eb58ab0b97aaa5478fd5fd185ae3cf07665ef428e0e10",
+    "team-collaboration-app/tests/learner/fixtures.ts": "85e310263e43fa6f2f9c93e2693b74018fb1d8538476af2243bc00542d72fc67",
+    "team-collaboration-app/tests/learner/invitationMessages.test.ts": "47715b9b0aa95118b89e515d477b10e76f038dec84b1a3b0601f65b842e1f9a8",
+    "team-collaboration-app/tests/learner/invitationRegressions.test.ts": "87a6a36436348d6dfc01626b8759eef1855751603ba7f57c98282136692f2d69",
+    "team-collaboration-app/tests/learner/isInvitationExpired.test.ts": "a7a6a1915a1d08aedd6958abf50d5aa0d4842e789af178f1c21551e0f8fbf7bf",
+    "team-collaboration-app/tests/learner/revokeInvitation.test.ts": "ba4489e20259e4089e3a9f1290fd49d86b2c45ce40af4941d669c22978ae7538"
+  },
+  "output": "evidence/runs/final-1.txt",
+  "outputSha256": "e7bd9c41c5830834bb70453cbb5d4911b27b3cbb5ebfefc1dd747c83faa84ce6"
+}

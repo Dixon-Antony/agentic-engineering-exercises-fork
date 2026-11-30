@@ -1,0 +1,193 @@
+Command: node scripts/run-learner-tests.mjs
+Repository commit: 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b
+Started at: 2026-11-30T09:18:08.947Z
+Finished at: 2026-11-30T09:18:09.288Z
+
+TAP version 13
+# (node:27292) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-05: repeating acceptance on the returned state never adds a second member
+ok 1 - INV-05: repeating acceptance on the returned state never adds a second member
+  ---
+  duration_ms: 3.5623
+  type: 'test'
+  ...
+# Subtest: INV-07: finalized and unknown invitations take precedence over expiry on accept
+ok 2 - INV-07: finalized and unknown invitations take precedence over expiry on accept
+  ---
+  duration_ms: 1.059
+  type: 'test'
+  ...
+# Subtest: INV-04: acceptance succeeds one millisecond before expiry
+ok 3 - INV-04: acceptance succeeds one millisecond before expiry
+  ---
+  duration_ms: 0.4618
+  type: 'test'
+  ...
+# Subtest: INV-04: expiry compares instants, not strings, when now carries an offset
+ok 4 - INV-04: expiry compares instants, not strings, when now carries an offset
+  ---
+  duration_ms: 0.4912
+  type: 'test'
+  ...
+# Subtest: INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged
+ok 5 - INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged
+  ---
+  duration_ms: 0.942
+  type: 'test'
+  ...
+# (node:2792) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-03: clearly invalid email shapes are rejected without mutation
+ok 6 - INV-03: clearly invalid email shapes are rejected without mutation
+  ---
+  duration_ms: 2.9615
+  type: 'test'
+  ...
+# Subtest: INV-03: padded mixed-case input is accepted and stored normalized
+ok 7 - INV-03: padded mixed-case input is accepted and stored normalized
+  ---
+  duration_ms: 2.2898
+  type: 'test'
+  ...
+# Subtest: INV-03: a suspended member's email still counts as an existing member
+ok 8 - INV-03: a suspended member's email still counts as an existing member
+  ---
+  duration_ms: 0.8724
+  type: 'test'
+  ...
+# Subtest: INV-01/INV-07: an unknown actor is unauthorized
+ok 9 - INV-01/INV-07: an unknown actor is unauthorized
+  ---
+  duration_ms: 0.4386
+  type: 'test'
+  ...
+# Subtest: INV-07: authorization is checked before email validation
+ok 10 - INV-07: authorization is checked before email validation
+  ---
+  duration_ms: 2.1732
+  type: 'test'
+  ...
+# Subtest: INV-01: service authorization agrees with teamPolicy.canManageInvitations for every fixture member
+ok 11 - INV-01: service authorization agrees with teamPolicy.canManageInvitations for every fixture member
+  ---
+  duration_ms: 0.6253
+  type: 'test'
+  ...
+# Subtest: INV-07: successful creation on deeply frozen input returns a new invitations array
+ok 12 - INV-07: successful creation on deeply frozen input returns a new invitations array
+  ---
+  duration_ms: 0.6466
+  type: 'test'
+  ...
+# (node:17736) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-08: the first demo ID starts at 501
+ok 13 - INV-08: the first demo ID starts at 501
+  ---
+  duration_ms: 1.2486
+  type: 'test'
+  ...
+# Subtest: INV-08: the next ID is one past the highest numeric suffix for the prefix
+ok 14 - INV-08: the next ID is one past the highest numeric suffix for the prefix
+  ---
+  duration_ms: 0.3129
+  type: 'test'
+  ...
+# Subtest: INV-08: IDs with other prefixes or non-numeric suffixes are ignored
+ok 15 - INV-08: IDs with other prefixes or non-numeric suffixes are ignored
+  ---
+  duration_ms: 0.1896
+  type: 'test'
+  ...
+# Subtest: INV-08: demo member IDs never collide with the fixture members
+ok 16 - INV-08: demo member IDs never collide with the fixture members
+  ---
+  duration_ms: 0.5416
+  type: 'test'
+  ...
+# (node:19100) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-08: every error code has a distinct, non-empty message
+ok 17 - INV-08: every error code has a distinct, non-empty message
+  ---
+  duration_ms: 1.2034
+  type: 'test'
+  ...
+# Subtest: INV-08: the duplicate-membership message explains the rejection
+ok 18 - INV-08: the duplicate-membership message explains the rejection
+  ---
+  duration_ms: 0.2161
+  type: 'test'
+  ...
+# (node:37884) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+ok 19 - D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+  ---
+  duration_ms: 3.1465
+  type: 'test'
+  ...
+# (node:38576) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-04: expiry is reached when now equals expiresAt
+ok 20 - INV-04: expiry is reached when now equals expiresAt
+  ---
+  duration_ms: 1.3967
+  type: 'test'
+  ...
+# Subtest: INV-04: an invitation is not expired one millisecond earlier
+ok 21 - INV-04: an invitation is not expired one millisecond earlier
+  ---
+  duration_ms: 0.2284
+  type: 'test'
+  ...
+# Subtest: INV-04: an invitation is expired after expiresAt
+ok 22 - INV-04: an invitation is expired after expiresAt
+  ---
+  duration_ms: 0.1488
+  type: 'test'
+  ...
+# Subtest: INV-04: offset timestamps are compared as instants
+ok 23 - INV-04: offset timestamps are compared as instants
+  ---
+  duration_ms: 0.1656
+  type: 'test'
+  ...
+# (node:14664) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INV-07: authorization precedes not-found on revoke
+ok 24 - INV-07: authorization precedes not-found on revoke
+  ---
+  duration_ms: 2.014
+  type: 'test'
+  ...
+# Subtest: INV-07: finalized and unknown invitations take precedence over expiry on revoke
+ok 25 - INV-07: finalized and unknown invitations take precedence over expiry on revoke
+  ---
+  duration_ms: 0.6158
+  type: 'test'
+  ...
+# Subtest: INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+ok 26 - INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+  ---
+  duration_ms: 0.2653
+  type: 'test'
+  ...
+# Subtest: INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+ok 27 - INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+  ---
+  duration_ms: 0.6739
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.7514
+
+exit code: 0

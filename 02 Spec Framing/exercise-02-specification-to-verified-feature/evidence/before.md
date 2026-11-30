@@ -9,7 +9,7 @@
   - Upstream `main` is 6 releases newer (v7.0.2, `22f0b46`). A marketplace install would have changed the revision and the user's global plugin settings.
   - The skills present at this revision are brainstorming, writing-plans, executing-plans, subagent-driven-development, test-driven-development, requesting-code-review, receiving-code-review, verification-before-completion, using-git-worktrees and finishing-a-development-branch, plus others.
 - Runtime: Node.js v22.15.0, npm 10.9.2, Git 2.55.0.windows.3, Windows 11. Chrome and Edge are installed for the browser demonstration.
-- Assessment started: 2026-11-30T07:45Z.
+- Assessment started: about 2026-11-30T07:30Z (baseline capture at 07:37:12Z).
 
 ## Findings
 

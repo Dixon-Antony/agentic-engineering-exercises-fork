@@ -1,0 +1,36 @@
+Command: node scripts/run-learner-tests.mjs
+Repository commit: 50a652e2878a242f0c22c1ef51294082d669f2b2
+Started at: 2026-11-30T09:06:09.733Z
+Finished at: 2026-11-30T09:06:09.970Z
+
+TAP version 13
+# (node:36440) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+not ok 1 - D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+  ---
+  duration_ms: 0.8952
+  type: 'test'
+  location: 'C:\\CodeWalnut\\agentic-engineering-exercises-fork\\02 Spec Framing\\exercise-02-specification-to-verified-feature\\team-collaboration-app\\tests\\learner\\invitationRegressions.test.ts:16:1'
+  failureType: 'testCodeFailure'
+  error: 'Invitation lifecycle is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    acceptInvitation (file:///C:/CodeWalnut/agentic-engineering-exercises-fork/02%20Spec%20Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/services/invitationService.ts:14:9)
+    TestContext.<anonymous> (file:///C:/CodeWalnut/agentic-engineering-exercises-fork/02%20Spec%20Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/tests/learner/invitationRegressions.test.ts:30:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.4066
+
+exit code: 1

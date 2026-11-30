@@ -1,0 +1,341 @@
+{
+  "superpowersRevision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+  "authorSessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+  "integration": "Superpowers was loaded per session with `claude --plugin-dir <local clone>` checked out at b36e0829c6d0140e93cfef2ca599b1b07d4a7797 (git worktree of https://github.com/obra/superpowers). It was not installed from a marketplace, so the pinned revision stays exact and the user's global plugin settings are unchanged. The plugin's SessionStart hook ran on Windows. Execution used executing-plans (sequential) rather than subagent-driven-development, so each red, green and final capture could happen at an explicit, human-checked step in a headless session. The independent review ran in a separate fresh `claude -p` session, not as a subagent of the author session.",
+  "design": {
+    "path": "team-collaboration-app/docs/superpowers/specs/2026-11-30-team-invitations-design.md",
+    "commit": "0ed15f72a6c3ad3bbc1616e28b878c3b43b37184",
+    "approvedAt": "2026-11-30T08:57:09.626Z",
+    "approvalProof": {
+      "path": "evidence/author-session.txt",
+      "line": 721,
+      "excerpt": "I approve section 4 and the complete design as presented. Write the full design spec to docs/superpowers/specs/2026-11-30-team-invitations-design.md now (covering INV-01 through INV-08 explicitly, decision D-1, the open question, and the traceability table). Do not commit and do not start planning or implementation yet."
+    }
+  },
+  "plan": {
+    "path": "team-collaboration-app/docs/superpowers/plans/2026-11-30-team-invitations.md",
+    "commit": "1e9ef7871dd485355d79fcc3e7c6ec7eb4db5665"
+  },
+  "skills": [
+    {
+      "name": "brainstorming",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:brainstorming",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T07:38:22.444Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 35,
+        "excerpt": "<command-name>/superpowers:brainstorming</command-name>"
+      }
+    },
+    {
+      "name": "writing-plans",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:writing-plans",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T08:58:54.428Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 756,
+        "excerpt": "[tool_use Skill toolu_01JR6rHqUhxoE1n7oUSPNLgB] {\"skill\":\"superpowers:writing-plans\",\"args\":\"Create the implementation plan from docs/superpowers/specs/2026-11-30-team-invitations-design.md, save to docs/superpowers/plans/2026-11-30-team-invitations.md. Tasks \\\"### Task N: ...\\\" linked to INV-01..INV-08 and D-1; exact files; interfaces; learner tests first; commands npm run test:invitations, test:learner, check:feature, agent:check, delivery:capture red/green/final. Task 1 = D-1 red regression committed with production unchanged, then red capture. Do not commit, do not execute.\"}"
+      }
+    },
+    {
+      "name": "executing-plans",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:executing-plans",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T09:05:03.498Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 1144,
+        "excerpt": "[tool_use Skill toolu_01NmkHuRLhakCGisaSeygXLt] {\"skill\":\"superpowers:executing-plans\",\"args\":\"Execute docs/superpowers/plans/2026-11-30-team-invitations.md — this turn ONLY Task 1 (D-1 red regression, commit, red capture), then stop. Workspace: current branch exercise-spec-02-verified-feature is the feature branch; verify with using-git-worktrees but do not create a worktree. Use test-driven-development.\"}"
+      }
+    },
+    {
+      "name": "using-git-worktrees",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:using-git-worktrees",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T09:05:07.618Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 1212,
+        "excerpt": "[tool_use Skill toolu_011eUVCmXPyLyw8xu19Bo671] {\"skill\":\"superpowers:using-git-worktrees\",\"args\":\"Verify only: current branch exercise-spec-02-verified-feature is the dedicated feature branch; human partner instructs NOT to create a new worktree because evidence paths depend on this checkout.\"}"
+      }
+    },
+    {
+      "name": "test-driven-development",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:test-driven-development",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T09:05:34.065Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 1420,
+        "excerpt": "[tool_use Skill toolu_019SPL3mc2Hb7iYqLzhYRbHV] {\"skill\":\"superpowers:test-driven-development\",\"args\":\"Task 1 only: write the D-1 red regression tests/learner/invitationRegressions.test.ts, watch it fail for missing behavior, commit with production unchanged, run delivery:capture -- red. No production code this turn.\"}"
+      }
+    },
+    {
+      "name": "systematic-debugging",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:systematic-debugging",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T09:13:22.541Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 3152,
+        "excerpt": "[tool_use Skill toolu_01KU2LtFm2BSQAb3YTSpGLyP] {\"skill\":\"superpowers:systematic-debugging\",\"args\":\"Browser smoke check: console shows \\\"Failed to load resource: 404\\\" on the Team Invitations app (Vite dev server, port 5176). Identify which URL 404s before changing any code.\"}"
+      }
+    },
+    {
+      "name": "requesting-code-review",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:requesting-code-review",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T09:18:14.879Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 3877,
+        "excerpt": "[tool_use Skill toolu_01Kfa3n2ncUk2BbrqZRBCXNK] {\"skill\":\"superpowers:requesting-code-review\",\"args\":\"Completed Team Invitations feature, base ecff9a9c13e666900ab274f9f7ae3e6199d8ac94, head 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b. Human partner requires an independent reviewer: do NOT dispatch a subagent; produce a self-contained review prompt for a separate fresh session, following ../docs/review-brief.md.\"}"
+      }
+    },
+    {
+      "name": "receiving-code-review",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:receiving-code-review",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T10:58:00.944Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 4289,
+        "excerpt": "[tool_use Skill toolu_01AoF6E9b21MLjHK2hHGExSh] {\"skill\":\"superpowers:receiving-code-review\",\"args\":\"Findings R-01..R-07 in ../evidence/review.json for commit 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b. Verify each against code; fix valid ones with TDD; dispositions Addressed/Rejected/Deferred (Deferred only Minor).\"}"
+      }
+    },
+    {
+      "name": "verification-before-completion",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "invocation": "superpowers:verification-before-completion",
+      "sessionId": "5b99ef23-508b-404c-aa8b-1aa44107547f",
+      "at": "2026-11-30T11:04:16.394Z",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 4935,
+        "excerpt": "[tool_use Skill toolu_01KjS7Apn7rkAPyULuaUBeQZ] {\"skill\":\"superpowers:verification-before-completion\",\"args\":\"Verify committed HEAD d0bc0c1 against INV-01..INV-08 and D-1 with fresh runs of npm run test:invitations, test:learner, check:feature, agent:check before running delivery:capture -- final.\"}"
+      }
+    }
+  ],
+  "runs": {
+    "baseline": "evidence/runs/baseline-1.json",
+    "red": "evidence/runs/red-1.json",
+    "green": "evidence/runs/green-completed.json",
+    "final": "evidence/runs/final-1.json"
+  },
+  "review": {
+    "sessionId": "72496a21-a844-4ac2-89ad-4dcdef8a7f04",
+    "commit": "1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b",
+    "startedAt": "2026-11-30T09:19:14.254Z",
+    "finishedAt": "2026-11-30T09:22:45.486Z",
+    "proof": {
+      "path": "evidence/review-session.txt",
+      "line": 1161,
+      "excerpt": "  \"reviewedCommit\": \"1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b\","
+    },
+    "resolutions": [
+      {
+        "id": "R-01",
+        "status": "Addressed",
+        "reason": "Valid test gap: mutation M1 (comparing stored emails without normalizing) survived both suites. Added create and accept learner tests with a mixed-case, padded stored member email. Both fail against M1 and pass on the real code.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4759,
+          "excerpt": "| R-01 | Important | **Addressed** | Valid gap. Mutation M1 (comparing stored emails without normalizing) passed both suites. Added create and accept tests with a mixed-case, padded stored member email; both fail against M1. | `tests/learner/createInvitation.test.ts`, `tests/learner/acceptInvitation.test.ts` | `f40cbbe` |"
+        },
+        "changedFile": "team-collaboration-app/tests/learner/createInvitation.test.ts"
+      },
+      {
+        "id": "R-02",
+        "status": "Addressed",
+        "reason": "Valid test gap: mutation M7 (name: invitation.email) survived. Added a full member-shape assertion for a padded, mixed-case invitation. It fails against M7.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4760,
+          "excerpt": "| R-02 | Important | **Addressed** | Valid gap. Mutation M7 (`name: invitation.email`) passed both suites. Added a check of the full member shape for a padded, mixed-case guest invitation; it fails against M7. | `tests/learner/acceptInvitation.test.ts` | `f40cbbe` |"
+        },
+        "changedFile": "team-collaboration-app/tests/learner/acceptInvitation.test.ts"
+      },
+      {
+        "id": "R-03",
+        "status": "Deferred",
+        "reason": "D-1 is the human partner's recorded design decision on a gap the specification doesn't cover. Product-owner confirmation isn't available in this exercise, and the approved design must stay unchanged.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4761,
+          "excerpt": "| R-03 | Minor | **Deferred** | Accurate, but not something code can fix. D-1 is your decision as human partner and was recorded and approved in the design. Product-owner confirmation is outside this session, and the design can't be edited. Owner: you (human partner). Next step: get product-owner confirmation of D-1, or record that you accept the risk, in `evidence/comparison.md` under Remaining questions. If the answer is no, remove the check in `acceptInvitation` and its tests, as design §7 describes. | — | — |"
+        },
+        "owner": "Learner (human partner), with the product owner",
+        "nextStep": "Get product-owner confirmation of D-1, or record accepted risk. If rejected, remove the acceptInvitation MEMBER_EXISTS check and its tests, as design section 7 describes."
+      },
+      {
+        "id": "R-04",
+        "status": "Deferred",
+        "reason": "Accurate: red-1 fails on 'not implemented', not on the missing guard. The regression test and history must stay unchanged. A mutation run with only the D-1 guard removed shows the test fails for the D-1 reason (evidence/raw/r04-d1-guard-mutation.txt).",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4762,
+          "excerpt": "| R-04 | Minor | **Deferred** | Accurate: `red-1` fails on \"not implemented\", not on the missing D-1 guard. The regression test can't change and history can't be rewritten. I've produced the missing proof: with only the D-1 line removed from `acceptInvitation`, the test fails for the D-1 reason (`expected: false, actual: true`, node exit code 1). The log is at `C:\\Users\\dixon\\AppData\\Local\\Temp\\claude\\c79ef3306180a31e\\5b99ef23-508b-404c-aa8b-1aa44107547f\\scratchpad\\r04-d1-guard-mutation.txt`. Owner: author (evidence step). Next step: cite this log in `evidence/comparison.md`. | — | — |"
+        },
+        "owner": "Learner (evidence author)",
+        "nextStep": "Keep the mutation log with the evidence and note it in comparison.md; in future cycles, add the guard in a separate commit from the rest of the implementation."
+      },
+      {
+        "id": "R-05",
+        "status": "Addressed",
+        "reason": "Valid: mutation M6 (dropping the active check) survived the learner suite. Added suspended owner/admin create tests and a suspended-owner revoke test. Both fail against M6.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4763,
+          "excerpt": "| R-05 | Minor | **Addressed** | Valid. M6 (dropping the `active` check) passed every learner test. Added a suspended owner/admin create test and a suspended-owner revoke test; both fail against M6. | `tests/learner/createInvitation.test.ts`, `tests/learner/revokeInvitation.test.ts` | `f40cbbe` |"
+        },
+        "changedFile": "team-collaboration-app/tests/learner/revokeInvitation.test.ts"
+      },
+      {
+        "id": "R-06",
+        "status": "Addressed",
+        "reason": "Valid: the assertion mirrored the literal message text. It was removed, and the remaining test checks behaviour: every code has a distinct, non-empty message.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4764,
+          "excerpt": "| R-06 | Minor | **Addressed** | Valid: the test only repeated the literal text from the implementation. Removed it; the first test still checks that every code has a non-empty message and no two codes share one. | `tests/learner/invitationMessages.test.ts` | `d796e00` |"
+        },
+        "changedFile": "team-collaboration-app/tests/learner/invitationMessages.test.ts"
+      },
+      {
+        "id": "R-07",
+        "status": "Addressed",
+        "reason": "Valid display issue: `now` is now component state refreshed every 30 seconds, so the expired badge updates while the page is idle. A browser test with the clock jumped forward failed before the fix and passed after it.",
+        "proof": {
+          "path": "evidence/author-session.txt",
+          "line": 4765,
+          "excerpt": "| R-07 | Minor | **Addressed** | Valid. `now` is now component state, refreshed every 30 seconds, so the \"expired\" badge updates while the page is idle. | `src/components/TeamInvitations.tsx` | `d0bc0c1` |"
+        },
+        "changedFile": "team-collaboration-app/src/components/TeamInvitations.tsx"
+      }
+    ]
+  },
+  "ui": {
+    "commit": "d0bc0c11e7a65463cdbecb0613640ba4e73206d6",
+    "proof": {
+      "path": "evidence/author-session.txt",
+      "line": 4818,
+      "excerpt": "git rev-parse HEAD: d0bc0c11e7a65463cdbecb0613640ba4e73206d6\nuncommitted src/tests changes: none\napp URL: http://127.0.0.1:5176/\nstarted: 2026-11-30T11:03:18.339Z\n\nbrowser: Chrome 157.0.8103.79\n\n== Starting state\n  ACTION  open http://127.0.0.1:5176/\n  OBSERVE heading \"Team Invitations\" visible; policy note: \"Expiry 7 days · Guest invites disabled\"\n  OBSERVE member cards: USR-201, USR-228, USR-244, USR-251\n  OBSERVE invitation list: \"No invitations yet.\"\n  OBSERVE acting as (default): Asha Rao (owner, active)"
+    }
+  },
+  "coverage": [
+    {
+      "id": "INV-01",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 60,
+        "excerpt": "  return actor !== undefined && actor.status === \"active\" && state.policy.inviteRoles.includes(actor.role);"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/createInvitation.test.ts",
+        "line": 84,
+        "excerpt": "test(\"INV-01 (review R-05): a suspended owner or admin is unauthorized even though their role is in inviteRoles\", () => {"
+      }
+    },
+    {
+      "id": "INV-02",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 70,
+        "excerpt": "  if (input.role === \"guest\" && !state.policy.allowGuestInvites) return reject(state, \"GUEST_DISABLED\");"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/invitationService.test.ts",
+        "line": 73,
+        "excerpt": "test(\"target roles and the guest policy are enforced\", () => {"
+      }
+    },
+    {
+      "id": "INV-03",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 38,
+        "excerpt": "  return members.some((member) => normalizeEmail(member.email) === normalizedEmail);"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/createInvitation.test.ts",
+        "line": 76,
+        "excerpt": "test(\"INV-03 (review R-01): a mixed-case, padded stored member email still blocks a new invitation\", () => {"
+      }
+    },
+    {
+      "id": "INV-04",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 22,
+        "excerpt": "  return Date.parse(now) >= Date.parse(invitation.expiresAt);"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/isInvitationExpired.test.ts",
+        "line": 9,
+        "excerpt": "test(\"INV-04: expiry is reached when now equals expiresAt\", () => {"
+      }
+    },
+    {
+      "id": "INV-05",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 101,
+        "excerpt": "  if (invitation.status !== \"pending\") return reject(state, \"INVITATION_FINAL\");"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/acceptInvitation.test.ts",
+        "line": 9,
+        "excerpt": "test(\"INV-05: repeating acceptance on the returned state never adds a second member\", () => {"
+      }
+    },
+    {
+      "id": "INV-06",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 133,
+        "excerpt": "  const revoked: TeamInvitation = { ...invitation, status: \"revoked\" };"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/revokeInvitation.test.ts",
+        "line": 36,
+        "excerpt": "test(\"INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array\", () => {"
+      }
+    },
+    {
+      "id": "INV-07",
+      "implementation": {
+        "path": "team-collaboration-app/src/services/invitationService.ts",
+        "line": 25,
+        "excerpt": "function reject(state: InvitationState, code: InvitationErrorCode): InvitationActionResult {"
+      },
+      "verification": {
+        "path": "team-collaboration-app/tests/learner/acceptInvitation.test.ts",
+        "line": 46,
+        "excerpt": "test(\"INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged\", () => {"
+      }
+    },
+    {
+      "id": "INV-08",
+      "implementation": {
+        "path": "team-collaboration-app/src/App.tsx",
+        "line": 29,
+        "excerpt": "    const result = createInvitation(state, { invitationId, actorId, email, role, now: new Date().toISOString() });"
+      },
+      "verification": {
+        "path": "evidence/ui.md",
+        "line": 38,
+        "excerpt": "## Reject without mutation"
+      }
+    }
+  ]
+}

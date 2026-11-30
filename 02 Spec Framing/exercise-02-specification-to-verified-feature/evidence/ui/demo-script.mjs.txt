@@ -1,0 +1,152 @@
+// Task 10 browser demonstration: real user actions in installed Chrome, printed step by step.
+// Usage: node demo.mjs <baseUrl> <screenshotDir> <repoDir>
+import { chromium } from "playwright-core";
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+
+const [BASE_URL, SHOT_DIR, REPO_DIR] = process.argv.slice(2);
+const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_DIR, encoding: "utf8" }).trim();
+const dirty = execFileSync("git", ["status", "--short", "--", "src", "tests"], { cwd: REPO_DIR, encoding: "utf8" }).trim();
+console.log(`git rev-parse HEAD: ${head}`);
+console.log(`uncommitted src/tests changes: ${dirty === "" ? "none" : "\n" + dirty}`);
+console.log(`app URL: ${BASE_URL}`);
+console.log(`started: ${new Date().toISOString()}\n`);
+
+let failures = 0;
+const step = (text) => console.log(`  ACTION  ${text}`);
+const saw = (text) => console.log(`  OBSERVE ${text}`);
+const expect = (label, ok, detail) => {
+  if (!ok) failures++;
+  console.log(`  ${ok ? "CHECK ✓" : "CHECK ✗"} ${label}${detail !== undefined ? ` (${detail})` : ""}`);
+};
+
+const browser = await chromium.launch({
+  executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  headless: true
+});
+console.log(`browser: Chrome ${browser.version()}\n`);
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+const consoleErrors = [];
+page.on("console", (m) => {
+  if (m.type() !== "error") return;
+  consoleErrors.push(`${m.text()} @ ${m.location().url}`);
+});
+
+const section = page.locator("section.invitations");
+const actor = section.getByLabel("Acting as");
+const email = section.getByLabel("Email");
+const role = section.getByLabel("Role");
+const send = section.getByRole("button", { name: "Send invitation" });
+const status = section.getByRole("status");
+const rows = section.locator("tbody tr");
+const row = (id) => section.locator("tbody tr", { hasText: id });
+const cards = page.locator(".member-card");
+const shot = async (name) => {
+  const file = path.join(SHOT_DIR, name);
+  await page.screenshot({ path: file, fullPage: true });
+  saw(`screenshot saved: ui/${name}`);
+};
+const describeRow = async (r) => (await r.locator("td").allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim()).join(" | ");
+const actorLabel = async () => (await actor.locator("option:checked").innerText()).trim();
+
+// ---------------- Starting state ----------------
+console.log("== Starting state");
+step(`open ${BASE_URL}`);
+await page.goto(BASE_URL);
+await section.getByRole("heading", { name: "Team Invitations" }).waitFor();
+saw(`heading "Team Invitations" visible; policy note: "${(await section.locator(".policy-note").innerText()).trim()}"`);
+saw(`member cards: ${(await cards.locator(".eyebrow").allInnerTexts()).join(", ")}`);
+saw(`invitation list: "${(await section.locator(".empty").innerText()).trim()}"`);
+saw(`acting as (default): ${await actorLabel()}`);
+await shot("0-start.png");
+
+// ---------------- (a) Create and accept ----------------
+console.log("\n== (a) Create and accept");
+step(`keep "Acting as" = ${await actorLabel()}`);
+step('type "new.person@example.test" into Email, choose Role = member, click "Send invitation"');
+await email.fill("new.person@example.test");
+await role.selectOption("member");
+await send.click();
+await row("INV-501").waitFor();
+saw(`feedback: "${(await status.innerText()).trim()}"`);
+saw(`row: ${await describeRow(row("INV-501"))}`);
+expect("invitation INV-501 is pending", (await row("INV-501").locator(".badge-pending").count()) === 1);
+expect("Email field cleared after success", (await email.inputValue()) === "");
+await shot("a1-created.png");
+
+const cardCountBeforeAccept = await cards.count();
+step('click "Accept" on the new.person@example.test row');
+await row("INV-501").getByRole("button", { name: "Accept invitation for new.person@example.test" }).click();
+await row("INV-501").locator(".badge-accepted").waitFor();
+saw(`feedback: "${(await status.innerText()).trim()}"`);
+saw(`row: ${await describeRow(row("INV-501"))}`);
+expect("invitation INV-501 is accepted", (await row("INV-501").locator(".badge-accepted").count()) === 1);
+expect("accepted row offers no actions", (await row("INV-501").getByRole("button").count()) === 0);
+const newCard = cards.filter({ hasText: "USR-501" });
+expect("one member card added", (await cards.count()) === cardCountBeforeAccept + 1, `${cardCountBeforeAccept} → ${await cards.count()}`);
+saw(`new member card: ${(await newCard.innerText()).replace(/\s+/g, " ").trim()}`);
+await shot("a2-accepted.png");
+
+// ---------------- (b) Revoke ----------------
+console.log("\n== (b) Revoke");
+step('type "second@example.test" into Email (Role = member), click "Send invitation"');
+await email.fill("second@example.test");
+await send.click();
+await row("INV-502").waitFor();
+saw(`feedback: "${(await status.innerText()).trim()}"`);
+saw(`row: ${await describeRow(row("INV-502"))}`);
+await shot("b1-second-created.png");
+step('switch "Acting as" to Marcus Lee (admin)');
+await actor.selectOption("USR-228");
+saw(`acting as: ${await actorLabel()}`);
+step('click "Revoke" on the second@example.test row');
+await row("INV-502").getByRole("button", { name: "Revoke invitation for second@example.test" }).click();
+await row("INV-502").locator(".badge-revoked").waitFor();
+saw(`feedback: "${(await status.innerText()).trim()}"`);
+saw(`row: ${await describeRow(row("INV-502"))}`);
+expect("invitation INV-502 is revoked", (await row("INV-502").locator(".badge-revoked").count()) === 1);
+expect("revoked row offers no actions", (await row("INV-502").getByRole("button").count()) === 0);
+await shot("b2-revoked.png");
+
+// ---------------- (c) Reject without mutation ----------------
+console.log("\n== (c) Reject without mutation");
+const snapshot = async () => ({ rows: await rows.allInnerTexts(), cards: await cards.allInnerTexts() });
+
+const before1 = await snapshot();
+saw(`before: ${before1.rows.length} invitation rows, ${before1.cards.length} member cards`);
+step('switch "Acting as" back to Asha Rao (owner); type " IRIS@EXAMPLE.TEST " (padded, upper-case); click "Send invitation"');
+await actor.selectOption("USR-201");
+await email.fill(" IRIS@EXAMPLE.TEST ");
+await send.click();
+await page.locator(".feedback-error").waitFor();
+saw(`feedback (error): "${(await status.innerText()).trim()}"`);
+const after1 = await snapshot();
+expect("MEMBER_EXISTS message shown", (await status.innerText()).trim() === "That email already belongs to a team member.");
+expect("invitation table unchanged", JSON.stringify(after1.rows) === JSON.stringify(before1.rows), `${after1.rows.length} rows`);
+expect("member list unchanged", JSON.stringify(after1.cards) === JSON.stringify(before1.cards), `${after1.cards.length} cards`);
+saw(`email field kept for correction: "${await email.inputValue()}"`);
+await shot("c1-rejected-member-exists.png");
+
+const before2 = await snapshot();
+step('switch "Acting as" to Iris Chen (member); type "third@example.test"; click "Send invitation"');
+await actor.selectOption("USR-244");
+saw(`acting as: ${await actorLabel()}`);
+await email.fill("third@example.test");
+await send.click();
+await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent?.includes("not allowed"));
+saw(`feedback (error): "${(await status.innerText()).trim()}"`);
+const after2 = await snapshot();
+expect("UNAUTHORIZED message shown", (await status.innerText()).trim() === "This actor is not allowed to manage invitations.");
+expect("invitation table unchanged", JSON.stringify(after2.rows) === JSON.stringify(before2.rows), `${after2.rows.length} rows`);
+expect("member list unchanged", JSON.stringify(after2.cards) === JSON.stringify(before2.cards), `${after2.cards.length} cards`);
+await shot("c2-rejected-unauthorized.png");
+
+// ---------------- Wrap up ----------------
+console.log("\n== Console");
+const unexpected = consoleErrors.filter((e) => !/\/favicon\.ico$/.test(e.split(" @ ")[1] ?? ""));
+for (const e of consoleErrors) saw(`browser console error: ${e}`);
+expect("no console errors other than the known starter favicon 404", unexpected.length === 0, `${consoleErrors.length - unexpected.length} favicon 404`);
+await browser.close();
+console.log(`\nfinished: ${new Date().toISOString()}`);
+console.log(failures === 0 ? "DEMO RESULT: all checks passed" : `DEMO RESULT: ${failures} check(s) failed`);
+process.exit(failures === 0 ? 0 : 1);

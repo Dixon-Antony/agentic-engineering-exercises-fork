@@ -1,0 +1,69 @@
+git rev-parse HEAD: d0bc0c11e7a65463cdbecb0613640ba4e73206d6
+uncommitted src/tests changes: none
+app URL: http://127.0.0.1:5176/
+started: 2026-11-30T11:03:18.339Z
+
+browser: Chrome 157.0.8103.79
+
+== Starting state
+  ACTION  open http://127.0.0.1:5176/
+  OBSERVE heading "Team Invitations" visible; policy note: "Expiry 7 days · Guest invites disabled"
+  OBSERVE member cards: USR-201, USR-228, USR-244, USR-251
+  OBSERVE invitation list: "No invitations yet."
+  OBSERVE acting as (default): Asha Rao (owner, active)
+  OBSERVE screenshot saved: ui/0-start.png
+
+== (a) Create and accept
+  ACTION  keep "Acting as" = Asha Rao (owner, active)
+  ACTION  type "new.person@example.test" into Email, choose Role = member, click "Send invitation"
+  OBSERVE feedback: "Invitation INV-501 sent to new.person@example.test."
+  OBSERVE row: new.person@example.test INV-501 | member | pending | 12/7/2026, 4:33:20 PM | Asha Rao | Accept Revoke
+  CHECK ✓ invitation INV-501 is pending
+  CHECK ✓ Email field cleared after success
+  OBSERVE screenshot saved: ui/a1-created.png
+  ACTION  click "Accept" on the new.person@example.test row
+  OBSERVE feedback: "new.person@example.test joined as member (USR-501)."
+  OBSERVE row: new.person@example.test INV-501 | member | accepted | 12/7/2026, 4:33:20 PM | Asha Rao | 
+  CHECK ✓ invitation INV-501 is accepted
+  CHECK ✓ accepted row offers no actions
+  CHECK ✓ one member card added (4 → 5)
+  OBSERVE new member card: USR-501 new.person@example.test new.person@example.test has member access and was last active 0 days ago. Role member Can manage invites no Status active
+  OBSERVE screenshot saved: ui/a2-accepted.png
+
+== (b) Revoke
+  ACTION  type "second@example.test" into Email (Role = member), click "Send invitation"
+  OBSERVE feedback: "Invitation INV-502 sent to second@example.test."
+  OBSERVE row: second@example.test INV-502 | member | pending | 12/7/2026, 4:33:20 PM | Asha Rao | Accept Revoke
+  OBSERVE screenshot saved: ui/b1-second-created.png
+  ACTION  switch "Acting as" to Marcus Lee (admin)
+  OBSERVE acting as: Marcus Lee (admin, active)
+  ACTION  click "Revoke" on the second@example.test row
+  OBSERVE feedback: "Invitation INV-502 revoked."
+  OBSERVE row: second@example.test INV-502 | member | revoked | 12/7/2026, 4:33:20 PM | Asha Rao | 
+  CHECK ✓ invitation INV-502 is revoked
+  CHECK ✓ revoked row offers no actions
+  OBSERVE screenshot saved: ui/b2-revoked.png
+
+== (c) Reject without mutation
+  OBSERVE before: 2 invitation rows, 5 member cards
+  ACTION  switch "Acting as" back to Asha Rao (owner); type " IRIS@EXAMPLE.TEST " (padded, upper-case); click "Send invitation"
+  OBSERVE feedback (error): "That email already belongs to a team member."
+  CHECK ✓ MEMBER_EXISTS message shown
+  CHECK ✓ invitation table unchanged (2 rows)
+  CHECK ✓ member list unchanged (5 cards)
+  OBSERVE email field kept for correction: " IRIS@EXAMPLE.TEST "
+  OBSERVE screenshot saved: ui/c1-rejected-member-exists.png
+  ACTION  switch "Acting as" to Iris Chen (member); type "third@example.test"; click "Send invitation"
+  OBSERVE acting as: Iris Chen (member, active)
+  OBSERVE feedback (error): "This actor is not allowed to manage invitations."
+  CHECK ✓ UNAUTHORIZED message shown
+  CHECK ✓ invitation table unchanged (2 rows)
+  CHECK ✓ member list unchanged (5 cards)
+  OBSERVE screenshot saved: ui/c2-rejected-unauthorized.png
+
+== Console
+  OBSERVE browser console error: Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5176/favicon.ico
+  CHECK ✓ no console errors other than the known starter favicon 404 (1 favicon 404)
+
+finished: 2026-11-30T11:03:22.002Z
+DEMO RESULT: all checks passed

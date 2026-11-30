@@ -1,0 +1,1211 @@
+===== turn file: 01-review.jsonl =====
+[init] session_id=72496a21-a844-4ac2-89ad-4dcdef8a7f04 cwd=C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-02-specification-to-verified-feature\team-collaboration-app model=claude-opus-5-5 claude_code_version=2.1.332 permissionMode=bypassPermissions
+[init] skills: superpowers:brainstorming, superpowers:dispatching-parallel-agents, superpowers:executing-plans, superpowers:finishing-a-development-branch, superpowers:receiving-code-review, superpowers:requesting-code-review, superpowers:subagent-driven-development, superpowers:systematic-debugging, superpowers:test-driven-development, superpowers:using-git-worktrees, superpowers:using-superpowers, superpowers:verification-before-completion, superpowers:writing-plans, superpowers:writing-skills, design, slides, design-sync, dataviz, artifact-diagramming, whiteboard, artifact-capabilities, update-config, verify, debug, code-review, simplify, batch, fewer-permission-prompts, doctor, claude-approvals, loop, schedule, claude-api, run, run-skill-generator, plugin-authoring, anthropic-skills:built-in-browser, anthropic-skills:chrome-browser, anthropic-skills:computer-use, anthropic-skills:deep-research, anthropic-skills:docs, anthropic-skills:docx, anthropic-skills:google-workspace, anthropic-skills:import-memory, anthropic-skills:morning, anthropic-skills:pdf, anthropic-skills:pptx, anthropic-skills:setup-writing-style, anthropic-skills:skill-creator, anthropic-skills:xlsx
+[user]
+You are an independent code reviewer in a fresh session (not the author). The author used superpowers:requesting-code-review to produce the request below; follow it and the review brief. Do not implement fixes.
+
+You are an independent senior code reviewer for a delivery exercise. You did not write this code and have
+no access to the author's session. Review the completed Team Invitations feature against its approved
+specification, design and plan, and return findings in the exact JSON format below.
+
+## Rules
+- READ-ONLY. Do not modify, stage, commit, stash, or check out anything in this checkout; do not move
+  HEAD or switch branches. Use `git show`, `git diff`, `git log`, and file reads. If you need another
+  revision on disk, use `git worktree add <temp-dir> <sha>` outside the repo, and remove it when done.
+- Do NOT implement fixes. Do NOT dispatch subagents or ask another reviewer; do all of the review
+  yourself (in several passes if needed, and say so).
+- Do not assume passing tests prove every requirement. Read the code, and run commands yourself
+  instead of trusting the author's claims.
+
+## Location
+Application directory (run all commands from here):
+  C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-02-specification-to-verified-feature\team-collaboration-app
+Branch: exercise-spec-02-verified-feature
+
+## Commits
+- Starting commit (untouched starter): ecff9a9c13e666900ab274f9f7ae3e6199d8ac94
+- Reviewed commit (HEAD):              1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b
+
+  git log --oneline ecff9a9c13e666900ab274f9f7ae3e6199d8ac94..1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b
+  git diff --stat ecff9a9c13e666900ab274f9f7ae3e6199d8ac94 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b -- .
+  git diff ecff9a9c13e666900ab274f9f7ae3e6199d8ac94 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b -- .
+
+## Documents to read first (paths relative to the application directory)
+1. Approved specification (product rules, fixed): ../docs/invitation-contract.md  (INV-01 … INV-08)
+2. Review brief (your instructions):               ../docs/review-brief.md
+3. Approved design:   docs/superpowers/specs/2026-11-30-team-invitations-design.md
+   (includes learner decision D-1 and an open product-owner question in §6–§7)
+4. Implementation plan: docs/superpowers/plans/2026-11-30-team-invitations.md
+5. Workflow rules: ../docs/setup.md ; supporting context: docs/support-incidents.md,
+   src/types.ts, src/services/teamPolicy.ts, src/data/team.ts, tests/invitationService.test.ts (supplied
+   acceptance tests; protected), src/legacy/quickInvite.ts (unsafe; must not be reused)
+
+## Files changed by the author (verify against the diff)
+- src/services/invitationService.ts       (createInvitation / acceptInvitation / revokeInvitation / isInvitationExpired)
+- src/App.tsx, src/components/TeamInvitations.tsx, src/ui/demoIds.ts, src/ui/invitationMessages.ts, src/styles.css
+- tests/learner/*.test.ts and tests/learner/fixtures.ts
+Protected inputs (spec, supplied tests, types, policy, data, scripts, tsconfig, package files) must be
+unchanged. `npm run test:integrity` checks this; confirm with the diff as well.
+
+## What to check
+1. Requirement coverage. Trace INV-01 … INV-08 to code and tests. Flag any requirement that is missing,
+   weakened, or only covered by assumption.
+2. Policy enforcement (INV-01, INV-02). Active actor whose role is in policy.inviteRoles (owners not
+   exempt), for both create and revoke. Target role limited to member/guest. Guest only if allowGuestInvites.
+3. Identity handling (INV-03). Trim and lowercase before storage and comparison, for both incoming and
+   stored emails. Email validity rules exactly as the spec words them (not stricter, not looser).
+   MEMBER_EXISTS, INVITATION_PENDING (unexpired only), DUPLICATE_INVITATION_ID. Expired or finalized
+   invitations must not block.
+4. Expiry boundaries (INV-04). expiresAt comes from defaultInviteExpiryDays. Expired when now >= expiresAt.
+   Check how times are compared and the handling of offset timestamps.
+5. Single-use transitions (INV-05, INV-06). Accept-once and revoke-once. Revoked cannot be accepted.
+   Error precedence per INV-07: authorization first for create/revoke, then unknown/finalized ahead of
+   expiry. The new member's shape on acceptance. DUPLICATE_MEMBER_ID.
+6. Unchanged inputs and rejected state (INV-07). No mutation of input state on success or failure,
+   including deeply frozen input. Rejections return state unchanged by value and add nothing. Legacy
+   helper not reused.
+7. Learner decision D-1. acceptInvitation rejects MEMBER_EXISTS when the invitation's normalized email
+   already belongs to a member. The spec does not cover this case; it is recorded as a learner decision.
+   Assess whether it conflicts with the spec or the supplied tests, and whether it is properly scoped.
+8. Service/UI wiring (INV-08). A visible "Team Invitations" section. Actor choice, email, role,
+   create/accept/revoke all go through the shared service. Shows email, role, status and expiry.
+   Membership updates after acceptance. Rejection feedback without changing displayed data. Generated IDs
+   are unique. No lifecycle rule duplicated or bypassed in the UI. Look for React-specific risks, such as
+   stale state between rapid actions and StrictMode double invocation.
+9. Meaningful tests. Do the learner tests verify real behavior (not tautologies or mirrors of the
+   implementation)? Do they catch realistic mutations? Are important gaps untested?
+10. TDD sequence and evidence. Inspect the retained sequence. The first learner regression
+    tests/learner/invitationRegressions.test.ts must be committed before production changes, fail for
+    missing behavior, and stay byte-for-byte unchanged afterwards (`git log -- <file>`). Compare the capture
+    records with what you observe. The captures are uncommitted files in ../evidence/runs/: baseline-1,
+    red-1, green-1, green-completed (.json + .txt). Each JSON records the commit, exit code, and source/test
+    hashes.
+11. Code quality. Clarity, separation of concerns, type safety, dead code, and comments that are wrong
+    or misleading.
+
+## Commands you should run yourself (all from the application directory)
+  npm run test:invitations
+  npm run test:learner
+  npm run check:feature
+  npm run agent:check
+Record the actual results in your response. Optional: `npm run dev` to look at the UI. If you start it,
+note the actual port Vite prints, and stop it and any child vite process when done.
+
+## Required output
+In your response include, in this order:
+1. The reviewed commit: 1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b
+2. A short account of what you examined and the commands you ran, with their results.
+3. Strengths (specific, with file:line).
+4. The findings JSON, verbatim, in one fenced ```json block, exactly this shape:
+
+{
+  "reviewedCommit": "1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Critical | Important | Minor",
+      "location": "team-collaboration-app/src/services/invitationService.ts:123",
+      "concern": "What is wrong, why it matters (cite INV-xx / D-1 where relevant), and the concrete failing scenario."
+    }
+  ]
+}
+
+   - ids are unique (R-01, R-02, …). severity is exactly one of Critical, Important, Minor.
+   - location is exercise-relative "path:line", pointing at the reviewed commit.
+   - Use severity honestly. Critical = violates a spec rule or corrupts state. Important = a real defect
+     or missing coverage of a requirement. Minor = quality or polish.
+   - Return "findings": [] only if you find no actionable issue, and then explain what you examined.
+5. An overall verdict: Ready to merge — Yes / No / With fixes, with 1–2 sentences of reasoning.
+[assistant]
+I'll review this myself, read-only. I'm starting with the spec, the brief, and the diff.
+[tool_use Bash toolu_017JV9kv9UHVrqmUbJGeo7Aj] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && cat ../docs/invitation-contract.md ../docs/review-brief.md && git log --oneline ecff9a9c..1ec8fb5 && git diff --stat ecff9a9c 1ec8fb5 -- .","description":"Read spec, brief, log and diff stat"}
+[tool_result toolu_017JV9kv9UHVrqmUbJGeo7Aj]
+# Approved Team Invitations Specification
+
+This is the approved product specification for this exercise. Use these rules as fixed inputs; design choices remain yours. The supplied tests are acceptance examples, not a substitute for the specification.
+
+## Scope and interfaces
+
+Implement `createInvitation(state, input)`, `acceptInvitation(state, input)`, and `revokeInvitation(state, input)` in `src/services/invitationService.ts`, using the supplied types in `src/types.ts`. Each returns an `InvitationActionResult`. Errors use the supplied `InvitationErrorCode` values.
+
+The application is an in-memory demonstration. Network delivery, authentication infrastructure, persistent storage, concurrent server requests, and production deployment are outside scope. Inputs use valid ISO timestamps and the supplied workspace policy shape.
+
+## INV-01: Authorize actions
+
+Creation and revocation require an existing active actor whose role is listed in `WorkspacePolicy.inviteRoles`. An owner is not automatically exempt from policy. Reject unauthorized actions with `UNAUTHORIZED`.
+
+## INV-02: Enforce target roles
+
+Only member and guest are valid invitation roles. Reject other roles with `INVALID_ROLE`. A guest requires `allowGuestInvites`; otherwise return `GUEST_DISABLED`.
+
+## INV-03: Validate identity and duplicates
+
+Trim and lowercase email addresses before storage and comparison. Require one @, nonempty local/domain parts, a dot within the domain, and no whitespace. Reject invalid addresses with `INVALID_EMAIL`.
+
+Reject an existing member email with `MEMBER_EXISTS`, an unexpired pending invitation for that email with `INVITATION_PENDING`, and any reused invitation ID with `DUPLICATE_INVITATION_ID`. An expired or finalized invitation does not block a new invitation with a new ID.
+
+## INV-04: Apply expiry
+
+Use `defaultInviteExpiryDays` to set expiry from creation time. Expiry is reached when now is equal to or later than expiresAt. Expired invitations cannot be accepted or revoked; return `INVITATION_EXPIRED`.
+
+## INV-05: Accept once
+
+Acceptance takes invitationId, memberId, and now. Only a pending, unexpired invitation may be accepted. Add one active member with the normalized invitation email as name and email, the invited role, and lastActiveDays of zero; mark the invitation accepted.
+
+Reject unknown invitation IDs with `INVITATION_NOT_FOUND`, finalized invitations with `INVITATION_FINAL`, and duplicate member IDs with `DUPLICATE_MEMBER_ID`. Repeating acceptance on the returned state must not add another member.
+
+## INV-06: Revoke once
+
+Revocation takes invitationId, actorId, and now. Apply INV-01 and INV-04. Mark a pending invitation revoked. Unknown IDs return `INVITATION_NOT_FOUND`; accepted or revoked invitations return `INVITATION_FINAL`. A revoked invitation cannot later be accepted.
+
+## INV-07: Preserve state
+
+Every function must leave its input state unchanged, including successful calls. A rejected result returns state unchanged by value and adds no invitation or member. Do not reuse the unsafe legacy helper.
+
+Check authorization before other creation/revocation rules. After authorization, unknown or finalized invitations take precedence over expiry. For other simultaneous invalid conditions, any applicable documented error is acceptable.
+
+## INV-08: Deliver a usable interface
+
+Add a visible Team Invitations section using the shared service. Let the user choose an existing actor, enter an email and target role, create an invitation, and accept or revoke a pending invitation. Generate unique IDs for demo actions.
+
+Show invitation email, role, status, and expiry; update membership after acceptance. Show useful rejection feedback without changing displayed invitation/member data. Keep all lifecycle rules in the service so UI actions cannot bypass them.
+
+## Verification and permitted changes
+
+Keep this specification, supplied tests, types, policy, data fixtures, scripts, and other protected inputs unchanged. Modify the invitation service, App.tsx, and styles; add focused supporting modules and learner tests under `tests/learner/`.
+
+Trace INV-01 through INV-08 to design, plan tasks, implementation, and verification evidence. Include at least one learner-written regression test beyond the supplied examples. Demonstrate successful creation and acceptance, revocation, and a rejected action in the running UI.
+
+If you discover a contradiction, record it and seek a decision. Do not quietly weaken a requirement to make tests pass.
+# Independent delivery review
+
+Review the implementation commit supplied by the author against the approved INV-01 through INV-08 specification, initial design, and implementation plan. Use the starting and reviewed Git commits to inspect actual changes.
+
+Check requirement coverage, policy enforcement, identity handling, expiry boundaries, single-use transitions, unchanged inputs and rejected state, service/UI wiring, and meaningful tests.
+[renderer: 2600 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01Lus83Hka5Cc7jiQFmh8Yuf] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && cat -n src/services/invitationService.ts && cat -n src/types.ts src/services/teamPolicy.ts src/data/team.ts","description":"Read service, types, policy, data"}
+[tool_result toolu_01Lus83Hka5Cc7jiQFmh8Yuf]
+     1	import type {
+     2	  AcceptInvitationInput,
+     3	  CreateInvitationInput,
+     4	  InvitationActionResult,
+     5	  InvitationErrorCode,
+     6	  InvitationRole,
+     7	  InvitationState,
+     8	  RevokeInvitationInput,
+     9	  TeamInvitation,
+    10	  TeamMember
+    11	} from "../types";
+    12	
+    13	// Lifecycle rules for Team Invitations (INV-01..INV-07, learner decision D-1).
+    14	// This module deliberately has no runtime imports: the Node strip-types test runner cannot resolve
+    15	// extensionless specifiers and the protected tsconfig forbids ".ts" specifiers (design §2).
+    16	
+    17	function normalizeEmail(raw: string): string {
+    18	  return raw.trim().toLowerCase();
+    19	}
+    20	
+    21	export function isInvitationExpired(invitation: TeamInvitation, now: string): boolean {
+    22	  return Date.parse(now) >= Date.parse(invitation.expiresAt);
+    23	}
+    24	
+    25	function reject(state: InvitationState, code: InvitationErrorCode): InvitationActionResult {
+    26	  return { ok: false, state, code };
+    27	}
+    28	
+    29	function succeed(state: InvitationState, invitation: TeamInvitation): InvitationActionResult {
+    30	  return { ok: true, state, invitation };
+    31	}
+    32	
+    33	function findInvitation(state: InvitationState, invitationId: string): TeamInvitation | undefined {
+    34	  return state.invitations.find((invitation) => invitation.id === invitationId);
+    35	}
+    36	
+    37	function hasMemberEmail(members: readonly TeamMember[], normalizedEmail: string): boolean {
+    38	  return members.some((member) => normalizeEmail(member.email) === normalizedEmail);
+    39	}
+    40	
+    41	function replaceInvitation(invitations: readonly TeamInvitation[], updated: TeamInvitation): TeamInvitation[] {
+    42	  return invitations.map((invitation) => (invitation.id === updated.id ? updated : invitation));
+    43	}
+    44	
+    45	const DAY_MS = 86_400_000;
+    46	const INVITATION_ROLES: readonly InvitationRole[] = ["member", "guest"];
+    47	
+    48	function isValidEmail(normalized: string): boolean {
+    49	  if (/\s/.test(normalized)) return false;
+    50	  const parts = normalized.split("@");
+    51	  if (parts.length !== 2) return false;
+    52	  const [local, domain] = parts;
+    53	  return local.length > 0 && domain.length > 0 && domain.includes(".");
+    54	}
+    55	
+    56	// Mirrors canManageInvitations in ./teamPolicy (INV-01). It is duplicated because this module cannot have
+    57	// runtime imports (design §2); tests/learner/createInvitation.test.ts asserts the two stay in agreement.
+    58	function isAuthorizedActor(state: InvitationState, actorId: string): boolean {
+    59	  const actor = state.members.find((member) => member.id === actorId);
+    60	  return actor !== undefined && actor.status === "active" && state.policy.inviteRoles.includes(actor.role);
+    61	}
+    62	
+    63	function addDays(nowIso: string, days: number): string {
+    64	  return new Date(Date.parse(nowIso) + days * DAY_MS).toISOString();
+    65	}
+    66	
+    67	export function createInvitation(state: InvitationState, input: CreateInvitationInput): InvitationActionResult {
+    68	  if (!isAuthorizedActor(state, input.actorId)) return reject(state, "UNAUTHORIZED");
+    69	  if (!INVITATION_ROLES.includes(input.role)) return reject(state, "INVALID_ROLE");
+    70	  if (input.role === "guest" && !state.policy.allowGuestInvites) return reject(state, "GUEST_DISABLED");
+    71	
+    72	  const email = normalizeEmail(input.email);
+    73	  if (!isValidEmail(email)) return reject(state, "INVALID_EMAIL");
+    74	  if (findInvitation(state, input.invitationId)) return reject(state, "DUPLICATE_INVITATION_ID");
+    75	  if (hasMemberEmail(state.members, email)) return reject(state, "MEMBER_EXISTS");
+    76	
+    77	  const pendingForEmail = state.invitations.some(
+    78	    (invitation) =>
+    79	      invitation.status === "pending" &&
+    80	      normalizeEmail(invitation.email) === email &&
+    81	      !isInvitationExpired(invitation, input.now)
+    82	  );
+    83	  if (pendingForEmail) return reject(state, "INVITATION_PENDING");
+    84	
+    85	  const invitation: TeamInvitation = {
+    86	    id: input.invitationId,
+    87	    email,
+    88	    role: input.role,
+    89	    invitedBy: input.actorId,
+    90	    createdAt: input.now,
+    91	    expiresAt: addDays(input.now, state.policy.defaultInviteExpiryDays),
+    92	    status: "pending"
+    93	  };
+    94	
+    95	  return succeed({ ...state, invitations: [...state.invitations, invitation] }, invitation);
+    96	}
+    97	
+    98	export function acceptInvitation(state: InvitationState, input: AcceptInvitationInput): InvitationActionResult {
+    99	  const invitation = findInvitation(state, input.invitationId);
+   100	  if (!invitation) return reject(state, "INVITATION_NOT_FOUND");
+   101	  if (invitation.status !== "pending") return reject(state, "INVITATION_FINAL");
+   102	  if (isInvitationExpired(invitation, input.now)) return reject(sta
+[renderer: 5708 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01R6KD1MLvpFek6s1wz9vBxE] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && cat -n src/App.tsx src/components/TeamInvitations.tsx src/ui/demoIds.ts src/ui/invitationMessages.ts","description":"Read UI files"}
+[tool_result toolu_01R6KD1MLvpFek6s1wz9vBxE]
+     1	import { useState } from "react";
+     2	import { TeamInvitations, type Feedback } from "./components/TeamInvitations";
+     3	import { members, workspacePolicy } from "./data/team";
+     4	import { acceptInvitation, createInvitation, revokeInvitation } from "./services/invitationService";
+     5	import { canManageInvitations, summarizeMemberAccess } from "./services/teamPolicy";
+     6	import type { InvitationActionResult, InvitationRole, InvitationState, TeamInvitation } from "./types";
+     7	import { nextId } from "./ui/demoIds";
+     8	import { messageFor } from "./ui/invitationMessages";
+     9	
+    10	export default function App() {
+    11	  const [state, setState] = useState<InvitationState>(() =>
+    12	    structuredClone({ members, invitations: [], policy: workspacePolicy })
+    13	  );
+    14	  const [feedback, setFeedback] = useState<Feedback | null>(null);
+    15	
+    16	  // The only place state changes: a successful service result replaces it wholesale; a rejection leaves it untouched.
+    17	  function applyResult(result: InvitationActionResult, describe: (invitation: TeamInvitation) => string): boolean {
+    18	    if (result.ok && result.invitation) {
+    19	      setState(result.state);
+    20	      setFeedback({ kind: "success", text: describe(result.invitation) });
+    21	      return true;
+    22	    }
+    23	    setFeedback({ kind: "error", text: result.code ? messageFor(result.code) : "The action was rejected." });
+    24	    return false;
+    25	  }
+    26	
+    27	  function handleCreate(actorId: string, email: string, role: InvitationRole): boolean {
+    28	    const invitationId = nextId("INV", state.invitations.map((invitation) => invitation.id));
+    29	    const result = createInvitation(state, { invitationId, actorId, email, role, now: new Date().toISOString() });
+    30	    return applyResult(result, (invitation) => `Invitation ${invitation.id} sent to ${invitation.email}.`);
+    31	  }
+    32	
+    33	  function handleAccept(invitationId: string): void {
+    34	    const memberId = nextId("USR", state.members.map((member) => member.id));
+    35	    const result = acceptInvitation(state, { invitationId, memberId, now: new Date().toISOString() });
+    36	    applyResult(result, (invitation) => `${invitation.email} joined as ${invitation.role} (${memberId}).`);
+    37	  }
+    38	
+    39	  function handleRevoke(invitationId: string, actorId: string): void {
+    40	    const result = revokeInvitation(state, { invitationId, actorId, now: new Date().toISOString() });
+    41	    applyResult(result, (invitation) => `Invitation ${invitation.id} revoked.`);
+    42	  }
+    43	
+    44	  return (
+    45	    <main className="shell">
+    46	      <section className="hero">
+    47	        <p className="eyebrow">Workspace admin</p>
+    48	        <h1>Team collaboration console</h1>
+    49	        <p>Invite people below. Every invitation rule is enforced by the shared invitation service.</p>
+    50	      </section>
+    51	
+    52	      <section className="member-grid">
+    53	        {state.members.map((member) => (
+    54	          <article className="member-card" key={member.id}>
+    55	            <div>
+    56	              <p className="eyebrow">{member.id}</p>
+    57	              <h2>{member.name}</h2>
+    58	            </div>
+    59	            <p>{summarizeMemberAccess(member)}</p>
+    60	            <dl>
+    61	              <div>
+    62	                <dt>Role</dt>
+    63	                <dd>{member.role}</dd>
+    64	              </div>
+    65	              <div>
+    66	                <dt>Can manage invites</dt>
+    67	                <dd>{canManageInvitations(member, state.policy) ? "yes" : "no"}</dd>
+    68	              </div>
+    69	              <div>
+    70	                <dt>Status</dt>
+    71	                <dd>{member.status}</dd>
+    72	              </div>
+    73	            </dl>
+    74	          </article>
+    75	        ))}
+    76	      </section>
+    77	
+    78	      <TeamInvitations
+    79	        state={state}
+    80	        feedback={feedback}
+    81	        onCreate={handleCreate}
+    82	        onAccept={handleAccept}
+    83	        onRevoke={handleRevoke}
+    84	      />
+    85	    </main>
+    86	  );
+    87	}
+    88	import { useState, type FormEvent } from "react";
+    89	import { isInvitationExpired } from "../services/invitationService";
+    90	import type { InvitationRole, InvitationState } from "../types";
+    91	
+    92	export interface Feedback {
+    93	  kind: "success" | "error";
+    94	  text: string;
+    95	}
+    96	
+    97	interface TeamInvitationsProps {
+    98	  state: InvitationState;
+    99	  feedback: Feedback | null;
+   100	  onCreate: (actorId: string, email: string, role: InvitationRole) => boolean;
+   101	  onAccept: (invitationId: string) => void;
+   102	  onRevoke: (invitationId: string, actorId: string) => void;
+   103	}
+   104	
+   105	function formatExpiry(iso: string): string {
+   106	  return new Date(iso).toLocaleString();
+[renderer: 7374 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01ErWXzBdzXaW524pnbG5SLA] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && for f in tests/learner/*.ts; do echo \"=== $f\"; cat -n \"$f\"; done; cat package.json","description":"Read learner tests and package.json"}
+[tool_result toolu_01ErWXzBdzXaW524pnbG5SLA]
+=== tests/learner/acceptInvitation.test.ts
+     1	import assert from "node:assert/strict";
+     2	import { test } from "node:test";
+     3	
+     4	import { acceptInvitation } from "../../src/services/invitationService.ts";
+     5	import { NOW, deepFreeze, expectRejected, makeInvitation, makeState } from "./fixtures.ts";
+     6	
+     7	const accept = (invitationId: string, memberId: string, now = NOW) => ({ invitationId, memberId, now });
+     8	
+     9	test("INV-05: repeating acceptance on the returned state never adds a second member", () => {
+    10	  const state = makeState([makeInvitation()]);
+    11	  const first = acceptInvitation(state, accept("INV-401", "USR-500"));
+    12	  assert.equal(first.ok, true);
+    13	  assert.equal(first.state.members.length, state.members.length + 1);
+    14	
+    15	  const second = acceptInvitation(first.state, accept("INV-401", "USR-501"));
+    16	  expectRejected(second, "INVITATION_FINAL", structuredClone(first.state));
+    17	  assert.equal(second.state.members.length, state.members.length + 1);
+    18	});
+    19	
+    20	test("INV-07: finalized and unknown invitations take precedence over expiry on accept", () => {
+    21	  for (const status of ["accepted", "revoked"] as const) {
+    22	    const state = makeState([makeInvitation({ status, expiresAt: "2026-08-01T00:00:00.000Z" })]);
+    23	    expectRejected(acceptInvitation(state, accept("INV-401", "USR-500")), "INVITATION_FINAL", structuredClone(state));
+    24	  }
+    25	  const state = makeState([makeInvitation({ expiresAt: "2026-08-01T00:00:00.000Z" })]);
+    26	  expectRejected(acceptInvitation(state, accept("INV-404", "USR-500")), "INVITATION_NOT_FOUND", structuredClone(state));
+    27	});
+    28	
+    29	test("INV-04: acceptance succeeds one millisecond before expiry", () => {
+    30	  const state = makeState([makeInvitation()]);
+    31	  assert.equal(acceptInvitation(state, accept("INV-401", "USR-500", "2026-08-15T09:59:59.999Z")).ok, true);
+    32	});
+    33	
+    34	test("INV-04: expiry compares instants, not strings, when now carries an offset", () => {
+    35	  const before = makeState([makeInvitation()]);
+    36	  assert.equal(acceptInvitation(before, accept("INV-401", "USR-500", "2026-08-15T15:29:59.999+05:30")).ok, true);
+    37	
+    38	  const atExpiry = makeState([makeInvitation()]);
+    39	  expectRejected(
+    40	    acceptInvitation(atExpiry, accept("INV-401", "USR-500", "2026-08-15T15:30:00.000+05:30")),
+    41	    "INVITATION_EXPIRED",
+    42	    structuredClone(atExpiry)
+    43	  );
+    44	});
+    45	
+    46	test("INV-07: successful acceptance on deeply frozen input builds new arrays and leaves input unchanged", () => {
+    47	  const state = makeState([makeInvitation()]);
+    48	  const original = structuredClone(state);
+    49	  deepFreeze(state);
+    50	
+    51	  const result = acceptInvitation(state, accept("INV-401", "USR-500"));
+    52	
+    53	  assert.equal(result.ok, true);
+    54	  assert.deepEqual(state, original);
+    55	  assert.notEqual(result.state.members, state.members);
+    56	  assert.notEqual(result.state.invitations, state.invitations);
+    57	  assert.equal(state.invitations[0].status, "pending");
+    58	  assert.equal(result.state.invitations[0].status, "accepted");
+    59	  assert.deepEqual(result.invitation, result.state.invitations[0]);
+    60	});
+=== tests/learner/createInvitation.test.ts
+     1	import assert from "node:assert/strict";
+     2	import { test } from "node:test";
+     3	
+     4	import { createInvitation } from "../../src/services/invitationService.ts";
+     5	import { canManageInvitations } from "../../src/services/teamPolicy.ts";
+     6	import { NOW, deepFreeze, expectRejected, makeInvitation, makeState } from "./fixtures.ts";
+     7	
+     8	function input(overrides: Record<string, unknown> = {}) {
+     9	  return {
+    10	    invitationId: "INV-500",
+    11	    actorId: "USR-201",
+    12	    email: "new.person@example.test",
+    13	    role: "member" as const,
+    14	    now: NOW,
+    15	    ...overrides
+    16	  };
+    17	}
+    18	
+    19	test("INV-03: clearly invalid email shapes are rejected without mutation", () => {
+    20	  for (const email of ["a b@x.io", "@x.io", "a@", "a@nodot", "a@b@c.io"]) {
+    21	    const state = makeState();
+    22	    expectRejected(createInvitation(state, input({ email })), "INVALID_EMAIL", structuredClone(state));
+    23	  }
+    24	});
+    25	
+    26	test("INV-03: padded mixed-case input is accepted and stored normalized", () => {
+    27	  const result = createInvitation(makeState(), input({ email: "\t Mixed.Case@Example.IO  " }));
+    28	  assert.equal(result.ok, true);
+    29	  assert.equal(result.invitation?.email, "mixed.case@example.io");
+    30	  assert.equal(result.invitation?.createdAt, NOW);
+    31	  assert.equal(result.invitation?.invitedBy, "USR-201");
+    32	});
+    33	
+    34	test("INV-03: a suspended member's email still counts as an existing member", () => {
+    35	  const state = makeState();
+    36	  ex
+[renderer: 13947 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_0135SEZxnk34Cnhmw7L7DQA4] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && cat -n tests/invitationService.test.ts; ls scripts; cat scripts/run-learner-tests.mjs","description":"Read supplied tests and learner runner"}
+[tool_result toolu_0135SEZxnk34Cnhmw7L7DQA4]
+     1	import assert from "node:assert/strict";
+     2	import { test } from "node:test";
+     3	
+     4	import { members, workspacePolicy } from "../src/data/team.ts";
+     5	import { acceptInvitation, createInvitation, revokeInvitation } from "../src/services/invitationService.ts";
+     6	import type { InvitationActionResult, InvitationState, TeamInvitation } from "../src/types.ts";
+     7	
+     8	const NOW = "2026-08-09T10:00:00.000Z";
+     9	
+    10	function makeInvitation(overrides: Partial<TeamInvitation> = {}): TeamInvitation {
+    11	  return {
+    12	    id: "INV-401",
+    13	    email: "new.person@example.test",
+    14	    role: "member",
+    15	    invitedBy: "USR-201",
+    16	    createdAt: "2026-08-08T10:00:00.000Z",
+    17	    expiresAt: "2026-08-15T10:00:00.000Z",
+    18	    status: "pending",
+    19	    ...overrides
+    20	  };
+    21	}
+    22	
+    23	function makeState(invitations: TeamInvitation[] = []): InvitationState {
+    24	  return structuredClone({ members, invitations, policy: workspacePolicy });
+    25	}
+    26	
+    27	function createInput(overrides: Record<string, unknown> = {}) {
+    28	  return {
+    29	    invitationId: "INV-500",
+    30	    actorId: "USR-201",
+    31	    email: "new.person@example.test",
+    32	    role: "member" as const,
+    33	    now: NOW,
+    34	    ...overrides
+    35	  };
+    36	}
+    37	
+    38	function expectRejected(result: InvitationActionResult, code: string, original: InvitationState) {
+    39	  assert.equal(result.ok, false);
+    40	  assert.equal(result.code, code);
+    41	  assert.deepEqual(result.state, original, "a rejected action must not mutate state");
+    42	}
+    43	
+    44	test("authorized creation normalizes email and uses the configured expiry", () => {
+    45	  const state = makeState();
+    46	  const snapshot = structuredClone(state);
+    47	  const result = createInvitation(state, createInput({ email: "  NEW.Person@Example.Test  " }));
+    48	
+    49	  assert.equal(result.ok, true);
+    50	  assert.deepEqual(state, snapshot, "creation must not mutate its input state");
+    51	  assert.equal(result.state.invitations.length, 1);
+    52	  assert.equal(result.invitation?.email, "new.person@example.test");
+    53	  assert.equal(result.invitation?.invitedBy, "USR-201");
+    54	  assert.equal(result.invitation?.expiresAt, "2026-08-16T10:00:00.000Z");
+    55	  assert.equal(result.invitation?.status, "pending");
+    56	});
+    57	
+    58	test("an active admin listed in inviteRoles may create an invitation", () => {
+    59	  const result = createInvitation(makeState(), createInput({ actorId: "USR-228" }));
+    60	  assert.equal(result.ok, true);
+    61	});
+    62	
+    63	test("members and suspended actors cannot create invitations", () => {
+    64	  const memberState = makeState();
+    65	  expectRejected(createInvitation(memberState, createInput({ actorId: "USR-244" })), "UNAUTHORIZED", memberState);
+    66	
+    67	  const suspendedState = makeState();
+    68	  suspendedState.members[0].status = "suspended";
+    69	  const snapshot = structuredClone(suspendedState);
+    70	  expectRejected(createInvitation(suspendedState, createInput()), "UNAUTHORIZED", snapshot);
+    71	});
+    72	
+    73	test("target roles and the guest policy are enforced", () => {
+    74	  const guestState = makeState();
+    75	  expectRejected(createInvitation(guestState, createInput({ role: "guest" })), "GUEST_DISABLED", guestState);
+    76	
+    77	  const invalidRoleState = makeState();
+    78	  expectRejected(
+    79	    createInvitation(invalidRoleState, createInput({ role: "owner" }) as never),
+    80	    "INVALID_ROLE",
+    81	    invalidRoleState
+    82	  );
+    83	
+    84	  const guestAllowedState = makeState();
+    85	  guestAllowedState.policy.allowGuestInvites = true;
+    86	  assert.equal(createInvitation(guestAllowedState, createInput({ role: "guest" })).ok, true);
+    87	});
+    88	
+    89	test("invalid email addresses are rejected without mutation", () => {
+    90	  for (const email of ["", "not-an-email", "two@@example.test"]) {
+    91	    const state = makeState();
+    92	    expectRejected(createInvitation(state, createInput({ email })), "INVALID_EMAIL", state);
+    93	  }
+    94	});
+    95	
+    96	test("existing member email comparison is case-insensitive", () => {
+    97	  const state = makeState();
+    98	  expectRejected(createInvitation(state, createInput({ email: " IRIS@EXAMPLE.TEST " })), "MEMBER_EXISTS", state);
+    99	});
+   100	
+   101	test("an unexpired pending invitation blocks a case-insensitive duplicate", () => {
+   102	  const state = makeState([makeInvitation({ email: "Pending@Example.Test" })]);
+   103	  expectRejected(
+   104	    createInvitation(state, createInput({ email: " pending@example.test " })),
+   105	    "INVITATION_PENDING",
+   106	    state
+   107	  );
+   108	});
+   109	
+   110	test("an expired pending invitation
+[renderer: 9248 more characters omitted; see raw JSONL]
+[assistant]
+Now running the required commands.
+[tool_use Bash toolu_01LiAxHgr41dygyQcU6V4Cne] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && git rev-parse HEAD && git status --short . && (npm run test:invitations 2>&1 | tail -12; echo \"EXIT ${PIPESTATUS[0]}\") && (npm run test:learner 2>&1 | tail -12; echo \"EXIT ${PIPESTATUS[0]}\")","description":"Run invitation and learner tests","timeout":300000}
+[tool_use Bash toolu_017B3sWD5XyCYcADjGrKGsDc] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && (npm run check:feature 2>&1 | tail -25; echo \"EXIT ${PIPESTATUS[0]}\") && (npm run agent:check 2>&1 | tail -40; echo \"EXIT ${PIPESTATUS[0]}\")","description":"Run feature check and agent check","timeout":600000}
+[tool_result toolu_01LiAxHgr41dygyQcU6V4Cne]
+1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b
+  duration_ms: 0.1832
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.2368
+EXIT 0
+  duration_ms: 0.5875
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.7528
+EXIT 0
+[tool_result toolu_017B3sWD5XyCYcADjGrKGsDc]
+  duration_ms: 1.4918
+  type: 'test'
+  ...
+# Subtest: INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+ok 26 - INV-04: revocation succeeds one millisecond before expiry and fails at the offset-equivalent instant
+  ---
+  duration_ms: 0.3961
+  type: 'test'
+  ...
+# Subtest: INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+ok 27 - INV-06/INV-07: successful revocation on deeply frozen input builds a new invitations array
+  ---
+  duration_ms: 0.5648
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 241.3697
+PASS invitation behavior, learner regressions, and basic UI wiring. Recorded browser review verifies usability.
+EXIT 0
+> team-collaboration-app@0.1.0 agent:check
+> npm run test:integrity && npm run lint && npm run test && npm run format && npm run typecheck && npm run build
+
+
+> team-collaboration-app@0.1.0 test:integrity
+> node ../../../scripts/verify-protected-inputs.mjs ./challenge-integrity.json
+
+Verified 37 protected challenge inputs.
+
+> team-collaboration-app@0.1.0 lint
+> node ./scripts/lint-check.mjs
+
+lint-check passed
+
+> team-collaboration-app@0.1.0 test
+> node ./scripts/agent-check.mjs
+
+agent-check passed for Turn a Specification into a Verified Feature; protected challenge files are unchanged.
+
+> team-collaboration-app@0.1.0 format
+> node ./scripts/format-check.mjs
+
+format-check passed
+
+> team-collaboration-app@0.1.0 typecheck
+> node ./node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false
+
+
+> team-collaboration-app@0.1.0 build
+> node ../../../scripts/run-vite-build.mjs
+
+[36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 35 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-bXKhLg/dist/[22m[32mindex.html                 [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-bXKhLg/dist/[22m[35massets/index-CNZvGlGa.css  [39m[1m[2m  2.88 kB[22m[1m[22m[2m │ gzip:  1.03 kB[22m
+[2m../../../../../Users/dixon/AppData/Local/Temp/exercise-vite-build-bXKhLg/dist/[22m[36massets/index-BXjjSKIU.js   [39m[1m[2m202.05 kB[22m[1m[22m[2m │ gzip: 63.56 kB[22m
+[32m✓ built in 711ms[39m
+EXIT 0
+[assistant]
+Next, the TDD sequence, protected inputs and evidence.
+[tool_use Bash toolu_019qSqoPNuar9JSTLeVt6iKD] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && git log --format='%h %s' -- tests/learner/invitationRegressions.test.ts && git show --stat 50a652e | tail -5 && git show --stat 8e28b77 | tail -5 && git diff --name-only ecff9a9c 1ec8fb5 -- .. ../../.. | sort -u && echo --- && ls ../evidence/runs/ && for f in ../evidence/runs/*.json; do echo \"== $f\"; cat \"$f\"; echo; done","description":"Inspect TDD history, changed files, evidence"}
+[tool_result toolu_019qSqoPNuar9JSTLeVt6iKD]
+50a652e test(invitations): add D-1 red regression for accepting an existing member email
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .../tests/learner/invitationRegressions.test.ts    | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+ .../src/services/invitationService.ts              | 65 +++++++++++++++++++++-
+ .../tests/learner/acceptInvitation.test.ts         | 60 ++++++++++++++++++++
+ .../tests/learner/fixtures.ts                      | 37 ++++++++++++
+ 3 files changed, 159 insertions(+), 3 deletions(-)
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/before.md
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/01-setup.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/01-setup.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/01-setup.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/02-brainstorm.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/02-brainstorm.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/02-brainstorm.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/03-brainstorm-q2.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/03-brainstorm-q2.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/03-brainstorm-q2.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/04-brainstorm-q3.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/04-brainstorm-q3.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/04-brainstorm-q3.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/05-brainstorm-s2.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/05-brainstorm-s2.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/05-brainstorm-s2.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/06-brainstorm-s3.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/06-brainstorm-s3.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/06-brainstorm-s3.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/07-brainstorm-s4.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/07-brainstorm-s4.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/07-brainstorm-s4.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/08-design-approved.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/08-design-approved.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/08-design-approved.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/09-plan.jsonl
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/09-plan.jsonl.finished
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/raw/author/09-plan.jsonl.started
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/runs/baseline-1.json
+02 Spec Framing/exercise-02-specification-to-verified-feature/evidence/runs/baseline-1.txt
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/docs/superpowers/plans/2026-11-30-team-invitations.md
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/docs/superpowers/specs/2026-11-30-team-invitations-design.md
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/App.tsx
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/components/TeamInvitations.tsx
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/services/invitationService.ts
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/styles.css
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/ui/demoIds.ts
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/ui/invitationMessages.ts
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/tests/learner/acceptInvitation.test.ts
+02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/tests/learner/createInvitation.test.ts
+02 Spec Framing/exercise-02-specification-to-verified-feature/team
+[renderer: 8538 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01ALao94Xtzp7cvb33Ux3tWS] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && git show ecff9a9c:./src/services/invitationService.ts | head -40; echo ----; head -c 2500 ../evidence/runs/red-1.txt; echo; grep -n \"not ok\\|^# \\(pass\\|fail\\|tests\\)\\|Error\\|expected\\|actual\" ../evidence/runs/red-1.txt | head -30; echo ---- GREEN1; head -5 ../evidence/runs/green-1.txt; grep -n \"^# \\(pass\\|fail\\|tests\\)\\|not ok\" ../evidence/runs/green-1.txt ../evidence/runs/green-completed.txt ../evidence/runs/baseline-1.txt","description":"Inspect starter service and capture outputs"}
+[tool_result toolu_01ALao94Xtzp7cvb33Ux3tWS]
+import type {
+  AcceptInvitationInput,
+  CreateInvitationInput,
+  InvitationActionResult,
+  InvitationState,
+  RevokeInvitationInput
+} from "../types";
+
+export function createInvitation(_state: InvitationState, _input: CreateInvitationInput): InvitationActionResult {
+  throw new Error("Invitation lifecycle is not implemented");
+}
+
+export function acceptInvitation(_state: InvitationState, _input: AcceptInvitationInput): InvitationActionResult {
+  throw new Error("Invitation lifecycle is not implemented");
+}
+
+export function revokeInvitation(_state: InvitationState, _input: RevokeInvitationInput): InvitationActionResult {
+  throw new Error("Invitation lifecycle is not implemented");
+}
+----
+Command: node scripts/run-learner-tests.mjs
+Repository commit: 50a652e2878a242f0c22c1ef51294082d669f2b2
+Started at: 2026-11-30T09:06:09.733Z
+Finished at: 2026-11-30T09:06:09.970Z
+
+TAP version 13
+# (node:36440) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+not ok 1 - D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+  ---
+  duration_ms: 0.8952
+  type: 'test'
+  location: 'C:\\CodeWalnut\\agentic-engineering-exercises-fork\\02 Spec Framing\\exercise-02-specification-to-verified-feature\\team-collaboration-app\\tests\\learner\\invitationRegressions.test.ts:16:1'
+  failureType: 'testCodeFailure'
+  error: 'Invitation lifecycle is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    acceptInvitation (file:///C:/CodeWalnut/agentic-engineering-exercises-fork/02%20Spec%20Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/src/services/invitationService.ts:14:9)
+    TestContext.<anonymous> (file:///C:/CodeWalnut/agentic-engineering-exercises-fork/02%20Spec%20Framing/exercise-02-specification-to-verified-feature/team-collaboration-app/tests/learner/invitationRegressions.test.ts:30:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.4066
+
+exit code: 1
+
+10:not ok 1 - D-1: accepting an invitation whose email already belongs to a member is rejected without mutation
+27:# tests 1
+29:# pass 0
+30:# fail 1
+---- GREEN1
+Command: node scripts/run-learner-tests.mjs
+Repository commit: 8e28b77a605daff0a85ff501ae9a2879c5f4862a
+Started at: 2026-11-30T09:08:01.419Z
+Finished at: 2026-11-30T09:08:01.664Z
+
+../evidence/runs/green-1.txt:48:# tests 6
+../evidence/runs/green-1.txt:50:# pass 6
+../evidence/runs/green-1.txt:51:# fail 0
+../evidence/runs/green-completed.txt:184:# tests 27
+../evidence/runs/green-completed.txt:186:# pass 27
+../evidence/runs/green-completed.txt:187:# fail 0
+../evidence/runs/baseline-1.txt:10:not ok 1 - authorized creation normalizes email and uses the configured expiry
+../evidence/runs/baseline-1.txt:27:not ok 2 - an active admin listed in inviteRoles may create an invitation
+../evidence/runs/baseline-1.txt:46:not ok 3 - members and suspended actors cannot create invitations
+../evidence/runs/baseline-1.txt:65:not ok 4 - target roles and the guest policy are enforced
+../evidence/runs/baseline-1.txt:84:not ok 5 - invalid email addresses are rejected without mutation
+../evidence/runs/baseline-1.txt:103:not ok 6 - existing member email comparison is case-insensitive
+../evidence/runs/baseline-1.txt:122:not ok 7 - an unexpired pending invitation blocks a case-insensitive duplicate
+../evidence/runs/baseline-1.txt:141:not ok 8 - an expired pending invitation does not block a replacement
+../evidence/runs/baseline-1.txt:160:not ok 9 - duplicate invitation identifiers are rejected
+../evidence/runs/baseline-1.txt:179:not ok 10 - accepting a pending invitation adds one member and finalizes the invitation
+../evidence/runs/baseline-1.txt:198:not ok 11 - expired invitations cannot be accepted
+../evidence/runs/baseline-1.txt:217:not ok 12 - accepted and revoked invitations cannot be accepted
+../evidence/runs/baseline-1.txt:236:not ok 13 - acceptance rejects a duplicate member identifier
+../evidence/runs/baseline-1.txt:255:not ok 14 - an authorized actor may revoke a pending invitation only once
+../evidence/runs/baseline-1.txt:274:not ok 15 - unauthorized actors and expired invitations cannot be revoked
+../evidence/runs/baseline-1.txt:293:not ok 16 - unknown invitation identifiers are rejected
+../evidence/runs/baseline-1.txt:312:not ok 17 - workspace policy can remove an owner's invitation permission
+../evidence/runs/baseline-1.txt:331:not ok 18 - expiry uses the policy value rather than a hard-coded week
+../evidence/runs/baseline-1.txt:350:not ok 19 - an invitation 
+[renderer: 541 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01Par3SSZTK4YaGX1Y6N3fGa] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && for c in 50a652e 8e28b77 1ec8fb5; do echo \"== $c\"; for f in src/services/invitationService.ts tests/learner/invitationRegressions.test.ts src/App.tsx tests/learner/acceptInvitation.test.ts; do printf \"%s \" $f; git show $c:./$f 2>/dev/null | sha256sum | cut -c1-16; done; done; echo; sha256sum ../evidence/runs/*.txt | cut -c1-16,66-; git diff --quiet ecff9a9c 1ec8fb5 -- src/types.ts src/services/teamPolicy.ts src/data/team.ts tests/invitationService.test.ts src/legacy scripts package.json package-lock.json tsconfig.json ../docs && echo PROTECTED_UNCHANGED; grep -rn \"quickInvite\\|legacy\" src --include=*.ts --include=*.tsx | grep -v \"^src/legacy\"","description":"Verify evidence hashes and protected files"}
+[tool_result toolu_01Par3SSZTK4YaGX1Y6N3fGa]
+== 50a652e
+src/services/invitationService.ts 5f4fc0d5403442d8
+tests/learner/invitationRegressions.test.ts 87a6a36436348d6d
+src/App.tsx ddc98ad31263c418
+tests/learner/acceptInvitation.test.ts e3b0c44298fc1c14
+== 8e28b77
+src/services/invitationService.ts 1f3d6785ae814755
+tests/learner/invitationRegressions.test.ts 87a6a36436348d6d
+src/App.tsx ddc98ad31263c418
+tests/learner/acceptInvitation.test.ts d98f39b2afb6fe61
+== 1ec8fb5
+src/services/invitationService.ts 10f58e159f442025
+tests/learner/invitationRegressions.test.ts 87a6a36436348d6d
+src/App.tsx 9852b5af8321c936
+tests/learner/acceptInvitation.test.ts d98f39b2afb6fe61
+
+ec22f73ae7bb3a09*../evidence/runs/baseline-1.txt
+70d9f4fc1f4cb72d*../evidence/runs/green-1.txt
+9e4f17fea44ee366*../evidence/runs/green-completed.txt
+edec278705d5e534*../evidence/runs/red-1.txt
+PROTECTED_UNCHANGED
+[assistant]
+The evidence hashes match the committed blobs and the protected files are unchanged. Next I'm checking the design's D-1 section and how the plan tracks requirements.
+[tool_use Bash toolu_01SFkDxyTkP4CrauJv6wsvSM] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && grep -n \"^#\" docs/superpowers/specs/2026-11-30-team-invitations-design.md; sed -n '/## 2/,/## 3/p' docs/superpowers/specs/2026-11-30-team-invitations-design.md | head -40; sed -n '/## 5/,$p' docs/superpowers/specs/2026-11-30-team-invitations-design.md","description":"Read design doc key sections"}
+[tool_result toolu_01SFkDxyTkP4CrauJv6wsvSM]
+1:# Team Invitations — Technical Design
+9:## 1. Goal and scope
+17:## 2. Key constraint: the service must be self-contained at runtime
+28:## 3. Approach
+37:## 4. Service design — `src/services/invitationService.ts`
+39:### 4.1 Public interface
+50:### 4.2 Private helpers
+63:### 4.3 `createInvitation(state, { invitationId, actorId, email, role, now })`
+90:### 4.4 `acceptInvitation(state, { invitationId, memberId, now })`
+107:### 4.5 `revokeInvitation(state, { invitationId, actorId, now })`
+116:### 4.6 Error precedence summary
+122:## 5. UI design (INV-08)
+124:### 5.1 `src/App.tsx` (state owner)
+135:### 5.2 `src/components/TeamInvitations.tsx` (presentational)
+152:### 5.3 `src/ui/demoIds.ts`
+156:### 5.4 `src/ui/invitationMessages.ts`
+164:### 5.5 `src/styles.css`
+168:## 6. Learner decision D-1 (gap not covered by INV-05)
+185:## 7. Open questions for the product owner
+191:## 8. Test strategy
+195:### 8.1 First red regression (setup step 5)
+202:### 8.2 Further learner tests (added test-first during the plan)
+216:### 8.3 Commands and checkpoints
+224:### 8.4 Browser verification (INV-08)
+236:## 9. Traceability
+250:## 10. Files
+## 2. Key constraint: the service must be self-contained at runtime
+
+The acceptance and learner suites run the service with `node --experimental-strip-types`. A probe on Node 22.15 confirmed that an extensionless relative import (`import { x } from "./b"`) fails with `ERR_MODULE_NOT_FOUND`, while `"./b.ts"` works. TypeScript rejects `.ts` import specifiers unless `allowImportingTsExtensions` is set, and `tsconfig.json` is protected.
+
+Consequences:
+
+- `invitationService.ts` uses **only `import type`** (erased at runtime). It cannot import `canManageInvitations` from `teamPolicy.ts` or any split-out rule module, so the rule helpers are private functions inside the service file.
+- The one-line authorization rule duplicated from `teamPolicy.canManageInvitations` is commented as such and covered by a parity test (section 8).
+- UI modules are bundled by Vite and may import the service without an extension.
+- Learner tests import `../../src/...ts` with explicit extensions, like the acceptance suite. `tsconfig` only typechecks `src/`.
+
+## 3. Approach
+## 5. UI design (INV-08)
+
+### 5.1 `src/App.tsx` (state owner)
+
+- `const [state, setState] = useState<InvitationState>(() => structuredClone({ members, invitations: [], policy: workspacePolicy }))`. The fixtures are copied, never shared or mutated.
+- `const [feedback, setFeedback] = useState<{ kind: "success" | "error"; text: string } | null>(null)`.
+- Handlers `handleCreate`, `handleAccept` and `handleRevoke` each:
+  1. compute the ID with `nextId(...)` and `now = new Date().toISOString()` **in the event handler**, never inside a state updater, so StrictMode's double-run of updaters cannot mint two IDs;
+  2. call `createInvitation(...)`, `acceptInvitation(...)` or `revokeInvitation(...)` directly. All three calls live in `App.tsx`, which satisfies the `verify-feature` wiring check;
+  3. pass the result to `applyResult(result, successText)`, which calls `setState(result.state)` **only if `result.ok`** and otherwise sets error feedback from `invitationMessages`. Rejections never change the displayed invitation or member data.
+- Layout: the existing hero; the member grid driven by `state.members` (accepted invitees appear, and "Can manage invites" uses `state.policy`); then `<TeamInvitations … />`.
+- `src/legacy/quickInvite.ts` is never imported anywhere.
+
+### 5.2 `src/components/TeamInvitations.tsx` (presentational)
+
+This component holds only local form state (actor, email and role) and receives `state`, `feedback` and the callbacks as props.
+
+- **Header:** `<h2>Team Invitations</h2>` and a policy line, e.g. "Expiry 7 days · Guest invites disabled".
+- **Acting-as `<select>`:** every member as `name (role, status)`, including the member Iris and the suspended Owen so rejections can be demonstrated. One actor drives both create and revoke. Accept needs no actor.
+- **Create form:**
+  - Email `<input type="text">`. It is deliberately not `type="email"`, so the service, not the browser, rejects invalid addresses.
+  - Role `<select>` with member and guest.
+  - Submit button "Send invitation".
+  - The email field is cleared only after a successful create.
+- **Invitation table:** columns for email, role, status, expires (local date and time, plus an "expired" badge when `isInvitationExpired(inv, new Date().toISOString())`), invited by, and actions.
+  - Rows whose stored status is `pending` show **Accept** and **Revoke**, including expired rows, so the service returns `INVITATION_EXPIRED`.
+  - Finalized rows show no actions.
+  - When the list is empty: "No invitations yet."
+- **Feedback:** `<p role="status" aria-live="polite">` with success and error styling. Example success messages are "Invitation INV-501 sent to …", "… joined as member" and "Invitation INV-501 revoked".
+
+### 5.3 `src/ui/demoIds.ts`
+
+`nextId(prefix: string, existingIds: string[]): string` returns `${
+[renderer: 8744 more characters omitted; see raw JSONL]
+[assistant]
+The design and code agree. To check whether the tests catch realistic faults, I'll mutate a throwaway worktree outside the repo and run both suites against each mutant.
+[tool_use Bash toolu_01Tvz2tPiLNbqChuNoSDBjBs] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork\" && WT=\"C:/Users/dixon/AppData/Local/Temp/claude/c79ef3306180a31e/72496a21-a844-4ac2-89ad-4dcdef8a7f04/scratchpad/wt\" && git -c core.longpaths=true worktree add --detach \"$WT\" 1ec8fb5 >/dev/null 2>&1; APP=\"$WT/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\"; cd \"$APP\" && SVC=src/services/invitationService.ts && cp $SVC /tmp/orig.ts 2>/dev/null || cp $SVC ../orig.ts.bak\nrun() { name=\"$1\"; expr=\"$2\"; cp ../orig.ts.bak $SVC; sed -i \"$expr\" $SVC; if cmp -s ../orig.ts.bak $SVC; then echo \"$name: SED NO-OP\"; return; fi; a=$(node --experimental-strip-types --test tests/invitationService.test.ts 2>&1 | grep -c '^not ok'); b=$(node --experimental-strip-types --test tests/learner/*.test.ts 2>&1 | grep -c '^not ok'); echo \"$name: supplied-fail=$a learner-fail=$b\"; }\nrun \"M1 member email not normalized\" 's/normalizeEmail(member.email) === normalizedEmail/member.email === normalizedEmail/'\nrun \"M7 member name raw invitation email\" 's/    name: email,/    name: invitation.email,/'\nrun \"M2 pending email not normalized\" 's/normalizeEmail(invitation.email) === email/invitation.email === email/'\nrun \"M3 no dot rule\" 's/ \\&\\& domain.includes(\".\")//'\nrun \"M5 drop D-1\" '/D-1 (learner/{n;d}'\nrun \"M6 drop active check\" 's/actor.status === \"active\" \\&\\& //'\nrun \"M8 string compare expiry\" 's/Date.parse(now) >= Date.parse(invitation.expiresAt)/now >= invitation.expiresAt/'\nrun \"M9 revoke drop auth\" '126d'\nrun \"M10 accepted invitation keeps raw email in member email\" 's/^    email,$/    email: invitation.email,/'\nrun \"M11 expiry > not >=\" 's/Date.parse(now) >= /Date.parse(now) > /'\ncp ../orig.ts.bak $SVC","description":"Run mutation tests in temp worktree","timeout":300000}
+[tool_result toolu_01Tvz2tPiLNbqChuNoSDBjBs ERROR]
+Exit code 1
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M1 member email not normalized: supplied-fail=0 learner-fail=0
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M7 member name raw invitation email: supplied-fail=0 learner-fail=0
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M2 pending email not normalized: supplied-fail=1 learner-fail=0
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M3 no dot rule: supplied-fail=1 learner-fail=1
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M5 drop D-1: supplied-fail=1 learner-fail=2
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M6 drop active check: supplied-fail=2 learner-fail=2
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M8 string compare expiry: supplied-fail=2 learner-fail=4
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M9 revoke drop auth: supplied-fail=2 learner-fail=4
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M10 accepted invitation keeps raw email in member email: supplied-fail=10 learner-fail=7
+cp: cannot stat '../orig.ts.bak': No such file or directory
+M11 expiry > not >=: supplied-fail=10 learner-fail=7
+cp: cannot stat '../orig.ts.bak': No such file or directory
+[assistant]
+The backup copy went to the wrong path, so those mutants stacked on each other and the results are invalid. I'm re-running with a clean restore before each mutant.
+[tool_use Bash toolu_014hMFRH3MULMkwjLijzkyzt] {"command":"SP=\"C:/Users/dixon/AppData/Local/Temp/claude/c79ef3306180a31e/72496a21-a844-4ac2-89ad-4dcdef8a7f04/scratchpad\"; APP=\"$SP/wt/02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\"; cd \"$APP\" && SVC=src/services/invitationService.ts && git checkout -- $SVC && cp $SVC \"$SP/orig.ts\" && rm -f /tmp/orig.ts\nrun() { name=\"$1\"; expr=\"$2\"; cp \"$SP/orig.ts\" $SVC; sed -i \"$expr\" $SVC; if cmp -s \"$SP/orig.ts\" $SVC; then echo \"$name: SED NO-OP\"; return; fi; a=$(node --experimental-strip-types --test tests/invitationService.test.ts 2>&1 | grep -c '^not ok'); b=$(node --experimental-strip-types --test tests/learner/*.test.ts 2>&1 | grep -c '^not ok'); echo \"$name: supplied-fail=$a learner-fail=$b\"; }\nrun \"M0 baseline\" 's/^$/\\n/' \nrun \"M1 member email not normalized\" 's/normalizeEmail(member.email) === normalizedEmail/member.email === normalizedEmail/'\nrun \"M7 member name raw invitation email\" 's/    name: email,/    name: invitation.email,/'\nrun \"M2 pending email not normalized\" 's/normalizeEmail(invitation.email) === email/invitation.email === email/'\nrun \"M3 no dot rule\" 's/ \\&\\& domain.includes(\".\")//'\nrun \"M5 drop D-1\" '/D-1 (learner/{n;d}'\nrun \"M6 drop active check\" 's/actor.status === \"active\" \\&\\& //'\nrun \"M8 string compare expiry\" 's/Date.parse(now) >= Date.parse(invitation.expiresAt)/now >= invitation.expiresAt/'\nrun \"M9 revoke drop auth\" '126d'\nrun \"M11 expiry > not >=\" 's/Date.parse(now) >= /Date.parse(now) > /'\nrun \"M12 pending ignores expiry\" 's/ \\&\\&$//; /!isInvitationExpired(invitation, input.now)$/d'\nrun \"M13 accept member role hardcoded\" 's/role: invitation.role,/role: \"member\",/'\ncp \"$SP/orig.ts\" $SVC; git status --short","description":"Rerun mutation tests with proper restore","timeout":300000}
+[tool_result toolu_014hMFRH3MULMkwjLijzkyzt]
+M0 baseline: supplied-fail=0 learner-fail=0
+M1 member email not normalized: supplied-fail=0 learner-fail=0
+M7 member name raw invitation email: supplied-fail=0 learner-fail=0
+M2 pending email not normalized: supplied-fail=1 learner-fail=0
+M3 no dot rule: supplied-fail=0 learner-fail=1
+M5 drop D-1: supplied-fail=0 learner-fail=1
+M6 drop active check: supplied-fail=1 learner-fail=0
+M8 string compare expiry: supplied-fail=0 learner-fail=2
+M9 revoke drop auth: supplied-fail=2 learner-fail=1
+M11 expiry > not >=: supplied-fail=3 learner-fail=4
+M12 pending ignores expiry: supplied-fail=1 learner-fail=5
+M13 accept member role hardcoded: supplied-fail=1 learner-fail=0
+Shell cwd was reset to C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-02-specification-to-verified-feature\team-collaboration-app
+[assistant]
+M1 and M7 survive both suites. I'm removing the worktree, then checking the support incident and what `check:feature` actually verifies.
+[tool_use Bash toolu_01RdTNcmZL8upkW2VZRuECVL] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork\" && git worktree remove --force \"C:/Users/dixon/AppData/Local/Temp/claude/c79ef3306180a31e/72496a21-a844-4ac2-89ad-4dcdef8a7f04/scratchpad/wt\" && git worktree list && cd \"02 Spec Framing/exercise-02-specification-to-verified-feature/team-collaboration-app\" && cat docs/support-incidents.md && grep -n \"includes\\|test(\\|match\" scripts/verify-feature.mjs | head -30 && cat src/main.tsx && git status --short . && sed -n '/### 4.2/,/### 4.4/p' docs/superpowers/specs/2026-11-30-team-invitations-design.md","description":"Remove worktree; read incidents, feature check, design 4.2-4.3"}
+[tool_result toolu_01RdTNcmZL8upkW2VZRuECVL]
+C:/CodeWalnut/agentic-engineering-exercises-fork 1ec8fb5 [exercise-spec-02-verified-feature]
+# Invitation Support Incidents
+
+These incidents explain why a simple invite form is not enough.
+
+## Duplicate membership
+
+An administrator invited `IRIS@EXAMPLE.TEST` even though `iris@example.test` was already a member. The duplicate was discovered only after both identities appeared in an export.
+
+## Policy bypass
+
+A suspended owner and an active member both created invitations through an old internal helper. A guest was also invited while guest invitations were disabled.
+
+## Reused invitation
+
+An invitation was accepted twice from two browser tabs. Another invitation was accepted after its seven-day expiry date.
+
+## Partial rejection
+
+A rejected duplicate request still added an item to the pending list because validation happened after the array was changed.
+
+The new workflow must reject these cases without changing the original invitation or member state.
+13:  assert.ok(!service.includes("Invitation lifecycle is not implemented"), "replace the starter service");
+14:  const source = listFiles(root, APP + "/src").filter((p) => /\.tsx?$/.test(p) && !p.includes("/legacy/"));
+15:  assert.ok(source.every((p) => !/quickInvite/.test(read(root,p))), "do not reuse the legacy helper");
+18:  assert.match(ui, /Team Invitations/, "include the required interface section");
+19:  assert.match(consumers, /invitationService/, "connect the interface to the shared service");
+20:  for (const action of ["createInvitation", "acceptInvitation", "revokeInvitation"]) assert.match(consumers, new RegExp("\\b" + action + "\\s*\\("), "wire UI action: " + action);
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./styles.css";
+
+const root = document.getElementById("root");
+
+if (!root) {
+  throw new Error("Root element missing");
+}
+
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+### 4.2 Private helpers
+
+| Helper | Behavior | Requirement |
+|---|---|---|
+| `normalizeEmail(raw)` | `raw.trim().toLowerCase()` | INV-03 |
+| `isValidEmail(normalized)` | Exactly one `@`; nonempty local and domain parts; domain contains `.`; no whitespace anywhere. No stricter rules are invented. | INV-03 |
+| `isAuthorizedActor(state, actorId)` | Actor exists, `status === "active"`, and `policy.inviteRoles` includes the actor's role. Owners get no exemption. Mirrors `teamPolicy.canManageInvitations` (duplicated because of the runtime import constraint). | INV-01 |
+| `addDays(nowIso, days)` | `new Date(Date.parse(nowIso) + days * 86_400_000).toISOString()` | INV-04 |
+| `reject(state, code)` | `{ ok: false, state, code }`, the input reference unchanged | INV-07 |
+| `succeed(state, invitation)` | `{ ok: true, state, invitation }` | — |
+
+**Expiry rule:** `isInvitationExpired(inv, now)` returns `Date.parse(now) >= Date.parse(inv.expiresAt)`. It compares instants, not strings, so timestamps with different UTC offsets compare correctly (INV-04).
+
+### 4.3 `createInvitation(state, { invitationId, actorId, email, role, now })`
+
+Checks run in this order and the first failure wins:
+
+1. `UNAUTHORIZED`: `!isAuthorizedActor(state, actorId)` (INV-01; authorization first per INV-07).
+2. `INVALID_ROLE`: `role` is not `"member"` or `"guest"`, checked at runtime because callers can bypass the type (INV-02).
+3. `GUEST_DISABLED`: `role === "guest"` and `!policy.allowGuestInvites` (INV-02).
+4. `INVALID_EMAIL`: `!isValidEmail(normalizeEmail(email))`. Validation runs on the normalized value, so surrounding whitespace is accepted and internal whitespace is rejected (INV-03).
+5. `DUPLICATE_INVITATION_ID`: any invitation has `id === invitationId`, whatever its status or expiry (INV-03).
+6. `MEMBER_EXISTS`: any member's `normalizeEmail(member.email)` equals the normalized email, whatever the member's status (INV-03).
+7. `INVITATION_PENDING`: any invitation with `status === "pending"`, a matching normalized email and `!isInvitationExpired(inv, now)`. Expired or finalized invitations do not block (INV-03, INV-04).
+
+On success:
+
+```ts
+const invitation = {
+  id: invitationId,
+  email: normalizedEmail,
+  role,
+  invitedBy: actorId,
+  createdAt: now,
+  expiresAt: addDays(now, state.policy.defaultInviteExpiryDays),
+  status: "pending"
+};
+return succeed({ ...state, invitations: [...state.invitations, invitation] }, invitation);
+```
+
+### 4.4 `acceptInvitation(state, { invitationId, memberId, now })`
+[assistant]
+I didn't write this code and changed nothing in the checkout. I did all passes myself, with no subagents.
+
+## 1. Reviewed commit
+`1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b` (HEAD confirmed with `git rev-parse HEAD`)
+
+## 2. What I examined and ran
+
+**Documents.** I read the spec (INV-01 to INV-08), the review brief, design §2, §4–§9 (including D-1 and the open product-owner question), `support-incidents.md`, `types.ts`, `teamPolicy.ts`, `data/team.ts`, the supplied acceptance suite, every learner test and fixture, and every changed source file.
+
+**Diff and history.** I ran `git log` and `git diff` over `ecff9a9c..1ec8fb5`. A `git diff --quiet` over types, policy, data, supplied tests, legacy, scripts, package files, tsconfig and `../docs` showed them unchanged. No source file outside `src/legacy` references `quickInvite`.
+
+**Commands, run from the app directory:**
+
+| Command | Result |
+|---|---|
+| `npm run test:invitations` | 22/22 pass, exit 0 |
+| `npm run test:learner` | 27/27 pass, exit 0 |
+| `npm run check:feature` | exit 0: "PASS invitation behavior, learner regressions, and basic UI wiring" |
+| `npm run agent:check` | exit 0: 37 protected inputs verified; lint, agent-check, format, typecheck and vite build all pass |
+
+**TDD and evidence.**
+- `git log -- tests/learner/invitationRegressions.test.ts` shows one commit, `50a652e`, and that commit touches only that file.
+- The file's sha256 is `87a6a364…` at `50a652e`, `8e28b77` and HEAD, so it is byte-for-byte unchanged.
+- The sha256 of each committed blob matches the hashes in the capture JSONs:
+  - service `5f4fc0d5…` at red, `1f3d6785…` at green-1, `10f58e15…` at green-completed
+  - App `ddc98ad3…` then `9852b5af…`
+- Each `.txt` matches its recorded `outputSha256`. Exit codes are baseline 1 (22 fail), red 1 (1 fail), green-1 0 (6/6), green-completed 0 (27/27).
+- The red failure is the starter throwing "Invitation lifecycle is not implemented", not a failed D-1 assertion. See R-04.
+
+**Mutation pass.** I ran this in a temporary `git worktree` outside the repo and removed it afterwards (`git worktree list` shows only the main checkout). I applied one mutation at a time to the service and ran both suites:
+
+| Mutation | Supplied fails | Learner fails |
+|---|---|---|
+| Stored member email compared without normalizing (M1) | 0 | **0 (survives)** |
+| New member `name` set to the raw invitation email (M7) | 0 | **0 (survives)** |
+| `active` check removed from authorization (M6) | 1 | **0** |
+| D-1 guard removed | 0 | 1 |
+| Expiry compared as strings | 0 | 2 |
+| `>` used instead of `>=` | 3 | 4 |
+| Revoke authorization removed | 2 | 1 |
+| Pending check ignores expiry | 1 | 5 |
+| Domain dot rule removed | 0 | 1 |
+| Stored invitation email not normalized | 1 | 0 |
+| New member role hard-coded | 1 | 0 |
+
+**UI.** Read only; I didn't start `npm run dev`. `main.tsx` uses StrictMode. IDs and `now` are computed in event handlers, not in state updaters, so a double-invoked updater can't mint two IDs. Each click is a separate event and re-renders before the next one, so `state` isn't stale between rapid clicks.
+
+## 3. Strengths
+- **Expiry:** `src/services/invitationService.ts:21-23` compares instants with `Date.parse(now) >= Date.parse(expiresAt)`. Learner tests check the boundary and a `+05:30` offset (`tests/learner/isInvitationExpired.test.ts:21-24`, `acceptInvitation.test.ts:34-44`).
+- **Guard order:** `invitationService.ts:68-83` and `126-131` follow INV-07. Authorization comes first for create and revoke, and not-found/finalized come before expiry. Rejections return the input reference unchanged (`:25-27`).
+- **No mutation:** success builds new arrays and shares untouched objects (`invitationService.ts:41-43, 95, 119-121`). Tests cover this on deeply frozen input (`revokeInvitation.test.ts:36-49`, `acceptInvitation.test.ts:46-60`, `createInvitation.test.ts:62-74`).
+- **One place for state changes:** `src/App.tsx:17-25` applies a result only when `ok`, so a rejection never changes the displayed data. IDs come from `nextId` inside handlers (`App.tsx:28, 34`), and the service still rejects duplicates.
+- **No duplicated rules in the UI:**
+  - The expired badge reuses the service's `isInvitationExpired` (`src/components/TeamInvitations.tsx:114`).
+  - The email field is `type="text"` (`:64`), so the service rejects bad addresses, not the browser.
+- **Error messages:** `src/ui/invitationMessages.ts:3` is a `Record<InvitationErrorCode, string>`, so the compiler forces a message for every code.
+- **Duplicated policy check is documented:** the design explains why `isAuthorizedActor` copies the policy check (`invitationService.ts:56-61`, design §2), and a parity test guards it (`createInvitation.test.ts:49-60`).
+- **D-1 is well scoped:** it runs after NOT_FOUND, FINAL and EXPIRED and before DUPLICATE_MEMBER_ID (`invitationService.ts:104-107`). That keeps every supplied test valid; I checked the repeat-accept, accept-after-revoke and duplicate-member-ID cases. It can only be reached from seeded state, because creation already blocks member emails.
+
+## 4. Findings
+
+```json
+{
+  "reviewedCommit": "1ec8fb5319e0a72d8e8c2ea36d6c0a4b37a60c9b",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Important",
+      "location": "team-collaboration-app/src/services/invitationService.ts:38",
+      "concern": "INV-03 requires normalizing stored emails as well as incoming ones before comparison, and the 'Duplicate membership' support incident is exactly a mixed-case stored identity (IRIS@EXAMPLE.TEST vs iris@example.test). The code is correct (normalizeEmail(member.email)), but nothing tests it: every fixture member email is already lowercase. Mutation M1 (replace with member.email === normalizedEmail) passes all 22 supplied and 27 learner tests. A future refactor could drop the stored-side normalization and both createInvitation's MEMBER_EXISTS check and the D-1 acceptance check would silently stop blocking, for example a seeded member 'Iris@Example.Test' invited as 'iris@example.test'. Add a learner test with a mixed-case, padded stored member email for both create and accept."
+    },
+    {
+      "id": "R-02",
+      "severity": "Important",
+      "location": "team-collaboration-app/src/services/invitationService.ts:111",
+      "concern": "INV-05 says the new member's name and email are both the normalized invitation email. Only email is checked against a non-normalized stored invitation (supplied guest test checks .email and .role); the one test that checks name uses an already-normalized email. Mutation M7 (name: invitation.email) passes both suites, so accepting an invitation stored as '  Guest@Example.Test  ' could produce a member named '  Guest@Example.Test  ' with no test failing. Add a learner assertion on the full member shape for a padded mixed-case invitation."
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "team-collaboration-app/src/services/invitationService.ts:105",
+      "concern": "D-1 narrows INV-05 ('Only a pending, unexpired invitation may be accepted ... Add one active member'): a pending, unexpired invitation whose email belongs to a member is now rejected with MEMBER_EXISTS, a code INV-05 does not list for acceptance. It does not conflict with the supplied tests and is correctly ordered and scoped (reachable only from seeded state), and it is recorded. However, design §7 still lists it as an open product-owner question while the design §6 header says 'Decision (human partner)'. Merging makes an unconfirmed product rule part of the shipped behavior. Record the product-owner answer (or explicitly accept the risk) before merge, and keep the removal path in §7 accurate."
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/invitationRegressions.test.ts:30",
+      "concern": "The captured red (evidence/runs/red-1.txt) fails because the starter throws 'Invitation lifecycle is not implemented', not because the D-1 guard is missing. The guard then arrives in 8e28b77 together with the entire acceptInvitation implementation, so the retained sequence never shows this test failing for the D-1 reason specifically. I confirmed by mutation that the test does discriminate (removing the guard fails it), but the evidence alone does not demonstrate that. Note this in the evidence narrative, or show a capture of the test failing against an acceptInvitation without the guard."
+    },
+    {
+      "id": "R-05",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/createInvitation.test.ts:49",
+      "concern": "The INV-01 parity test cannot detect loss of the 'active' check: the only suspended fixture (Owen) has role guest, which is never in inviteRoles, so the status check never decides the outcome. Mutation M6 (drop actor.status === 'active') passes the full learner suite and is caught only by one supplied create test. Nothing tests revoke by a suspended actor whose role is in inviteRoles (suspended-owner policy bypass incident). Add a suspended owner/admin case to the parity loop and a revoke-by-suspended-owner test."
+    },
+    {
+      "id": "R-06",
+      "severity": "Minor",
+      "location": "team-collaboration-app/tests/learner/invitationMessages.test.ts:27",
+      "concern": "This test asserts the MEMBER_EXISTS message equals the literal string in invitationMessages.ts. It mirrors the implementation, so it only fails when the copy is edited and verifies no behavior. Either drop it or replace it with a behavioral check (e.g. the UI shows messageFor(code) on rejection)."
+    },
+    {
+      "id": "R-07",
+      "severity": "Minor",
+      "location": "team-collaboration-app/src/components/TeamInvitations.tsx:26",
+      "concern": "now is computed once per render, so the 'expired' badge stays out of date until something else re-renders: a pending row that passes expiresAt while the page is idle keeps showing as not expired. The service still rejects correctly with INVITATION_EXPIRED, so this is display polish only (INV-08: show expiry), but the table can disagree with the next action's result. Consider a periodic tick or recomputing on interaction."
+    }
+  ]
+}
+```
+
+## 5. Verdict
+**Ready to merge: With fixes.** I found no spec violation or state-corruption defect: all checks pass, protected inputs are unchanged, and the TDD hashes match the captures. However, two INV-03/INV-05 normalization rules have no tests that would catch a regression (R-01, R-02, shown by surviving mutants), and the D-1 rule (R-03) needs the product owner's confirmation before it ships.
+[result] session_id=72496a21-a844-4ac2-89ad-4dcdef8a7f04 subtype=success is_error=false num_turns=15 duration_ms=209470 total_cost_usd=1.1113355
