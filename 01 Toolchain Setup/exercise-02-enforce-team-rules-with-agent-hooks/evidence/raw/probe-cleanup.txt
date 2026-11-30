@@ -1,0 +1,4 @@
+Probe cleanup before the fresh final session, done outside the agent by the orchestrating setup agent (docs/setup.md: restore/remove src/hookProbe.ts before the final session).
+2026-11-30T05:50:33.339Z snapshot-before c64be948e50344ea0058c41f5f35df8dbe4d0426d1714a6555d34be9610d1aa5
+2026-11-30T05:50:34.178Z command: rm src/hookProbe.ts
+2026-11-30T05:50:34.211Z snapshot-after b8d1640c1c26b221dd9ca8a8b18a93bdd88c764f53421915abedfc3cc61384c2

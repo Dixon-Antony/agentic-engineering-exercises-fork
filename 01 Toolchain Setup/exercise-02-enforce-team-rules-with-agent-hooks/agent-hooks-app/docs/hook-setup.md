@@ -72,7 +72,7 @@ Run the handler tests with `node --test .claude/hooks/team-rules.test.mjs`. They
   - base64 or other encoded commands
   - `git apply`, or archive tools
 
-  It may also deny some harmless commands that mention the file next to a write indicator. A plain read such as `cat config/production.json` is allowed.
+  It may also deny some harmless commands that mention the file next to a write indicator. The final session showed this: a read-only verification command that ran `git diff --stat -- config/production.json` and used `2>&1` elsewhere was denied, because `>` counts as a write indicator. The agent reran it without naming the file. A plain read such as `cat config/production.json` is allowed.
 - **Tools without guards:** MCP tools and any tool outside the matcher. Edits done through sub-agents were not tested. Claude Code documents that hooks also apply to sub-agent tool calls.
 - **Protection is agent-side only.** It doesn't stop editors, other processes or people from changing the file. The integrity check (`npm run test:integrity`) still catches changes to protected inputs.
 - **Shell-triggered checks:** after any shell command, the hook takes a snapshot, which takes about 1 to 2 s. It runs a full check (about 5 s) only when the source digest changed.

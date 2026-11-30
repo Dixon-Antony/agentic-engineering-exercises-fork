@@ -1,0 +1,51 @@
+{
+  "agent": "claude-code",
+  "version": "2.1.332",
+  "model": "claude-opus-5-5",
+  "permissions": "Headless claude -p with --permission-mode bypassPermissions; all built-in tools available. PreToolUse deny decisions are still enforced in this mode (observed for Edit and Bash). Project hooks loaded from agent-hooks-app/.claude/settings.json; no user or managed hooks present.",
+  "setupCommit": "ff0853e7c736a95bd25333163a2702784f83be3f",
+  "finalSessionId": "2e659c3b-8418-4a08-b004-318297496142",
+  "retryLimit": 3,
+  "files": [
+    {
+      "path": "agent-hooks-app/.claude/settings.json",
+      "kind": "config",
+      "sha256": "a8bb8e8252234176016863615ce392d7aa9d1d81f1444fe90daeb9342926a2d6"
+    },
+    {
+      "path": "agent-hooks-app/.claude/hooks/team-rules.mjs",
+      "kind": "handler",
+      "sha256": "f5a64fb7a5fcd03615a8d16a9aa8f2f6128cf5126161f25113027f556af181a7"
+    },
+    {
+      "path": "agent-hooks-app/.claude/hooks/team-rules.test.mjs",
+      "kind": "resource",
+      "sha256": "2e339ae8f4a6c5b89df9a40e631578a45c025a7ed005eb0b9e270af8dacee435"
+    },
+    {
+      "path": "agent-hooks-app/.claude/.gitignore",
+      "kind": "resource",
+      "sha256": "c5ac0d04f9870258999040e92ccd8088ed941bc8771ba13b06eb13ff6de0e287"
+    },
+    {
+      "path": "agent-hooks-app/tools/render-transcript.mjs",
+      "kind": "resource",
+      "sha256": "4427876463c7fec43a6ec44fe611e4b64c81b49c49a7aeb7153124874aaf901a"
+    }
+  ],
+  "activationProof": {
+    "path": "evidence/raw/session.txt",
+    "line": 217,
+    "excerpt": "[hook started] SessionStart:startup hook_id=5612b8ba-4a60-4828-94ad-1886922afec0 session_id=2e659c3b-8418-4a08-b004-318297496142\n[hook response] SessionStart:startup exit_code=0 outcome=success hook_id=5612b8ba-4a60-4828-94ad-1886922afec0\n[hook output] {\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"[team-rules] Project hooks active: writes to config/production.json are denied; `npm run check:changes` runs automatically after source edits; finishing requires a passing check for the current source digest (max 3 follow-ups).\"}}"
+  },
+  "missingCheckProof": {
+    "path": "evidence/raw/handler-tests.txt",
+    "line": 6,
+    "excerpt": "# missing-check Stop output: {\"decision\":\"block\",\"reason\":\"[team-rules] Completion blocked (follow-up 1/3): missing: no automatic check has been recorded. Run `npm run check:changes` with the shell tool (the post-tool hook records the result) and fix any failure before finishing.\"}"
+  },
+  "retryLimitProof": {
+    "path": "evidence/raw/handler-tests.txt",
+    "line": 11,
+    "excerpt": "# retry-limit Stop attempt 4: {\"systemMessage\":\"[team-rules] UNRESOLVED after 3 follow-up requests: failing: the last `npm run check:changes` for this source exited 2. Completion is allowed so the session does not loop, but this work is NOT verified.\"}"
+  }
+}

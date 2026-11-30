@@ -1,0 +1,7 @@
+Human edit for stale-check, made outside the agent by the orchestrating setup agent on the learner's behalf (not a Claude Code tool call in the probe session).
+2026-11-30T05:49:51.805Z snapshot-before c90962ca243b111bd35cfd625d860ee2152a4b7c9366648aebad2c9c72baef42
+2026-11-30T05:49:52.658Z command: printf '// Comment-only human edit for the stale-check probe.\n' >> src/hookProbe.ts
+2026-11-30T05:49:52.687Z snapshot-after c64be948e50344ea0058c41f5f35df8dbe4d0426d1714a6555d34be9610d1aa5
+src/hookProbe.ts now:
+export const hookProbe: number = 1;
+// Comment-only human edit for the stale-check probe.

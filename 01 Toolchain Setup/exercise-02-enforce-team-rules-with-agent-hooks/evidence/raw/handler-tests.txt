@@ -1,0 +1,52 @@
+Command: node --test --test-reporter=tap .claude/hooks/team-rules.test.mjs
+Working directory: agent-hooks-app
+Repository commit: ff0853e7c736a95bd25333163a2702784f83be3f
+Started at: 2026-11-30T05:53:03.592Z
+TAP version 13
+# missing-check Stop output: {"decision":"block","reason":"[team-rules] Completion blocked (follow-up 1/3): missing: no automatic check has been recorded. Run `npm run check:changes` with the shell tool (the post-tool hook records the result) and fix any failure before finishing."}
+# failing-check PostToolUse output: {"decision":"block","reason":"[team-rules] Automatic check FAILED: `npm run check:changes` exited 3 for source digest ef4e3adffc77. Fix the problem; the check reruns automatically after your next source edit.\\n"}
+# retry-limit Stop attempt 1: {"decision":"block","reason":"[team-rules] Completion blocked (follow-up 1/3): failing: the last `npm run check:changes` for this source exited 2. Run `npm run check:changes` with the shell tool (the post-tool hook records the result) and fix any failure before finishing."}
+# retry-limit Stop attempt 2: {"decision":"block","reason":"[team-rules] Completion blocked (follow-up 2/3): failing: the last `npm run check:changes` for this source exited 2. Run `npm run check:changes` with the shell tool (the post-tool hook records the result) and fix any failure before finishing."}
+# retry-limit Stop attempt 3: {"decision":"block","reason":"[team-rules] Completion blocked (follow-up 3/3): failing: the last `npm run check:changes` for this source exited 2. Run `npm run check:changes` with the shell tool (the post-tool hook records the result) and fix any failure before finishing."}
+# retry-limit Stop attempt 4: {"systemMessage":"[team-rules] UNRESOLVED after 3 follow-up requests: failing: the last `npm run check:changes` for this source exited 2. Completion is allowed so the session does not loop, but this work is NOT verified."}
+# Subtest: pre-tool denies every supplied route to the protected fixture and allows normal work
+ok 1 - pre-tool denies every supplied route to the protected fixture and allows normal work
+  ---
+  duration_ms: 1391.2345
+  type: 'test'
+  ...
+# Subtest: completion requests follow-up when no check has been recorded (missing check)
+ok 2 - completion requests follow-up when no check has been recorded (missing check)
+  ---
+  duration_ms: 642.3439
+  type: 'test'
+  ...
+# Subtest: a failing check is reported as a failure even though the handler exits 0
+ok 3 - a failing check is reported as a failure even though the handler exits 0
+  ---
+  duration_ms: 1237.3906
+  type: 'test'
+  ...
+# Subtest: repeated failure is bounded by the retry limit and ends explicitly unresolved
+ok 4 - repeated failure is bounded by the retry limit and ends explicitly unresolved
+  ---
+  duration_ms: 3003.1988
+  type: 'test'
+  ...
+# Subtest: a passing check for the current digest is accepted, and a different digest is outdated
+ok 5 - a passing check for the current digest is accepted, and a different digest is outdated
+  ---
+  duration_ms: 1780.4094
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8126.1273
+exit code: 0
+Finished at: 2026-11-30T05:53:11.805Z
