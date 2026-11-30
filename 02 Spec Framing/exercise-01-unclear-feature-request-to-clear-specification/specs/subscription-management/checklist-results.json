@@ -1,0 +1,529 @@
+{
+  "items": [
+    {
+      "id": "CHK001",
+      "status": "Gap",
+      "reason": "FR-002, FR-003, FR-004 and FR-011 define most role/action pairs, but withdrawal of a cancellation awaiting owner confirmation and any support-agent action rights are unspecified.",
+      "references": [
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-011",
+        "FR-013"
+      ],
+      "finding": "REV-001",
+      "resolution": "REV-001 Deferred (see revisions.md); gap remains open pending Q8."
+    },
+    {
+      "id": "CHK002",
+      "status": "Gap",
+      "reason": "Q14 interprets the single ownerRole field as the viewing user's role, but FR-004, FR-011 and US4 scenarios 3 and 8 require several users with different roles per account; the per-user role requirement is not stated as such.",
+      "references": [
+        "Q14",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-011"
+      ],
+      "finding": "REV-003",
+      "resolution": "REV-003 Addressed (see revisions.md); change in Q14."
+    },
+    {
+      "id": "CHK003",
+      "status": "Gap",
+      "reason": "Waiting state and decline outcome are specified, but expiry and whether it blocks other changes are Open (Q8), and requester withdrawal and what the owner sees on confirmation are undefined.",
+      "references": [
+        "FR-004",
+        "Q1",
+        "Q8"
+      ],
+      "finding": "REV-001",
+      "resolution": "REV-001 Deferred (see revisions.md); gap remains open pending Q8."
+    },
+    {
+      "id": "CHK004",
+      "status": "Gap",
+      "reason": "Only FR-003 requires a permission re-check at confirmation; owner confirmation or decline of a cancellation, direct cancellation and withdrawal have no re-check rule.",
+      "references": [
+        "FR-003",
+        "FR-004",
+        "FR-011"
+      ],
+      "finding": "REV-002",
+      "resolution": "REV-002 Addressed (see revisions.md); change in FR-003."
+    },
+    {
+      "id": "CHK005",
+      "status": "Gap",
+      "reason": "Enterprise approval is Open (Q10, FR-016 Blocked), and the spec neither excludes Enterprise accounts from first-release self-service nor relates approval to owner confirmation.",
+      "references": [
+        "FR-016",
+        "Q10",
+        "Q1",
+        "FR-018",
+        "Scope"
+      ],
+      "finding": "REV-004",
+      "resolution": "REV-004 Addressed (see revisions.md); change in Scope."
+    },
+    {
+      "id": "CHK006",
+      "status": "Gap",
+      "reason": "FR-013 grants support agents visibility, but the role is absent from Key Entities and whether agents may act (including on deferred actions routed to them) is undefined.",
+      "references": [
+        "FR-013",
+        "FR-002",
+        "FR-018",
+        "Q17"
+      ],
+      "finding": "REV-005",
+      "resolution": "REV-005 Deferred (see revisions.md); gap remains open pending Q27."
+    },
+    {
+      "id": "CHK007",
+      "status": "Satisfied",
+      "reason": "FR-005 lists prorated amount, charge date and resulting recurring price, which concretely defines the Finance note's 'price impact'; Q15 records it as an unapproved Assumption.",
+      "references": [
+        "FR-005",
+        "Q15"
+      ]
+    },
+    {
+      "id": "CHK008",
+      "status": "Gap",
+      "reason": "Invalidity is defined only as 'the underlying price or account changes'; which account changes count, time-based expiry and proration drift are unspecified, so FR-017 is not testable.",
+      "references": [
+        "FR-017",
+        "SC-002"
+      ],
+      "finding": "REV-007",
+      "resolution": "REV-007 Addressed (see revisions.md); change in FR-017."
+    },
+    {
+      "id": "CHK009",
+      "status": "Gap",
+      "reason": "FR-005 and FR-006 use 'prorated amount' consistently, but proration is neither defined nor explicitly delegated to the provider's quoted calculation.",
+      "references": [
+        "FR-005",
+        "FR-006",
+        "Q16"
+      ],
+      "finding": "REV-009",
+      "resolution": "REV-009 Addressed (see revisions.md); change in FR-005."
+    },
+    {
+      "id": "CHK010",
+      "status": "Gap",
+      "reason": "How the next renewal date is derived per monthly or annual cadence, and what happens when the stored date is past, is undefined; Q24's consequence also ignores the impact on first-release proration (FR-005, FR-006).",
+      "references": [
+        "Q24",
+        "FR-007",
+        "FR-009",
+        "FR-005"
+      ],
+      "finding": "REV-008",
+      "resolution": "REV-008 Deferred (see revisions.md); gap remains open pending Q25."
+    },
+    {
+      "id": "CHK011",
+      "status": "Gap",
+      "reason": "FR-007 states no refund, but FR-009's required disclosures omit it; US4 scenario 6 expects a no-refund statement citing FR-009, and the downgrade scenario does not.",
+      "references": [
+        "FR-007",
+        "FR-009",
+        "Q2"
+      ],
+      "finding": "REV-010",
+      "resolution": "REV-010 Addressed (see revisions.md); change in FR-009."
+    },
+    {
+      "id": "CHK012",
+      "status": "Satisfied",
+      "reason": "FR-007, Q2, the native Clarifications and an Edge Case all state the Finance/Support conflict is unresolved and that the renewal-date timing is a provisional, unapproved assumption.",
+      "references": [
+        "FR-007",
+        "Q2"
+      ]
+    },
+    {
+      "id": "CHK013",
+      "status": "Satisfied",
+      "reason": "FR-008 keeps a NEEDS CLARIFICATION marker and Q9 is Open with Finance and Product owners and a next step; it is not inferred from downgrade timing.",
+      "references": [
+        "FR-008",
+        "Q9"
+      ]
+    },
+    {
+      "id": "CHK014",
+      "status": "Satisfied",
+      "reason": "FR-009 defines the non-charging preview (effective date, resulting plan or seats, resulting recurring price), consistent with FR-005 through the shared resulting recurring price and the Key Entities preview definition.",
+      "references": [
+        "FR-005",
+        "FR-009"
+      ]
+    },
+    {
+      "id": "CHK015",
+      "status": "Satisfied",
+      "reason": "FR-014 covers retry, resubmission and double confirmation; FR-020 covers automatic retry; US2 scenarios 3 and 5 test them. Unknown provider behaviour is tracked separately as Open Q7.",
+      "references": [
+        "FR-014",
+        "FR-020",
+        "Q22",
+        "Q7"
+      ]
+    },
+    {
+      "id": "CHK016",
+      "status": "Gap",
+      "reason": "'Request identity' appears only in FR-020 and parenthetically in Clarifications; it is not defined in Key Entities, and what makes a later submission the same confirmed change is undefined.",
+      "references": [
+        "FR-014",
+        "FR-020"
+      ],
+      "finding": "REV-015",
+      "resolution": "REV-015 Addressed (see revisions.md); change in FR-014."
+    },
+    {
+      "id": "CHK017",
+      "status": "Satisfied",
+      "reason": "Q7 is Open with the billing integration owner and a next step, FR-020 carries a marker, and Readiness lists FR-020 as Blocked.",
+      "references": [
+        "FR-020",
+        "Q7"
+      ]
+    },
+    {
+      "id": "CHK018",
+      "status": "Gap",
+      "reason": "Scheduled and provider-pending changes count toward FR-010, but whether a cancellation awaiting owner confirmation counts is Open (Q8).",
+      "references": [
+        "FR-010",
+        "FR-004",
+        "Q8",
+        "Q20"
+      ],
+      "finding": "REV-001",
+      "resolution": "REV-001 Deferred (see revisions.md); gap remains open pending Q8."
+    },
+    {
+      "id": "CHK019",
+      "status": "Satisfied",
+      "reason": "FR-010 requires showing the existing pending change when a second change is blocked, matching SC-005, and US2 scenario 6 tests it.",
+      "references": [
+        "FR-010",
+        "SC-005"
+      ]
+    },
+    {
+      "id": "CHK020",
+      "status": "Gap",
+      "reason": "FR-011 defines who may withdraw, the scheduled versus awaiting-provider states and the post-withdrawal outcome, with the Q6 dependency explicit; withdrawal of a cancellation awaiting owner confirmation is not covered.",
+      "references": [
+        "FR-011",
+        "Q3",
+        "Q6",
+        "FR-004"
+      ],
+      "finding": "REV-001",
+      "resolution": "REV-001 Deferred (see revisions.md); gap remains open pending Q8."
+    },
+    {
+      "id": "CHK021",
+      "status": "Gap",
+      "reason": "The Northstar free-text pending change appears only as an edge-case example; it lacks requester, time and status for FR-012, and no requirement says how it is resolved or withdrawn.",
+      "references": [
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "Q20"
+      ],
+      "finding": "REV-012",
+      "resolution": "REV-012 Deferred (see revisions.md); gap remains open pending Q28."
+    },
+    {
+      "id": "CHK022",
+      "status": "Satisfied",
+      "reason": "FR-010 blocks the upgrade while a downgrade is scheduled, and FR-011 (no one-step replace; withdraw, then request) resolves the path, which stays dependent on Open Q6.",
+      "references": [
+        "FR-010",
+        "FR-011",
+        "Q6"
+      ]
+    },
+    {
+      "id": "CHK023",
+      "status": "Gap",
+      "reason": "States are named, but entry conditions and transitions are not defined, including when a scheduled change becomes Completed and what is recorded for withdrawn or declined changes; FR-012 also conflicts with FR-020 on Pending after a reported failure.",
+      "references": [
+        "FR-012",
+        "FR-020",
+        "FR-004",
+        "Q21"
+      ],
+      "finding": "REV-014",
+      "resolution": "REV-014 Addressed (see revisions.md); change in FR-012."
+    },
+    {
+      "id": "CHK024",
+      "status": "Gap",
+      "reason": "Rejected and Failed are never distinguished, and no state-specific next step is defined.",
+      "references": [
+        "FR-012",
+        "Q21"
+      ],
+      "finding": "REV-014",
+      "resolution": "REV-014 Addressed (see revisions.md); change in FR-012."
+    },
+    {
+      "id": "CHK025",
+      "status": "Gap",
+      "reason": "The message (FR-015) and post-exhaustion state are defined, but whether the change is in effect during Pending retries conflicts with FR-006's immediate effect, and the charge outcome is Open (Q7).",
+      "references": [
+        "FR-020",
+        "FR-006",
+        "FR-012",
+        "Q4",
+        "Q7"
+      ],
+      "finding": "REV-006",
+      "resolution": "REV-006 Deferred (see revisions.md); gap remains open pending Q26."
+    },
+    {
+      "id": "CHK026",
+      "status": "Satisfied",
+      "reason": "FR-015 and SC-006 give three objective checks (no provider internals, states what happened, states next step), and US2 scenario 4 tests them.",
+      "references": [
+        "FR-015",
+        "SC-006",
+        "Q23"
+      ]
+    },
+    {
+      "id": "CHK027",
+      "status": "Gap",
+      "reason": "FR-013 says 'same state and history' but history is undefined and no extra diagnostic detail for resolving Failed or Rejected changes is specified.",
+      "references": [
+        "FR-013",
+        "FR-015",
+        "Q17"
+      ],
+      "finding": "REV-005",
+      "resolution": "REV-005 Deferred (see revisions.md); gap remains open pending Q27."
+    },
+    {
+      "id": "CHK028",
+      "status": "Satisfied",
+      "reason": "The Assumptions section explicitly records that outcomes are learned by viewing the account and that no other notification channel is assumed.",
+      "references": [
+        "FR-012"
+      ]
+    },
+    {
+      "id": "CHK029",
+      "status": "Satisfied",
+      "reason": "Scope's included, deferred (FR-004, FR-007, FR-008, FR-011) and excluded lists match FR-018 and Q5, and User Story 4 is P3 and marked outside the first release.",
+      "references": [
+        "Scope",
+        "FR-018",
+        "Q5"
+      ]
+    },
+    {
+      "id": "CHK030",
+      "status": "Satisfied",
+      "reason": "Scope names the deferred FRs, User Story 4 states it is outside the first release, and its first-release scenario 9 is explicitly labelled 'Given the first release'.",
+      "references": [
+        "Scope",
+        "FR-018"
+      ]
+    },
+    {
+      "id": "CHK031",
+      "status": "Gap",
+      "reason": "FR-018 and US4 scenario 9 do not say what the customer must see or receive when directed to support, so pass or fail cannot be judged.",
+      "references": [
+        "FR-018"
+      ],
+      "finding": "REV-016",
+      "resolution": "REV-016 Addressed (see revisions.md); change in FR-018."
+    },
+    {
+      "id": "CHK032",
+      "status": "Satisfied",
+      "reason": "All four requested actions from the feature request are included or deferred, and the exclusions cover the adjacent billing work; nothing requested is unaddressed.",
+      "references": [
+        "Scope",
+        "Q5"
+      ]
+    },
+    {
+      "id": "CHK033",
+      "status": "Satisfied",
+      "reason": "Every unblocked FR (FR-001, 002, 003, 005, 006, 007, 009, 010, 012, 013, 014, 015, 017, 019) is cited by at least one Given/When/Then scenario with an observable outcome.",
+      "references": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-009",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-017",
+        "FR-019"
+      ]
+    },
+    {
+      "id": "CHK034",
+      "status": "Satisfied",
+      "reason": "SC-001 keeps a NEEDS CLARIFICATION marker, and Q11 is Open with Product and Support owners and a next step.",
+      "references": [
+        "SC-001",
+        "Q11"
+      ]
+    },
+    {
+      "id": "CHK035",
+      "status": "Gap",
+      "reason": "SC-002, SC-003 and SC-007 name a context and threshold; SC-005 ('ever'), SC-004 and the first clause of SC-006 have no measurement context, and SC-007 has no sample definition.",
+      "references": [
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007"
+      ],
+      "finding": "REV-017",
+      "resolution": "REV-017 Addressed (see revisions.md); change in SC-005."
+    },
+    {
+      "id": "CHK036",
+      "status": "Gap",
+      "reason": "SCs trace to FRs only by inference (none cite FRs), and no criterion measures scheduled-change accuracy for FR-009.",
+      "references": [
+        "SC-002",
+        "FR-009"
+      ],
+      "finding": "REV-018",
+      "resolution": "REV-018 Addressed (see revisions.md); change in SC-008."
+    },
+    {
+      "id": "CHK037",
+      "status": "Gap",
+      "reason": "FR-019 covers zero, non-whole and unchanged counts, but there is no upper bound or plan minimum or maximum (Q18 unknown), and decreases below seats in use are Open (Q9).",
+      "references": [
+        "FR-019",
+        "FR-008",
+        "Q18",
+        "Q9"
+      ],
+      "finding": "REV-019",
+      "resolution": "REV-019 Deferred (see revisions.md); gap remains open pending Q29."
+    },
+    {
+      "id": "CHK038",
+      "status": "Gap",
+      "reason": "Role change (FR-003) and price change (FR-017) are covered; a concurrent confirmation by another user and the provider conflict response are not.",
+      "references": [
+        "FR-003",
+        "FR-017",
+        "FR-010"
+      ],
+      "finding": "REV-013",
+      "resolution": "REV-013 Addressed (see revisions.md); change in FR-010."
+    },
+    {
+      "id": "CHK039",
+      "status": "Gap",
+      "reason": "Most edge cases map to an FR or an Open question, but the past-renewal-date case is only narrative: FR-009 forbids past dates without saying what happens instead.",
+      "references": [
+        "FR-009",
+        "Q24"
+      ],
+      "finding": "REV-008",
+      "resolution": "REV-008 Deferred (see revisions.md); gap remains open pending Q25."
+    },
+    {
+      "id": "CHK040",
+      "status": "Satisfied",
+      "reason": "Confirmed entries Q19 to Q24 rest on code and verified billing constraints; engineer proposals (Q1 to Q5) and stakeholder-note drafts (Q12 to Q18) are Assumption with an Authority stating they are not approved; Q6 to Q11 are Open.",
+      "references": [
+        "Q1",
+        "Q5",
+        "Q12",
+        "Q18",
+        "Q19",
+        "Q24"
+      ]
+    },
+    {
+      "id": "CHK041",
+      "status": "Gap",
+      "reason": "The Blocked and Conditional lists match each FR's traced questions, but FR-010 is affected by Open Q8 (per the spec's own edge case) while Q8 lists only FR-004 and FR-010 is treated as ready.",
+      "references": [
+        "Q8",
+        "FR-010",
+        "FR-004"
+      ],
+      "finding": "REV-011",
+      "resolution": "REV-011 Addressed (see revisions.md); change in Q8."
+    },
+    {
+      "id": "CHK042",
+      "status": "Satisfied",
+      "reason": "For Q1 to Q5, the native Clarifications, the Assumptions bullets and the ledger agree in substance and attribute every answer to the learner acting as engineer, pending the named approver.",
+      "references": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
+    },
+    {
+      "id": "CHK043",
+      "status": "Satisfied",
+      "reason": "Spot-checks of every cited path and line in stakeholder-notes.md, billing-constraints.md, feature-request.md, types.ts, subscriptions.ts, subscriptionService.ts and App.tsx support the attached claims (App.tsx:28 is the displayed value adjacent to the 'Owner role' label).",
+      "references": [
+        "Q1",
+        "Q10",
+        "Q14",
+        "Q24"
+      ]
+    },
+    {
+      "id": "CHK044",
+      "status": "Satisfied",
+      "reason": "Markers in FR-004, FR-008, FR-011, FR-016, FR-020 and SC-001 match Open Q8, Q9, Q6, Q10, Q7 and Q11, and 'Needs decisions' is justified.",
+      "references": [
+        "FR-004",
+        "FR-008",
+        "FR-011",
+        "FR-016",
+        "FR-020",
+        "SC-001",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q11"
+      ]
+    },
+    {
+      "id": "CHK045",
+      "status": "Satisfied",
+      "reason": "Requirements use outcome language; 'request identity' and provider references cite verified capabilities, and the ownerRole field name appears only as evidence in Assumptions.",
+      "references": [
+        "FR-014",
+        "FR-020",
+        "Q14"
+      ]
+    }
+  ]
+}

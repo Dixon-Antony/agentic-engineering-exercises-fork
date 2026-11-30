@@ -1,0 +1,194 @@
+{
+  "version": "v1.0.6",
+  "integration": "claude (skills mode: .claude/skills/speckit-*/SKILL.md, invoke separator '-'), script type sh; initialized with `specify init --here --force --non-interactive --integration claude --script sh --ignore-agent-tools` from the exercise directory",
+  "featureDirectory": "specs/subscription-management",
+  "files": [
+    {
+      "path": ".claude/skills/speckit-analyze/SKILL.md",
+      "sha256": "3237cd827194efaf6bb06ba05ef9bc1a703a223d362f5e34d0558c5a38ae34d0"
+    },
+    {
+      "path": ".claude/skills/speckit-checklist/SKILL.md",
+      "sha256": "88c2a293725fb7a5ef29066476fa32463f701b4ce72de0d57db4a78d047bdc20"
+    },
+    {
+      "path": ".claude/skills/speckit-clarify/SKILL.md",
+      "sha256": "923c7214ed8b6aa8480e7879a116dfbfdc109019d2a19e8149e8bb89e9d8b7ef"
+    },
+    {
+      "path": ".claude/skills/speckit-constitution/SKILL.md",
+      "sha256": "60c27f3962e78edf204b2b2e7cba91a616980860b61d6bf2051dc6965d483dda"
+    },
+    {
+      "path": ".claude/skills/speckit-converge/SKILL.md",
+      "sha256": "fac66428c93e6e4fa0559a618a620d979fd8124d567f6f79db741fce0081cb3d"
+    },
+    {
+      "path": ".claude/skills/speckit-implement/SKILL.md",
+      "sha256": "7186d59488f89dcf23abd17baed118b05c242d4f62f1de3f9f44625a2b1728f0"
+    },
+    {
+      "path": ".claude/skills/speckit-plan/SKILL.md",
+      "sha256": "9e97fc0b4ce895c70a1ea720dc0377618c23e27c83ecf4d87b6e0f6c323790a4"
+    },
+    {
+      "path": ".claude/skills/speckit-specify/SKILL.md",
+      "sha256": "d4d93f2444355136e78bb533988aa2dd560dc4b258f4923f67b1a437e7de38f8"
+    },
+    {
+      "path": ".claude/skills/speckit-tasks/SKILL.md",
+      "sha256": "d148aeda1011260c4465c5f105fa1e045a0b0224ccb3e6e0c1ec32c732cae1ae"
+    },
+    {
+      "path": ".claude/skills/speckit-taskstoissues/SKILL.md",
+      "sha256": "464bbaf464a28ffa371b0452599c18e7cb5799630148d9f945e6a4d7066a1234"
+    },
+    {
+      "path": ".specify/.gitignore",
+      "sha256": "8c908410d177a1ef3d0dee16d7ad55f2ac3333df3104c4d4adee1c9b82f1dbc1"
+    },
+    {
+      "path": ".specify/feature.json",
+      "sha256": "3f0332826ed2603137b1c9e15c61ef909d0e6e4b488381306712a206986cd96e"
+    },
+    {
+      "path": ".specify/init-options.json",
+      "sha256": "e39e7cae50808e9e3c84c51e043fa8ef8868a79686e9593dab264f94e55b9969"
+    },
+    {
+      "path": ".specify/integration.json",
+      "sha256": "5cf27d0b8cdd47f2a5c3a7e2a5e2a8a0bb13e466a545b5917f2dfd41510e8565"
+    },
+    {
+      "path": ".specify/integrations/claude.manifest.json",
+      "sha256": "3315a6c0ae5b6bf1e8c12537d23f0fb4c5e89340644512cae18ed499463adac5"
+    },
+    {
+      "path": ".specify/integrations/speckit.manifest.json",
+      "sha256": "4a01512361c8859827f03629bf0e61f35ab9d8f20be0515128e47cb8eed60b0a"
+    },
+    {
+      "path": ".specify/memory/.constitution-template.json",
+      "sha256": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711"
+    },
+    {
+      "path": ".specify/memory/constitution.md",
+      "sha256": "02eb35390216dff6051409917ce717524d204cab069c4969816f8975c012947b"
+    },
+    {
+      "path": ".specify/scripts/bash/check-prerequisites.sh",
+      "sha256": "daa377146db4fb69912f42611a7b91c5d55873b3e3e27ed33bd8d67505826344"
+    },
+    {
+      "path": ".specify/scripts/bash/common.sh",
+      "sha256": "170e91ece502b88d83c715e427473843e0b358f550e86e3ff524546df405a9ca"
+    },
+    {
+      "path": ".specify/scripts/bash/create-new-feature.sh",
+      "sha256": "9f7a741d9766a6c1c5d5e44368f2c6bea6026b399ff6f0055870f760afdb8726"
+    },
+    {
+      "path": ".specify/scripts/bash/resolve-template.sh",
+      "sha256": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7"
+    },
+    {
+      "path": ".specify/scripts/bash/setup-plan.sh",
+      "sha256": "d0bd298c026446f3c63167130d65e49e4aa4485de6bef18bcdfd57b19aa0de96"
+    },
+    {
+      "path": ".specify/scripts/bash/setup-tasks.sh",
+      "sha256": "4a33dd1e6c32ddc7d570f4b538572c54069192573eed0ec654d9fb826e31a4fe"
+    },
+    {
+      "path": ".specify/templates/checklist-template.md",
+      "sha256": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1"
+    },
+    {
+      "path": ".specify/templates/constitution-template.md",
+      "sha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3"
+    },
+    {
+      "path": ".specify/templates/plan-template.md",
+      "sha256": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4"
+    },
+    {
+      "path": ".specify/templates/spec-template.md",
+      "sha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e"
+    },
+    {
+      "path": ".specify/templates/tasks-template.md",
+      "sha256": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842"
+    },
+    {
+      "path": ".specify/workflows/speckit/workflow.yml",
+      "sha256": "177761c5e7df28126beea043b5cb45aeaf7958090c022dc11ac71399422fcfbc"
+    },
+    {
+      "path": ".specify/workflows/workflow-registry.json",
+      "sha256": "77cf59516bf688e4e072384b07157ce8f20e29b0c7a86a962878c188b31941b6"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "specify",
+      "invocation": "/speckit-specify",
+      "sessionId": "1c83995b-2034-4ee6-8320-49ff7b6c5749",
+      "startedAt": "2026-11-30T06:18:29.381Z",
+      "finishedAt": "2026-11-30T06:22:16.361Z",
+      "commandFile": ".claude/skills/speckit-specify/SKILL.md",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 234,
+        "excerpt": "<command-name>/speckit-specify</command-name>"
+      }
+    },
+    {
+      "stage": "clarify",
+      "invocation": "/speckit-clarify",
+      "sessionId": "1c83995b-2034-4ee6-8320-49ff7b6c5749",
+      "startedAt": "2026-11-30T06:22:55.252Z",
+      "finishedAt": "2026-11-30T07:09:31.909Z",
+      "commandFile": ".claude/skills/speckit-clarify/SKILL.md",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 604,
+        "excerpt": "<command-name>/speckit-clarify</command-name>"
+      }
+    },
+    {
+      "stage": "checklist",
+      "invocation": "/speckit-checklist",
+      "sessionId": "1c83995b-2034-4ee6-8320-49ff7b6c5749",
+      "startedAt": "2026-11-30T07:10:01.035Z",
+      "finishedAt": "2026-11-30T07:11:10.529Z",
+      "commandFile": ".claude/skills/speckit-checklist/SKILL.md",
+      "proof": {
+        "path": "evidence/author-session.txt",
+        "line": 1184,
+        "excerpt": "<command-name>/speckit-checklist</command-name>"
+      }
+    }
+  ],
+  "setupProof": {
+    "path": "evidence/author-session.txt",
+    "line": 9,
+    "excerpt": "specify 1.0.6\n--- init-options.json\n{\n  \"ai\": \"claude\",\n  \"ai_skills\": true,\n  \"feature_numbering\": \"sequential\",\n  \"here\": true,\n  \"integration\": \"claude\",\n  \"script\": \"sh\",\n  \"speckit_version\": \"1.0.6\"\n}\n"
+  },
+  "constitution": {
+    "invocation": "/speckit-constitution",
+    "proof": {
+      "path": "evidence/author-session.txt",
+      "line": 114,
+      "excerpt": "<command-name>/speckit-constitution</command-name>"
+    },
+    "source": "docs/workflow-principles.md"
+  },
+  "adaptation": "In .claude/skills/speckit-checklist/SKILL.md only (line 90), the prerequisite invocation `.specify/scripts/bash/check-prerequisites.sh --json --template checklist-template` was replaced with `node subscription-management-app/scripts/speckit-checklist-inputs.mjs`. In v1.0.6 the shared prerequisite script requires plan.md, but the checklist prompt treats plan.md as optional, and this exercise stops before planning. The adapter validates .specify/feature.json, reads the installed checklist template, and returns FEATURE_DIR, AVAILABLE_DOCS and TEMPLATE_CONTENT. The rest of the upstream checklist workflow is unchanged.",
+  "localAdjustments": [
+    "SPECIFY_INIT_DIR (the exercise directory) and SPECIFY_FEATURE_DIRECTORY=specs/subscription-management were set in the agent launch environment. The specify invocation was told to use that directory, without creating a numbered directory or a branch, and to persist it to .specify/feature.json.",
+    ".specify/feature.json is listed in Spec Kit's own .specify/.gitignore as machine-local state. It was force-added (git add -f) because the exercise's checklist adapter and verifier read it from the committed tree.",
+    "The constitution (populated once with /speckit-constitution from docs/workflow-principles.md) overrides the specify command's default of at most 3 [NEEDS CLARIFICATION] markers. The draft kept all open policy decisions as markers instead of guessing. This is a deliberate difference from upstream defaults.",
+    "After ratification, the setup agent removed the constitution skill's leading Sync Impact Report HTML comment from .specify/memory/constitution.md, as the skill's own output advised doing before commit. The comment listed template placeholder names such as [PRINCIPLE_1_NAME]. The ratified principles were not changed. The committed draft at 67417ba still contains the comment.",
+    "No extensions, presets or .specify/extensions.yml were installed. The plan, tasks, analyze and implement skills are installed by default but were not run."
+  ]
+}

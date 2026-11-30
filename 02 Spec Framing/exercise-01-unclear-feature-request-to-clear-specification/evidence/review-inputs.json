@@ -1,0 +1,26 @@
+{
+  "reviewedCommit": "67417ba0af4781da33a1b48c9236ab7c92a9410d",
+  "frozenAt": "2026-11-30T07:11:31.285Z",
+  "files": [
+    {
+      "source": "specs/subscription-management/spec.md",
+      "path": "evidence/reviewed/spec.md",
+      "sha256": "93e9fa8e6eb4271313bac5fd896ad411b2048b69ab1fb4c0ffd71f43bec88e0b"
+    },
+    {
+      "source": "specs/subscription-management/clarifications.md",
+      "path": "evidence/reviewed/clarifications.md",
+      "sha256": "32b7a073551b9c0d4fa601996e75c0f16f792cb45c5ed21a80054d6f3418d9ff"
+    },
+    {
+      "source": "specs/subscription-management/checklists/requirements.md",
+      "path": "evidence/reviewed/requirements.md",
+      "sha256": "9baae0333c92cb4afce6bb13e9e0561e1a33601ce0c898f7796cfe9ce60360a2"
+    },
+    {
+      "source": "specs/subscription-management/checklists/spec-review.md",
+      "path": "evidence/reviewed/spec-review.md",
+      "sha256": "b3413522a6617a2e0f82853b255992f1d4f7f4b22405835654c135c84e6d3b4d"
+    }
+  ]
+}

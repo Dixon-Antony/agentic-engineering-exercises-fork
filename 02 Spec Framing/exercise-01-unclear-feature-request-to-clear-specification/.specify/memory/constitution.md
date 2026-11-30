@@ -1,18 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: (unratified template) → 1.0.0
-- Modified principles: all template placeholders replaced
-  - [PRINCIPLE_1_NAME] → I. Source-Grounded Claims
-  - [PRINCIPLE_2_NAME] → II. Classified Knowledge
-  - [PRINCIPLE_3_NAME] → III. No Invented Approval
-  - [PRINCIPLE_4_NAME] → IV. Outcome-Defined Specification
-  - [PRINCIPLE_5_NAME] → V. Independent Checklist Review
-- Added sections: Traceability & Status Reporting; Scope Boundaries; Governance
-- Removed sections: none
-- Source: docs/workflow-principles.md (process rules only; no product policy added)
-- Follow-up TODOs: none
--->
-
 # Spec Framing Exercise 01 Constitution
 
 ## Core Principles

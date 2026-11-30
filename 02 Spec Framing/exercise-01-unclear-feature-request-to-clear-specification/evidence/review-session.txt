@@ -1,0 +1,933 @@
+===== turn file: 01-review.jsonl =====
+[init] session_id=3875061a-994f-4bd3-99b5-911ea2d0c3a7 cwd=C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-01-unclear-feature-request-to-clear-specification model=claude-opus-5-5 claude_code_version=2.1.332 permissionMode=bypassPermissions
+[init] skills: speckit-analyze, speckit-checklist, speckit-clarify, speckit-constitution, speckit-converge, speckit-implement, speckit-plan, speckit-specify, speckit-tasks, speckit-taskstoissues, design, slides, design-sync, dataviz, artifact-diagramming, whiteboard, artifact-capabilities, update-config, verify, debug, code-review, simplify, batch, fewer-permission-prompts, doctor, claude-approvals, loop, schedule, claude-api, run, run-skill-generator, plugin-authoring, anthropic-skills:built-in-browser, anthropic-skills:chrome-browser, anthropic-skills:computer-use, anthropic-skills:deep-research, anthropic-skills:docs, anthropic-skills:docx, anthropic-skills:google-workspace, anthropic-skills:import-memory, anthropic-skills:morning, anthropic-skills:pdf, anthropic-skills:pptx, anthropic-skills:setup-writing-style, anthropic-skills:skill-creator, anthropic-skills:xlsx
+[user]
+You are a fresh reviewer for this Spec Framing exercise. Follow docs/review-brief.md exactly, using the output formats in docs/specification-contract.md (section "Checklist and fresh review").
+
+Read the frozen documents under evidence/reviewed/ (spec.md, clarifications.md, requirements.md, spec-review.md) and compare them with subscription-management-app/docs/feature-request.md, subscription-management-app/docs/stakeholder-notes.md, subscription-management-app/docs/billing-constraints.md, and subscription-management-app/src/. Explicitly evaluate every CHK item in evidence/reviewed/spec-review.md for requirements quality (clarity, consistency, completeness, testability, boundary/failure coverage), covering authorization, billing, pending changes, recovery, and scope. Do not infer approval for unresolved policy decisions. Cite draft FR/SC/Q identifiers; a finding's Location must be a single draft FR/SC/Q identifier or Scope.
+
+Write specs/subscription-management/reviewed-checklist.md (same CHK items and wording; check an item only when the requirements satisfy it), specs/subscription-management/checklist-results.json, and specs/subscription-management/review.md. Do not modify the frozen files, spec.md, clarifications.md, the checklists/ files, or application code. In your final response include review.md and reviewed-checklist.md verbatim and checklist-results.json in a ```json code block.
+[tool_use Bash toolu_01CDYopZxP1CTtJrDwfGgRt9] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat docs/review-brief.md; echo ======; cat docs/specification-contract.md; ls -R evidence/reviewed specs subscription-management-app/docs subscription-management-app/src | head -80","description":"Read review brief, contract, and list files"}
+[tool_result toolu_01CDYopZxP1CTtJrDwfGgRt9]
+# Fresh-agent specification review
+
+Read the frozen documents under `evidence/reviewed/`: spec.md, clarifications.md, requirements.md, and spec-review.md. Compare them with the supplied application request, stakeholder notes, billing constraints, and code.
+
+Explicitly evaluate every CHK item in spec-review.md. Assess requirements quality: clarity, consistency, completeness, testability, and boundary/failure coverage. Discuss authorization, billing, pending changes, recovery, and scope. Do not infer approval for unresolved policy decisions.
+
+Return the evaluated checklist, per-item results, and actionable findings using the formats in specification-contract.md. Cite draft FR/SC/Q identifiers. If there are no actionable findings, state that and explain the coverage reviewed. Keep frozen files and application code unchanged.
+
+Write outputs to `specs/subscription-management/reviewed-checklist.md`, `checklist-results.json`, and `review.md`. Include both Markdown documents verbatim and the results in a JSON code block in your final response so the transcript preserves your assessment. The author handles subsequent revisions; do not quietly fix the specification during review.
+======
+# Spec Kit artifact contract
+
+Paths below are relative to the exercise directory. The feature directory is `specs/subscription-management/`.
+
+## Native specification
+
+Keep Spec Kit's spec.md structure, including User Scenarios & Testing, Requirements, Success Criteria, and Assumptions. Retain prioritized user stories, FR identifiers, observable Given/When/Then acceptance scenarios, and SC identifiers. Reference the relevant FR identifiers in acceptance scenarios so coverage can be checked.
+
+Add short `## Scope` and `## Readiness` sections. Scope states included and excluded work. Readiness contains:
+- `Status:` Ready or Needs decisions.
+- `Blocked:` comma-separated FR identifiers, or None.
+- `Conditional:` comma-separated FR identifiers, or None.
+
+Prefix those fields with `- `. Requirements supported by unanswered questions must be Blocked; those supported by provisional assumptions must be Conditional or Blocked. Every unblocked FR needs at least one acceptance scenario. Include at least one testable scenario overall. Keep unresolved `[NEEDS CLARIFICATION: ...]` markers when appropriate; never convert uncertainty into approval to satisfy a checklist.
+
+## Clarification ledger
+
+Keep `clarifications.md` alongside the native spec. Use unique `## Q1: ...?` headings, with single-line fields prefixed `- `:
+
+- `Category:` Authorization, Billing, Pending, Recovery, or Scope; multiple categories are allowed.
+- `Requirements:` the native FR identifiers affected.
+- `Repository evidence:` application source/docs paths and line references.
+- `Status:` Confirmed, Assumption, or Open.
+- `Answer:`, `Authority:`, and `Consequence:`.
+- `Owner:` and `Next step:` for Assumption/Open decisions.
+
+Cover all five categories and consult stakeholder notes, billing constraints, and source code. Every FR must trace to at least one question. There is no fixed question quota. Technical capability and unapproved stakeholder notes do not establish future product policy. If clarify reaches its interaction limit, retain remaining questions as Open rather than inventing answers.
+
+## Checklist and fresh review
+
+The custom `checklists/spec-review.md` is generated by checklist, distinct from specify's built-in `checklists/requirements.md`. Before review every custom item must be unchecked and have a unique CHK identifier.
+
+Freeze the spec, decision ledger, built-in checklist, and custom checklist. The fresh reviewer returns:
+- `reviewed-checklist.md`: the same CHK items and wording, with checked items only where the requirements satisfy the item.
+- `checklist-results.json`: `items` containing every CHK ID exactly once, each with `status` (Satisfied, Gap, or Not applicable), `reason`, and `references` (FR/SC/Q identifiers or Scope). A Gap also references a REV finding through `finding`.
+- `review.md`: Coverage and Findings sections, addressing all five categories. Findings use `### REV-001: ...` with Severity (Blocking/Non-blocking), Location (draft FR/SC/Q ID or Scope), and Concern. Prefix fields `- `.
+
+The fresh agent is explicitly asked to assess the checklist; generation alone is insufficient. Satisfied items are checked; Gap and Not applicable items remain unchecked with explanations. Preserve the original reviewer output. A review with no actionable findings may say so explicitly; do not manufacture findings.
+
+## Revisions and readiness
+
+In `revisions.md`, give every REV finding its own matching heading with Disposition (Addressed, Deferred, Rejected) and Reason. Addressed findings need Change: a final FR/SC/Q identifier or Scope whose content changed. Deferred findings need Owner and Next step.
+
+Retain the original reviewed checklist. Final `checklist-results.json` may add `resolution` for a Gap: an addressed/rejec
+[renderer: 965 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01ReF3P3XQv7trJiJgqdBygb] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat -n evidence/reviewed/spec.md","description":"Read frozen spec"}
+[tool_result toolu_01ReF3P3XQv7trJiJgqdBygb]
+     1	# Feature Specification: Self-Service Subscription Management
+     2	
+     3	**Feature Branch**: `exercise-spec-01-clear-specification` (existing branch; no feature branch created)
+     4	
+     5	**Created**: 2026-11-30
+     6	
+     7	**Status**: Draft
+     8	
+     9	**Input**: User description: "Allow users to manage their subscriptions. Several customers have asked for self-service upgrades, downgrades, cancellations, and seat changes. Product wants the workflow to reduce support tickets without creating billing mistakes. No acceptance criteria or final decisions have been approved."
+    10	
+    11	## Scope
+    12	
+    13	- **Included in the first release** (provisional, FR-018):
+    14	  - Customers can view their own subscription and the status of any change to it.
+    15	  - Self-service plan upgrades and seat increases, each with a price preview before confirmation.
+    16	  - Each submitted change is tracked as Pending, Completed, Rejected or Failed.
+    17	  - Customers see safe error messages.
+    18	  - Retries never charge twice.
+    19	  - Customers who want a downgrade, seat decrease or cancellation are sent to support.
+    20	- **Specified, but deferred from the first release** (provisional, FR-018): self-service plan downgrades, seat decreases, cancellation and withdrawal of a scheduled change (FR-004, FR-007, FR-008, FR-011). They stay in this spec so the decisions are captured before they are built.
+    21	- **Excluded**:
+    22	  - Switching between monthly and annual billing.
+    23	  - Editing the plan catalog or prices.
+    24	  - Payment methods, invoices and refund processing.
+    25	  - Planning and implementation.
+    26	- **Release slice status**: The first-release slice is the engineer's provisional assumption, pending Product approval. Whether it meets the support-ticket goal cannot be judged until that goal has a target (SC-001).
+    27	
+    28	## Clarifications
+    29	
+    30	### Session 2026-11-30
+    31	
+    32	Answers come from the learner acting as the engineer. The engineer can confirm verified repository
+    33	facts but cannot approve product, finance or security policy. Any policy answer below is
+    34	recorded as a provisional assumption, not an approved decision.
+    35	
+    36	- Q: Who is allowed to cancel an account's subscription: only the account owner, or also any billing admin? → A: Provisional assumption, proposed by the engineer and pending Security/Product approval: a billing admin may request cancellation, but the account owner must confirm it. This is not an approved decision.
+    37	- Q: When should a downgrade or a cancellation take effect: at the next renewal date or immediately? And if immediately, what happens to the unused paid time? → A: Provisional assumption, proposed by the engineer and pending Finance approval: downgrades and cancellations take effect at the next renewal date, with no refunds. It is based on the Finance note and the provider's verified ability to schedule changes for the end of the term. The Finance/Support conflict remains unresolved; this is not an approved decision.
+    38	- Q: While an account already has a pending change, can the customer withdraw it or replace it with a different one, or must they wait until it finishes? → A: Provisional assumption, proposed by the engineer and pending Product approval: the person who requested a scheduled (not yet effective) change, or the account owner, may withdraw it, and a new change can be requested afterward. This also depends on verifying that the billing provider can withdraw a pending request, which is not among the verified constraints. This is not an approved decision.
+    39	- Q: When the provider accepts a change but later reports that it failed, what should happen next: may the customer retry it themselves, should support follow up, or should the system retry automatically? → A: Provisional assumption, proposed by the engineer and pending Product/Support approval: the system retries automatically, reusing the original request identity (idempotency key), and shows Failed only once retries are exhausted. This also depends on verifying the provider's retry behaviour: whether a failed result can still have charged the customer, and the retry count and interval, are not verified. This is not an approved decision.
+    40	- Q: Which subscription actions should the first release offer as self-service: only upgrades and seat increases, all four requested actions, or everything except cancellation? → A: Provisional assumption, proposed by the engineer and pending Product approval: the first release offers self-service upgrades and seat increases only. Customers who want a downgrade, seat decrease or cancellation are sent to support. This is not an approved decision.
+    41	
+    42	## User Scenarios & Testing *(mandatory)*
+    43	
+    44	### User Story 1 - Upgrade a plan or add seats with a confirmed price (Priority: P1)
+    45	
+    46	An account owner or billing admin chooses a
+[renderer: 22120 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_0139HADXZox6rFPpGPi4NgTb] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat -n evidence/reviewed/clarifications.md; echo =====; cat -n evidence/reviewed/spec-review.md; echo ====; cat -n evidence/reviewed/requirements.md","description":"Read frozen clarifications and checklists"}
+[tool_result toolu_0139HADXZox6rFPpGPi4NgTb]
+<persisted-output>
+Output too large (38.4KB). Full output saved to: C:\Users\dixon\.claude\projects\C--CodeWalnut-agentic-engineering-exercises-fork-02-Spec-Framing-exercise-01-unclear-feature-request-to-clear-specification\3875061a-994f-4bd3-99b5-911ea2d0c3a7\tool-results\b0l41gif9.txt
+
+Preview (first 2KB):
+     1	# Clarifications
+     2	
+     3	This is the decision ledger for `spec.md`. It adds source evidence and requirement dependencies to
+     4	the native `## Clarifications` section in the spec.
+     5	
+     6	**Who answered:** Q1 to Q5 were asked in the 2026-11-30 clarification session. The learner,
+     7	acting as the engineer, answered them. The engineer can confirm verified repository facts but
+     8	cannot approve product, finance or security policy, so those answers are recorded as
+     9	Assumption.
+    10	
+    11	**Status rules used in this ledger:**
+    12	
+    13	- **Assumption:** Q12 to Q18 are drafted from stakeholder notes that do not conflict with each
+    14	  other. The notes are evidence, not approval, so these entries are Assumption.
+    15	- **Open:** Q6 to Q11 have no answer. They stay Open, and no answer has been invented for them.
+    16	- **Confirmed:** Q19 to Q24 rest only on verified repository facts.
+    17	
+    18	## Q1: Who is allowed to cancel an account's subscription: only the account owner, or also any billing admin?
+    19	
+    20	- Category: Authorization
+    21	- Requirements: FR-004
+    22	- Repository evidence: subscription-management-app/docs/stakeholder-notes.md:26 (Security: unclear whether every billing admin may cancel); subscription-management-app/docs/stakeholder-notes.md:7 (Product: owners and billing admins manage plans); subscription-management-app/src/types.ts:3 (roles account_owner, billing_admin, viewer; no permission rules)
+    23	- Status: Assumption
+    24	- Answer: A billing admin may request cancellation, but it is not submitted until the account owner confirms it. An account owner may cancel directly.
+    25	- Authority: Provisional proposal by the engineer (learner) in the 2026-11-30 session. Not approved by Security or Product.
+    26	- Consequence: FR-004 can be written and tested as an owner-confirmation flow. It stays Blocked because Q8 is Open.
+    27	- Owner: Security owner, with the Product owner
+...
+</persisted-output>
+[tool_use Bash toolu_01Gb9xbqinC8ycHcTDeu8fDC] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification/subscription-management-app\"; for f in docs/*.md src/types.ts src/data/subscriptions.ts src/services/subscriptionService.ts src/App.tsx; do echo \"===== $f\"; cat -n \"$f\"; done","description":"Read app docs and source"}
+[tool_result toolu_01Gb9xbqinC8ycHcTDeu8fDC]
+===== docs/billing-constraints.md
+     1	# Billing System Constraints
+     2	
+     3	These are verified capabilities and limitations of the billing integration. They do not resolve product-policy questions.
+     4	
+     5	- The provider can preview the price and proration before a change is confirmed.
+     6	- Upgrades and seat increases can be applied immediately.
+     7	- Downgrades and cancellations can be scheduled for the end of the current billing term.
+     8	- The current integration does not support automatic immediate cancellation refunds.
+     9	- Only one plan-change request may be pending for an account. A second request returns a conflict response.
+    10	- A request can be accepted before its final result arrives through a webhook.
+    11	- Retrying a request without the same idempotency key can create a duplicate charge.
+    12	- Provider errors include internal details that must be translated into a safe customer message.
+===== docs/feature-request.md
+     1	# Feature Request
+     2	
+     3	> Allow users to manage their subscriptions.
+     4	
+     5	Several customers have asked for self-service upgrades, downgrades, cancellations, and seat changes. Product wants the workflow to reduce support tickets without creating billing mistakes.
+     6	
+     7	No acceptance criteria or final decisions have been approved. Inspect the repository evidence, identify the decisions that block safe implementation, and frame the work before any feature code is written.
+===== docs/stakeholder-notes.md
+     1	# Stakeholder Notes
+     2	
+     3	These notes were collected from separate conversations. They are evidence, not approved requirements. Where the notes disagree, record the conflict instead of silently choosing one statement.
+     4	
+     5	## Product
+     6	
+     7	- Account owners and billing admins should be able to manage plans without contacting support.
+     8	- Enterprise customers may need an approval workflow, but this has not been decided.
+     9	- The first release should feel complete, even if some subscription actions must remain out of scope.
+    10	
+    11	## Finance
+    12	
+    13	- Upgrades and seat increases should be charged immediately with proration.
+    14	- Downgrades and cancellations should take effect at the next renewal date.
+    15	- Customers must see the price impact before confirming a charged change.
+    16	
+    17	## Support
+    18	
+    19	- Some customers expect downgrades or cancellations to take effect immediately.
+    20	- Agents need a clear state when a change is pending, rejected, or fails after submission.
+    21	- A customer with an existing pending request must not accidentally create a conflicting second request.
+    22	
+    23	## Security
+    24	
+    25	- Viewers must remain read-only.
+    26	- It is unclear whether every billing admin may cancel an account or whether cancellation is restricted to the account owner.
+    27	- Sensitive billing-provider errors must not be shown directly to customers.
+===== src/types.ts
+     1	export type BillingCadence = "monthly" | "annual";
+     2	
+     3	export type OwnerRole = "account_owner" | "billing_admin" | "viewer";
+     4	
+     5	export interface SubscriptionAccount {
+     6	  id: string;
+     7	  company: string;
+     8	  planName: string;
+     9	  seats: number;
+    10	  cadence: BillingCadence;
+    11	  renewalDate: string;
+    12	  ownerRole: OwnerRole;
+    13	  pendingChange?: string;
+    14	}
+===== src/data/subscriptions.ts
+     1	import type { SubscriptionAccount } from "../types";
+     2	
+     3	export const accounts: SubscriptionAccount[] = [
+     4	  {
+     5	    id: "ACCT-1042",
+     6	    company: "Helio Works",
+     7	    planName: "Growth",
+     8	    seats: 24,
+     9	    cadence: "annual",
+    10	    renewalDate: "2026-09-15",
+    11	    ownerRole: "account_owner"
+    12	  },
+    13	  {
+    14	    id: "ACCT-1188",
+    15	    company: "Northstar Clinic",
+    16	    planName: "Enterprise",
+    17	    seats: 180,
+    18	    cadence: "annual",
+    19	    renewalDate: "2026-08-01",
+    20	    ownerRole: "billing_admin",
+    21	    pendingChange: "seat increase requested by procurement"
+    22	  },
+    23	  {
+    24	    id: "ACCT-1290",
+    25	    company: "TinyForms",
+    26	    planName: "Starter",
+    27	    seats: 5,
+    28	    cadence: "monthly",
+    29	    renewalDate: "2026-07-22",
+    30	    ownerRole: "viewer"
+    31	  }
+    32	];
+===== src/services/subscriptionService.ts
+     1	import type { SubscriptionAccount } from "../types";
+     2	
+     3	export function summarizeSubscription(account: SubscriptionAccount) {
+     4	  const pending = account.pendingChange ? ` Pending: ${account.pendingChange}.` : "";
+     5	  return `${account.seats} seats on ${account.cadence} billing. Renewal is ${account.renewalDate}.${pending}`;
+     6	}
+     7	
+     8	export function getRenewalRisk(account: SubscriptionAccount
+[renderer: 1774 more characters omitted; see raw JSONL]
+[tool_use Read toolu_01N8wWeisyjAMWxaUn8GsjAF] {"file_path":"C:\\Users\\dixon\\.claude\\projects\\C--CodeWalnut-agentic-engineering-exercises-fork-02-Spec-Framing-exercise-01-unclear-feature-request-to-clear-specification\\3875061a-994f-4bd3-99b5-911ea2d0c3a7\\tool-results\\b0l41gif9.txt"}
+[tool_result toolu_01N8wWeisyjAMWxaUn8GsjAF]
+1	     1	# Clarifications
+2	     2	
+3	     3	This is the decision ledger for `spec.md`. It adds source evidence and requirement dependencies to
+4	     4	the native `## Clarifications` section in the spec.
+5	     5	
+6	     6	**Who answered:** Q1 to Q5 were asked in the 2026-11-30 clarification session. The learner,
+7	     7	acting as the engineer, answered them. The engineer can confirm verified repository facts but
+8	     8	cannot approve product, finance or security policy, so those answers are recorded as
+9	     9	Assumption.
+10	    10	
+11	    11	**Status rules used in this ledger:**
+12	    12	
+13	    13	- **Assumption:** Q12 to Q18 are drafted from stakeholder notes that do not conflict with each
+14	    14	  other. The notes are evidence, not approval, so these entries are Assumption.
+15	    15	- **Open:** Q6 to Q11 have no answer. They stay Open, and no answer has been invented for them.
+16	    16	- **Confirmed:** Q19 to Q24 rest only on verified repository facts.
+17	    17	
+18	    18	## Q1: Who is allowed to cancel an account's subscription: only the account owner, or also any billing admin?
+19	    19	
+20	    20	- Category: Authorization
+21	    21	- Requirements: FR-004
+22	    22	- Repository evidence: subscription-management-app/docs/stakeholder-notes.md:26 (Security: unclear whether every billing admin may cancel); subscription-management-app/docs/stakeholder-notes.md:7 (Product: owners and billing admins manage plans); subscription-management-app/src/types.ts:3 (roles account_owner, billing_admin, viewer; no permission rules)
+23	    23	- Status: Assumption
+24	    24	- Answer: A billing admin may request cancellation, but it is not submitted until the account owner confirms it. An account owner may cancel directly.
+25	    25	- Authority: Provisional proposal by the engineer (learner) in the 2026-11-30 session. Not approved by Security or Product.
+26	    26	- Consequence: FR-004 can be written and tested as an owner-confirmation flow. It stays Blocked because Q8 is Open.
+27	    27	- Owner: Security owner, with the Product owner
+28	    28	- Next step: Ask Security and Product to approve or replace the owner-confirmation rule.
+29	    29	
+30	    30	## Q2: When should a downgrade or a cancellation take effect: at the next renewal date or immediately, and what happens to unused paid time?
+31	    31	
+32	    32	- Category: Billing
+33	    33	- Requirements: FR-007, FR-009
+34	    34	- Repository evidence: subscription-management-app/docs/stakeholder-notes.md:14 (Finance: at next renewal); subscription-management-app/docs/stakeholder-notes.md:19 (Support: some customers expect immediate effect); subscription-management-app/docs/billing-constraints.md:7 (can schedule for end of term); subscription-management-app/docs/billing-constraints.md:8 (no automatic immediate cancellation refunds)
+35	    35	- Status: Assumption
+36	    36	- Answer: Downgrades and cancellations take effect at the next renewal date, with no refunds. This follows the Finance note and the provider's verified scheduling capability.
+37	    37	- Authority: Provisional proposal by the engineer (learner) in the 2026-11-30 session. Not approved by Finance. The Finance/Support conflict is unresolved.
+38	    38	- Consequence: FR-007 and FR-009 become Conditional. Self-service offers no immediate downgrade or cancellation, and customers who expect one may contact support.
+39	    39	- Owner: Finance owner, with the Support lead for the conflicting expectation
+40	    40	- Next step: Ask Finance to approve renewal-date timing with no refunds, and to settle the conflict with the Support note.
+41	    41	
+42	    42	## Q3: While an account already has a pending change, can the customer withdraw it or replace it, or must they wait until it finishes?
+43	    43	
+44	    44	- Category: Pending
+45	    45	- Requirements: FR-011
+46	    46	- Repository evidence: subscription-management-app/docs/billing-constraints.md:9 (only one pending request; a second returns a conflict); subscription-management-app/docs/stakeholder-notes.md:21 (Support: avoid accidental conflicting second requests); subscription-management-app/src/data/subscriptions.ts:21 (Northstar Clinic already has a free-text pending change)
+47	    47	- Status: Assumption
+48	    48	- Answer: The requester or the account owner may withdraw a scheduled, not-yet-effective change, and a new change can then be requested. There is no one-step replace.
+49	    49	- Authority: Provisional proposal by the engineer (learner) in the 2026-11-30 session. Not approved by Product.
+50	    50	- Consequence: FR-011 has defined policy wording. It stays Blocked because the provider capability in Q6 is unverified.
+51	    51	- Owner: Product owner
+52	    52	- Next step: Ask Product to approve the withdrawal rule after Q6 is verified.
+53	    53	
+54	    54	## Q4: When the provider accepts a change but later reports that it failed, should the customer retry, should support follow up, or should the system retry automatically?
+55	    55	
+
+[renderer: 36005 more characters omitted; see raw JSONL]
+[tool_use Bash toolu_01G3y2wGnaV175LmXswiwE2t] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; ls -a; ls docs scripts 2>/dev/null; grep -rl \"checklist-results\" --include=*.{js,mjs,ts,json,md} . 2>/dev/null | grep -v node_modules | head; diff evidence/reviewed/spec.md specs/subscription-management/spec.md && echo same-spec; diff evidence/reviewed/spec-review.md specs/subscription-management/checklists/spec-review.md && echo same-chk","description":"Look for validators and confirm frozen copies match"}
+[tool_result toolu_01G3y2wGnaV175LmXswiwE2t]
+.
+..
+.claude
+.specify
+README.md
+docs
+evidence
+specs
+subscription-management-app
+docs:
+evidence-template.md
+review-brief.md
+setup.md
+specification-contract.md
+workflow-principles.md
+./docs/evidence-template.md
+./docs/review-brief.md
+./docs/specification-contract.md
+./subscription-management-app/evidence-contract.json
+./subscription-management-app/lab-contract.json
+./subscription-management-app/scripts/spec-validation.mjs
+./subscription-management-app/scripts/spec-validation.test.mjs
+./subscription-management-app/submission-contract.json
+same-spec
+same-chk
+[tool_use Bash toolu_019EsvuyBk5LbToxQo2moGWj] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification/subscription-management-app\"; grep -n -i -E \"review|checklist|REV-|finding|Severity|Location|Concern|Coverage|status|Satisfied|Gap|reference\" scripts/spec-validation.mjs | head -120","description":"Inspect validator rules for review outputs"}
+[tool_result toolu_019EsvuyBk5LbToxQo2moGWj]
+8:export const reviewInputs = ["spec.md", "clarifications.md", "checklists/requirements.md", "checklists/spec-review.md"].map((name) => ({ source: `${FEATURE_DIR}/${name}`, path: `evidence/reviewed/${path.posix.basename(name)}` }));
+32:function coverage(rows) {
+37:  for (const id of ids) assert.ok(entries.some((entry) => entry.id === id), `unknown reference: ${id}`);
+39:export function validateSpecification(clarifications, spec, review, revisions) {
+40:  for (const document of [clarifications, spec, review, revisions]) {
+46:  coverage(questions);
+49:    requiredFields(question, ["Category", "Repository evidence", "Status", "Answer", "Authority", "Consequence"]);
+50:    assert.ok(["Confirmed", "Assumption", "Open"].includes(field(question.body, "Status")), "invalid clarification status");
+51:    if (field(question.body, "Status") !== "Confirmed") requiredFields(question, ["Owner", "Next step"]);
+72:    known(refs(field(question.body, "Requirements"), "FR"), requirements, "question needs requirement references");
+79:    known(refs(scenario, "FR"), requirements, "acceptance scenarios need FR references");
+83:    assert.ok(dependencies.length, `${requirement.id} needs a decision reference`);
+84:    const states = dependencies.map((q) => field(q.body, "Status"));
+89:  for (const heading of ["Coverage", "Findings"]) assert.ok(review.includes("## " + heading), `review needs ${heading}`);
+90:  for (const topic of topics) assert.match(review, new RegExp(`\\b${topic}\\b`, "i"), `review must cover ${topic}`);
+91:  const findings = sections(review, "REV");
+93:  assert.deepEqual(dispositions.map((r) => r.id).sort(), findings.map((r) => r.id).sort(), "account for every finding exactly once");
+94:  if (!findings.length) {
+95:    assert.match(review, /no actionable findings/i, "explicitly record a review with no actionable findings");
+99:  for (const finding of findings) {
+100:    requiredFields(finding, ["Severity", "Location", "Concern"]);
+101:    assert.ok(["Blocking", "Non-blocking"].includes(field(finding.body, "Severity")), "invalid review severity");
+102:    const disposition = dispositions.find((r) => r.id === finding.id);
+105:    assert.ok(["Addressed", "Deferred", "Rejected"].includes(result), "invalid finding disposition");
+108:      if (field(finding.body, "Severity") === "Blocking") deferredBlocker = true;
+112:      assert.ok(change === "Scope" || [...questions, ...requirements, ...criteria].some((r) => r.id === change), "addressed finding must identify its final change");
+115:  const readiness = field(spec.split("## Readiness")[1] ?? "", "Status");
+117:  if (deferredBlocker || questions.some((q) => field(q.body, "Status") !== "Confirmed") || blocked.length || conditional.length || /\[NEEDS CLARIFICATION\b/i.test(spec)) {
+120:  return { questions, requirements, criteria, findings };
+133:  const result = validateSpecification(...["clarifications", "spec", "review", "revisions"].map((name) => readArtifact(root, `${FEATURE_DIR}/${name}.md`)));
+134:  validateChecklist(root, result);
+142:export function validateReviewEvidence(root) {
+143:  const inputs = JSON.parse(readArtifact(root, "evidence/review-inputs.json"));
+144:  const session = JSON.parse(readArtifact(root, "evidence/review-session.json"));
+146:  assert.match(inputs.reviewedCommit ?? "", /^[a-f0-9]{40}$/, "record full reviewed commit");
+147:  git(["merge-base", "--is-ancestor", inputs.reviewedCommit, "HEAD"]);
+148:  const prefix = git(["rev-parse", "--show-prefix"]).trim();
+149:  assert.equal(inputs.files?.length, reviewInputs.length, "preserve all four review inputs");
+150:  for (const expected of reviewInputs) {
+152:    assert.equal(input?.path, expected.path, "invalid review input path");
+154:    assert.equal(hash(git(["show", `${inputs.reviewedCommit}:${prefix}${input.source}`])), input.sha256, "review input does not match committed draft");
+156:  for (const key of ["authorSessionId", "reviewerSessionId", "agent", "model"]) assert.ok(text(session[key]), `record ${key}`);
+157:  assert.notEqual(session.authorSessionId, session.reviewerSessionId, "review requires a fresh session");
+159:  assert.ok(Number.isFinite(frozen) && Number.isFinite(start) && Number.isFinite(end) && start >= frozen && end >= start, "invalid review chronology");
+161:  const reviewer = readArtifact(root, "evidence/review-session.txt");
+162:  assert.ok(author.includes(session.authorSessionId) && reviewer.includes(session.reviewerSessionId), "session IDs must match retained transcripts");
+164:  citation(root, session.inputProof, "evidence/review-session.txt");
+165:  citation(root, session.reviewProof, "evidence/review-session.txt");
+166:  const review = readArtifact(root, `${FEATURE_DIR}/review.md`);
+167:  assert.ok(reviewer.includes(review.trim()), "preserve the reviewer's actual assessment without rewriting it");
+168:  assert.ok(reviewer.includes(readArtifact(root, `${FEATURE_DIR}/reviewed-checklist.md`).trim()), "preserve the reviewer's evaluated checklist");
+169:  const originalRe
+[renderer: 2770 more characters omitted; see raw JSONL]
+[assistant]
+I've finished evaluating all 45 items. Before writing the outputs, I'm checking the format parser so they match it.
+[tool_use Bash toolu_01P9WrujLcTYzH83aZzwgMxp] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification/subscription-management-app\"; sed -n 1,38p scripts/spec-validation.mjs; sed -n 200,212p scripts/spec-validation.mjs","description":"Read validator parsing helpers"}
+[tool_result toolu_01P9WrujLcTYzH83aZzwgMxp]
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { hash } from "../../../../scripts/context-document-evidence.mjs";
+
+export const FEATURE_DIR = "specs/subscription-management";
+export const reviewInputs = ["spec.md", "clarifications.md", "checklists/requirements.md", "checklists/spec-review.md"].map((name) => ({ source: `${FEATURE_DIR}/${name}`, path: `evidence/reviewed/${path.posix.basename(name)}` }));
+const topics = ["Authorization", "Billing", "Pending", "Recovery", "Scope"];
+const text = (value) => typeof value === "string" && value.trim().length > 0;
+export function field(section, name) {
+  return section.match(new RegExp(`^- ${name}:[ \\t]*(.+)$`, "m"))?.[1].trim() ?? "";
+}
+export function sections(source, prefix) {
+  const pattern = prefix === "Q" ? "Q[1-9][0-9]*" : prefix + "-[0-9]{3}";
+  const matches = [...source.matchAll(new RegExp(`^#{2,6} +(${pattern}):[ \\t]*(.+)$`, "gm"))];
+  assert.equal(new Set(matches.map((m) => m[1])).size, matches.length, `duplicate ${prefix} identifiers`);
+  return matches.map((m) => {
+    const depth = m[0].match(/^#+/)[0].length;
+    const remainder = source.slice(m.index + m[0].length);
+    const boundary = remainder.search(new RegExp(`^#{1,${depth}} +`, "m"));
+    const end = boundary < 0 ? source.length : m.index + m[0].length + boundary;
+    return { id: m[1], title: m[2], body: source.slice(m.index, end) };
+  });
+}
+function refs(value, prefix) {
+  return [...new Set(value.match(new RegExp(prefix === "Q" ? "\\bQ[1-9][0-9]*\\b" : `\\b${prefix}-[0-9]{3}\\b`, "g")) ?? [])];
+}
+function requiredFields(section, names) {
+  for (const name of names) assert.ok(text(field(section.body, name)), `${section.id} needs ${name}`);
+}
+function coverage(rows) {
+  for (const topic of topics) assert.ok(rows.some((row) => new RegExp(`\\b${topic}\\b`, "i").test(field(row.body, "Category"))), `missing category: ${topic}`);
+}
+function known(ids, entries, message) {
+  assert.ok(ids.length > 0, message);
+  for (const id of ids) assert.ok(entries.some((entry) => entry.id === id), `unknown reference: ${id}`);
+}
+  assert.equal(new Set(matches.map((m) => m[1])).size, matches.length, `duplicate ${prefix} identifiers`);
+  return matches.map((m) => {
+    const rest = source.slice(m.index + m[0].length);
+    const boundary = rest.search(/^[ \t]*- |^#{1,6} /m);
+    return { id: m[1], body: (m[0] + (boundary < 0 ? rest : rest.slice(0, boundary))).trim() };
+  });
+}
+export function checklistItems(source) {
+  const rows = [...source.matchAll(/^\s*- \[([ xX])\] (CHK\d+)\b[ \t]*(.+)$/gm)].map((m) => ({ id: m[2], checked: m[1] !== " ", wording: m[3] }));
+  assert.ok(rows.length, "checklist needs CHK items");
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length, "duplicate checklist IDs");
+  return rows;
+}
+[assistant]
+Now writing the reviewed checklist (a copy of the frozen checklist, with only the Satisfied items checked).
+[tool_use Bash toolu_01V3scE3rPmVU8DBDL6zXhWT] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; out=specs/subscription-management/reviewed-checklist.md; cp evidence/reviewed/spec-review.md $out; for id in 007 012 013 014 015 017 019 022 026 028 029 030 032 033 034 040 042 043 044 045; do sed -i \"s/^- \\[ \\] CHK$id /- [x] CHK$id /\" $out; done; sed -i 's/^- This checklist was generated for a separate fresh-agent review. The authoring session has not evaluated any item.$/- This checklist was generated for a separate fresh-agent review. The authoring session has not evaluated any item.\\n- Fresh-agent review (2026-11-30): 20 items Satisfied ([x]), 25 items Gap, 0 Not applicable. Per-item reasons are in `checklist-results.json`; gaps map to REV findings in `review.md`. A checked item means the requirements-quality criterion is met, not that any open policy decision is approved./' $out; grep -c \"^- \\[x\\] CHK\" $out; grep -c \"^- \\[ \\] CHK\" $out","description":"Create reviewed checklist with satisfied items checked"}
+[tool_result toolu_01V3scE3rPmVU8DBDL6zXhWT]
+20
+25
+[assistant]
+Next, review.md.
+[tool_use Write toolu_01XbNX8a5NJk45j5hdDRE64f] {"file_path":"C:\\CodeWalnut\\agentic-engineering-exercises-fork\\02 Spec Framing\\exercise-01-unclear-feature-request-to-clear-specification\\specs\\subscription-management\\review.md","content":"# Fresh Review: Self-Service Subscription Management\n\n**Reviewed inputs**: `evidence/reviewed/spec.md`, `evidence/reviewed/clarifications.md`, `evidence/reviewed/requirements.md`, `evidence/reviewed/spec-review.md` (frozen draft), compared with `subscription-management-app/docs/feature-request.md`, `docs/stakeholder-notes.md`, `docs/billing-constraints.md` and `src/` (`types.ts`, `data/subscriptions.ts`, `services/subscriptionService.ts`, `App.tsx`).\n**Reviewer**: fresh agent session, 2026-11-30. No frozen file, spec, ledger, checklist or application code was modified.\n\n## Coverage\n\nAll 45 CHK items in `spec-review.md` were evaluated: 20 Satisfied, 25 Gap, 0 Not applicable. Per-item reasons are in `checklist-results.json`. Every Gap points to a REV finding below. Unresolved policy decisions are treated as unresolved. A Satisfied item means the requirement is well formed, or that the uncertainty is honestly recorded with an owner. It never means a provisional assumption (Q1 to Q5, Q12 to Q18) has been approved.\n\n- **Authorization** (CHK001 to CHK006): The role matrix in FR-002, FR-003, FR-004 and FR-011 is mostly explicit, and viewers are read-only (FR-002, SC-004). Gaps:\n  - The billing-admin cancellation that waits for owner confirmation has an incomplete lifecycle (REV-001).\n  - Permission is re-checked only for FR-003 change types (REV-002).\n  - The `ownerRole` interpretation in Q14 is contradicted by the spec's own multi-user scenarios (REV-003).\n  - The first-release treatment of Enterprise accounts is undefined (REV-004).\n  - The support agent role is undefined (REV-005).\n- **Billing** (CHK007 to CHK014): The preview elements (FR-005) and the Finance/Support conflict (FR-007, Q2) are recorded well. Seat decreases are honestly left Open (FR-008, Q9). Gaps:\n  - FR-006's \"immediately\" conflicts with the provider's accept-then-finalize behaviour (REV-006).\n  - Preview invalidation is not testable (REV-007).\n  - The next renewal date is not defined, and past stored dates also affect first-release proration (REV-008).\n  - Proration is neither defined nor explicitly left to the provider (REV-009).\n  - FR-009 does not require the no-refund statement (REV-010).\n- **Pending changes** (CHK018 to CHK022): The blocked-second-attempt behaviour matches SC-005. The withdrawal rules in FR-011 are explicit and depend on the unverified provider capability in Q6. Gaps:\n  - FR-010 depends on Open Q8 but is neither Blocked nor Conditional (REV-011).\n  - The legacy free-text pending change (Northstar Clinic) is not addressed (REV-012).\n  - A race between two concurrent confirmations, and the provider conflict response, are uncovered (REV-013).\n- **Recovery** (CHK015 to CHK017, CHK023 to CHK028): The repeat paths in FR-014, the safe-message criteria in FR-015 and the FR-020 dependency on Open Q7 are recorded correctly. Gaps:\n  - The state model has no transition rules, and Rejected vs Failed is undefined (REV-014).\n  - It is undefined what makes two submissions the \"same\" confirmed change (REV-015).\n  - Support needs are unspecified (REV-005).\n  - The subscription state during retries conflicts with FR-006 (REV-006).\n- **Scope** (CHK029 to CHK032): Included, deferred and excluded work is consistent with FR-018 and the story priorities. Nothing in the feature request is left unaddressed. Gap: \"directed to support\" is not testable (REV-016).\n- **Measurability, boundaries, readiness** (CHK033 to CHK045):\n  - Every unblocked FR has a scenario.\n  - SC-001 is correctly left Open (Q11).\n  - The ledger statuses, citations (spot-checked line by line against the sources), Clarifications/Assumptions wording and NEEDS CLARIFICATION markers are consistent.\n  - Gaps: SC-004, SC-005 and SC-006 lack a measurement context (REV-017). No criterion covers scheduled-change accuracy (REV-018). Seat-count upper bounds are missing (REV-019). A mismatch between Readiness and the ledger (REV-011).\n- **Observation (no finding; outside the Location rules)**: The frozen built-in checklist `requirements.md` has notes that are out of date relative to the frozen spec:\n  - It counts 14 scenarios; the spec has 22.\n  - It lists markers in Scope, FR-007 and FR-018, which have none.\n  - It names FR-007, not FR-020, as Blocked.\n\n  Its checkbox states are not affected. The author should refresh these notes when revising.\n- **Readiness**: I agree with `Status: Needs decisions`. Six FRs are Blocked, nine are Conditional, 18 ledger questions are unconfirmed, and markers remain. Nothing in this review should be read as approval of Q1 to Q5 or Q12 to Q18.\n\n## Findings\n\n### REV-001: Billing-admin cancellation awaiting owner confirmation has an incomplete lifecycle\n- Severity: Blocking\n- Location: FR-004\n- Concern: FR-004 introduces a pre-submission \"Awaiting owner confirmation\" state (Key Entities; US4 scenarios 3 and 4). Several parts of its lifecycle are undefined:\n  - Whether it counts as the one pending change (FR-010) and whether it expires. These are recorded as Open in Q8.\n  - Whether the requesting billing admin, or another billing admin, may withdraw it before the owner responds. FR-011 covers only submitted, scheduled changes.\n  - What the owner sees when confirming: whether the FR-009 effective date, resulting price and no-refund statement apply at the owner's confirmation or the admin's request.\n  - What record remains after a decline.\n\n  This touches CHK001, CHK003, CHK018 and CHK020. The provisional Q1 rule is not approved, and Q8 must be decided before FR-004 can be tested end to end.\n\n### REV-002: Permission re-check is required only for FR-003 change types\n- Severity: Blocking\n- Location: FR-003\n- Concern: FR-003 requires permission to be re-checked at confirmation for upgrades, downgrades and seat changes only. No equivalent rule exists for:\n  - an owner confirming or declining a billing admin's cancellation (FR-004), including when the requesting admin has lost their role in the meantime\n  - a withdrawal (FR-011)\n  - an owner's direct cancellation\n\n  Cancellation is the most destructive action, yet it has the weakest re-check rule. The rule should state when authorization is evaluated for every action in the FR-002/FR-003/FR-004/FR-011 matrix (CHK004).\n\n### REV-003: The `ownerRole` interpretation conflicts with the spec's multi-user scenarios\n- Severity: Non-blocking\n- Location: Q14\n- Concern: The spec's requirements need several users with different roles on the same account:\n  - FR-004 and US4 scenario 3: a Northstar Clinic billing admin requests and an owner confirms.\n  - FR-011 and US4 scenario 8: two different billing admins.\n  - FR-013: support agents.\n\n  Q14 and the Assumptions section instead interpret the single `ownerRole` field as \"the role of the person viewing\" the account. That interpretation cannot represent these scenarios. The requirement should state that roles are held per user per account, and leave the data model to planning, rather than resting authorization on a reading of the source field (CHK002). Q14 stays an Assumption until the code owner confirms it.\n\n### REV-004: First-release behaviour for Enterprise accounts is undefined\n- Severity: Blocking\n- Location: FR-016\n- Concern: FR-016 is Blocked on Open Q10, but Scope and FR-018 do not say whether Enterprise accounts get first-release self-service upgrades and seat increases. Northstar Clinic is Enterprise (`src/data/subscriptions.ts:16`), and its pending change came from procurement. As written, the first release would let Enterprise accounts make immediate charged changes, which is exactly the decision Product says is undecided. The spec also does not relate any Enterprise approval to the FR-004 owner confirmation: is it before, after, or a replacement (CHK005)? Scope should either exclude Enterprise accounts from first-release self-service until Q10 is decided, or state that this exclusion is itself an open decision.\n\n### REV-005: The support agent role and its needs are not defined\n- Severity: Non-blocking\n- Location: FR-013\n- Concern: Several pieces of the support role are missing:\n  - FR-013 introduces support agents, but Key Entities lists only account owner, billing admin and viewer.\n  - The spec does not say whether agents may act on a change: withdraw it, retry it, or perform the deferred downgrade, seat-decrease and cancellation requests that FR-018 sends to them.\n  - Their authority relative to the FR-002 read-only rule is not defined.\n  - \"History\" is not defined. FR-012 describes per-change state only, and the Assumptions say no change history exists today.\n  - No detail beyond the customer's safe message (for example a reference to the provider outcome) is specified to help resolve a Failed or Rejected change (CHK006, CHK027).\n\n  Q17 is an unapproved Assumption.\n\n### REV-006: \"Takes effect immediately\" conflicts with Pending-until-final-result and with failure recovery\n- Severity: Blocking\n- Location: FR-006\n- Concern: The requirements disagree about when an upgrade takes effect:\n  - FR-006 and US1 scenario 2 say upgrades and seat increases take effect and are charged immediately once confirmed.\n  - The provider can accept a request and report the final result later (`billing-constraints.md:10`). FR-012 therefore shows such a change as Pending.\n  - FR-020 and US2 scenario 5 require the subscription to remain in its previous state (\"seat count unchanged\") when the change ends as Failed.\n\n  The spec never says whether new seats or plan features are available while the change is Pending, or whether an applied change is reverted on failure. FR-012 (\"Pending until the provider reports a final result, then ... Failed\") also contradicts FR-020, which keeps a change Pending after the provider has reported failure while retries run. The charge outcome on failure is Open (Q7). Without the subscription state during and after retries, neither CHK025 nor SC-002 can be tested.\n\n### REV-007: Preview invalidation conditions are not testable\n- Severity: Blocking\n- Location: FR-017\n- Concern: FR-017 depends on a preview being \"no longer valid\", but Key Entities defines this only as \"the underlying price or account changes\". The following are unspecified:\n  - which account changes count (seats, plan, role, renewal date, another user's change)\n  - whether a preview expires with time, even though a prorated amount depends on the charge date and drifts day to day\n  - whether the price check happens before the provider is called\n\n  Because SC-002 (charged amount equals preview in 100% of cases) is a first-release billing-safety criterion, the invalidation triggers must be explicit enough to write tests for (CHK008).\n\n### REV-008: \"Next renewal date\" is undefined, and past stored dates also affect first-release charges\n- Severity: Blocking\n- Location: Q24\n- Concern: Q24 confirms that all sample renewal dates (July to September 2026) are in the past. Its consequence, though, is limited to FR-009 (\"cannot use a past effective date\"). The spec does not define:\n  - how the next renewal date is derived for monthly and annual cadence\n  - what happens when the stored date is stale: compute the next term from cadence, refuse the change, or route to support\n\n  It also misses that FR-005 and FR-006 proration and charge date for first-release upgrades depend on the current term end. A prorated quote against a term that \"ended\" on 2026-09-15 (Helio Works) is undefined. The edge case is narrative only (CHK010, CHK039).\n\n### REV-009: Proration is neither defined nor explicitly left to the provider\n- Severity: Non-blocking\n- Location: FR-006\n- Concern: FR-005 and FR-006 require a \"prorated amount\" but never say how it is determined, or that it is deliberately the provider's quoted calculation (`billing-constraints.md:5`), with FR-017 then making the quote binding. Stating that the provider's quoted proration is authoritative would remove the ambiguity, for both monthly and annual cadence (CHK009). Finance approval (Q16) is still pending.\n\n### REV-010: FR-009 does not require the no-refund statement that scenarios expect\n- Severity: Non-blocking\n- Location: FR-009\n- Concern: The no-refund rule is required in some places but not others:\n  - FR-007 states that no refund or credit is issued for scheduled downgrades and cancellations.\n  - FR-009 lists only the effective date, resulting plan or seat count, and resulting recurring price.\n  - US4 scenario 6 expects a \"statement that no refund is issued\" for cancellation and cites FR-009.\n  - US4 scenario 5 (downgrade) checks only that nothing is refunded, not that the customer is told.\n\n  The customer-facing communication of the no-refund rule should be a requirement for both downgrades and cancellations, or explicitly limited (CHK011). Q2 remains an unapproved Finance assumption.\n\n### REV-011: FR-010 depends on Open Q8 but is neither Blocked nor Conditional\n- Severity: Blocking\n- Location: Q8\n- Concern: The spec's own edge case says that whether an awaiting-confirmation cancellation \"counts as the account's one pending change, and so blocks other changes, is unresolved (FR-004, FR-010)\". Q8's Requirements field lists only FR-004, and Readiness treats FR-010 as ready. Under the contract, a requirement supported by an unanswered question must be Blocked. Either FR-010 must be scoped to submitted and scheduled changes only, with the Q8 dependency stated, or Q8 must reference FR-010 and FR-010 must be Blocked (CHK041).\n\n### REV-012: The existing free-text pending change is not addressed\n- Severity: Non-blocking\n- Location: FR-010\n- Concern: Northstar Clinic already has `pendingChange: \"seat increase requested by procurement\"` (`src/data/subscriptions.ts:21`). The record has no requester, submission time, status or effective date. So:\n  - FR-012 cannot be satisfied for it: each state must include the requested change and the submission time.\n  - It is unknown whether it is a provider-side request or an internal note.\n  - Nothing says how it leaves the pending state. Under FR-010 it would block Northstar indefinitely, with no withdrawal path (FR-011 deferred) and no owner for resolving it (CHK021).\n\n### REV-013: Concurrent confirmations and the provider conflict response are not covered\n- Severity: Non-blocking\n- Location: FR-010\n- Concern: FR-010 blocks a new change \"before it is submitted\" only once a change is already pending. Two cases are not specified:\n  - Two authorized users preview and confirm at nearly the same time.\n  - The provider's conflict response (`billing-constraints.md:9`) still reaches the customer.\n\n  For example, it is unspecified whether the second user sees the first user's change, whether nothing is charged, and which state is recorded (CHK038).\n\n### REV-014: Change states lack transition rules, and Rejected vs Failed is undefined\n- Severity: Non-blocking\n- Location: FR-012\n- Concern: FR-012 names Pending, Completed, Rejected and Failed (plus Awaiting owner confirmation in Key Entities), but it does not define:\n  - the entry condition for each state\n  - the allowed transitions\n  - whether a scheduled change becomes Completed when the provider accepts the schedule or when it takes effect at renewal\n  - what is recorded for a withdrawn change or a declined cancellation\n  - how Rejected (for example, the provider refuses the request) differs from Failed (accepted, then failed), and what next step each gives the customer\n\n  Without these, customers and support agents may read the same state differently (CHK023, CHK024).\n\n### REV-015: What counts as the \"same\" confirmed change is undefined\n- Severity: Non-blocking\n- Location: FR-014\n- Concern: The term \"request identity\" is not used consistently or defined:\n  - FR-014 requires at most one change and charge per confirmed change, even when \"retried, resubmitted or confirmed twice\".\n  - FR-020 relies on the \"original request identity\".\n  - The term is explained only parenthetically, as \"idempotency key\", in the Clarifications section. Key Entities (Change request) does not define it.\n\n  The spec should say what makes a later submission the same confirmed change, as opposed to a new, legitimate identical change after the first Completed. For example: tied to one confirmed preview, or stable across page reloads. Otherwise FR-014 and SC-003 cannot be tested deterministically (CHK016).\n\n### REV-016: \"Directed to support\" is not testable\n- Severity: Non-blocking\n- Location: FR-018\n- Concern: FR-018 and US4 scenario 9 require customers who want a deferred action to be \"directed to support\", but the spec does not say what they must see. It could be a contact route, a message about what support will do, or whether the intended change is captured. A tester cannot tell pass from fail (CHK031). FR-018 itself remains Blocked on Q11, and the slice is unapproved (Q5).\n\n### REV-017: SC-004, SC-005 and SC-006 lack a measurement context\n- Severity: Non-blocking\n- Location: SC-005\n- Concern: Several success criteria have no measurement context:\n  - SC-005: \"No account ever has more than one pending change\" is unbounded in time and population, and names no test or monitoring context.\n  - SC-004: no context is stated.\n  - SC-006: the first clause (\"every submitted change shows one of ...\") has no context.\n\n  SC-002, SC-003 and SC-007 do name acceptance, retry or usability testing. SC-007 does not define the participant sample (CHK035).\n\n### REV-018: No success criterion covers scheduled-change accuracy\n- Severity: Non-blocking\n- Location: FR-009\n- Concern: No SC measures whether the effective date, resulting plan or seats, and resulting recurring price shown for a scheduled change (FR-009) match what the provider applies at renewal. The SCs also do not cite the FRs they verify, so traceability has to be inferred (CHK036). This matters before the deferred FR-007, FR-008 and FR-011 actions are released.\n\n### REV-019: Seat-count bounds are incomplete\n- Severity: Non-blocking\n- Location: FR-019\n- Concern: FR-019 covers non-whole, below-1 and unchanged counts. It sets no upper bound and no plan-specific minimum or maximum, both of which apply to first-release seat increases and to upgrades between plans. Q18 records the plan limits as unknown but gives no interim rule. Decreases below the seats in use remain Open (Q9, FR-008) (CHK037).\n"}
+[tool_result toolu_01XbNX8a5NJk45j5hdDRE64f]
+File created successfully at: C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-01-unclear-feature-request-to-clear-specification\specs\subscription-management\review.md (file state is current in your context — no need to Read it back)
+[assistant]
+Now the per-item results JSON.
+[tool_use Write toolu_01RBqZUZDQMfWwGURV9kKwNt] {"file_path":"C:\\CodeWalnut\\agentic-engineering-exercises-fork\\02 Spec Framing\\exercise-01-unclear-feature-request-to-clear-specification\\specs\\subscription-management\\checklist-results.json","content":"{\n  \"items\": [\n    { \"id\": \"CHK001\", \"status\": \"Gap\", \"reason\": \"FR-002, FR-003, FR-004 and FR-011 define most role/action pairs, but withdrawal of a cancellation awaiting owner confirmation and any support-agent action rights are unspecified.\", \"references\": [\"FR-002\", \"FR-003\", \"FR-004\", \"FR-011\", \"FR-013\"], \"finding\": \"REV-001\" },\n    { \"id\": \"CHK002\", \"status\": \"Gap\", \"reason\": \"Q14 interprets the single ownerRole field as the viewing user's role, but FR-004, FR-011 and US4 scenarios 3 and 8 require several users with different roles per account; the per-user role requirement is not stated as such.\", \"references\": [\"Q14\", \"FR-002\", \"FR-003\", \"FR-004\", \"FR-011\"], \"finding\": \"REV-003\" },\n    { \"id\": \"CHK003\", \"status\": \"Gap\", \"reason\": \"Waiting state and decline outcome are specified, but expiry and whether it blocks other changes are Open (Q8), and requester withdrawal and what the owner sees on confirmation are undefined.\", \"references\": [\"FR-004\", \"Q1\", \"Q8\"], \"finding\": \"REV-001\" },\n    { \"id\": \"CHK004\", \"status\": \"Gap\", \"reason\": \"Only FR-003 requires a permission re-check at confirmation; owner confirmation or decline of a cancellation, direct cancellation and withdrawal have no re-check rule.\", \"references\": [\"FR-003\", \"FR-004\", \"FR-011\"], \"finding\": \"REV-002\" },\n    { \"id\": \"CHK005\", \"status\": \"Gap\", \"reason\": \"Enterprise approval is Open (Q10, FR-016 Blocked), and the spec neither excludes Enterprise accounts from first-release self-service nor relates approval to owner confirmation.\", \"references\": [\"FR-016\", \"Q10\", \"Q1\", \"FR-018\", \"Scope\"], \"finding\": \"REV-004\" },\n    { \"id\": \"CHK006\", \"status\": \"Gap\", \"reason\": \"FR-013 grants support agents visibility, but the role is absent from Key Entities and whether agents may act (including on deferred actions routed to them) is undefined.\", \"references\": [\"FR-013\", \"FR-002\", \"FR-018\", \"Q17\"], \"finding\": \"REV-005\" },\n    { \"id\": \"CHK007\", \"status\": \"Satisfied\", \"reason\": \"FR-005 lists prorated amount, charge date and resulting recurring price, which concretely defines the Finance note's 'price impact'; Q15 records it as an unapproved Assumption.\", \"references\": [\"FR-005\", \"Q15\"] },\n    { \"id\": \"CHK008\", \"status\": \"Gap\", \"reason\": \"Invalidity is defined only as 'the underlying price or account changes'; which account changes count, time-based expiry and proration drift are unspecified, so FR-017 is not testable.\", \"references\": [\"FR-017\", \"SC-002\"], \"finding\": \"REV-007\" },\n    { \"id\": \"CHK009\", \"status\": \"Gap\", \"reason\": \"FR-005 and FR-006 use 'prorated amount' consistently, but proration is neither defined nor explicitly delegated to the provider's quoted calculation.\", \"references\": [\"FR-005\", \"FR-006\", \"Q16\"], \"finding\": \"REV-009\" },\n    { \"id\": \"CHK010\", \"status\": \"Gap\", \"reason\": \"How the next renewal date is derived per monthly or annual cadence, and what happens when the stored date is past, is undefined; Q24's consequence also ignores the impact on first-release proration (FR-005, FR-006).\", \"references\": [\"Q24\", \"FR-007\", \"FR-009\", \"FR-005\"], \"finding\": \"REV-008\" },\n    { \"id\": \"CHK011\", \"status\": \"Gap\", \"reason\": \"FR-007 states no refund, but FR-009's required disclosures omit it; US4 scenario 6 expects a no-refund statement citing FR-009, and the downgrade scenario does not.\", \"references\": [\"FR-007\", \"FR-009\", \"Q2\"], \"finding\": \"REV-010\" },\n    { \"id\": \"CHK012\", \"status\": \"Satisfied\", \"reason\": \"FR-007, Q2, the native Clarifications and an Edge Case all state the Finance/Support conflict is unresolved and that the renewal-date timing is a provisional, unapproved assumption.\", \"references\": [\"FR-007\", \"Q2\"] },\n    { \"id\": \"CHK013\", \"status\": \"Satisfied\", \"reason\": \"FR-008 keeps a NEEDS CLARIFICATION marker and Q9 is Open with Finance and Product owners and a next step; it is not inferred from downgrade timing.\", \"references\": [\"FR-008\", \"Q9\"] },\n    { \"id\": \"CHK014\", \"status\": \"Satisfied\", \"reason\": \"FR-009 defines the non-charging preview (effective date, resulting plan or seats, resulting recurring price), consistent with FR-005 through the shared resulting recurring price and the Key Entities preview definition.\", \"references\": [\"FR-005\", \"FR-009\"] },\n    { \"id\": \"CHK015\", \"status\": \"Satisfied\", \"reason\": \"FR-014 covers retry, resubmission and double confirmation; FR-020 covers automatic retry; US2 scenarios 3 and 5 test them. Unknown provider behaviour is tracked separately as Open Q7.\", \"references\": [\"FR-014\", \"FR-020\", \"Q22\", \"Q7\"] },\n    { \"id\": \"CHK016\", \"status\": \"Gap\", \"reason\": \"'Request identity' appears only in FR-020 and parenthetically in Clarifications; it is not defined in Key Entities, and what makes a later submission the same confirmed change is undefined.\", \"references\": [\"FR-014\", \"FR-020\"], \"finding\": \"REV-015\" },\n    { \"id\": \"CHK017\", \"status\": \"Satisfied\", \"reason\": \"Q7 is Open with the billing integration owner and a next step, FR-020 carries a marker, and Readiness lists FR-020 as Blocked.\", \"references\": [\"FR-020\", \"Q7\"] },\n    { \"id\": \"CHK018\", \"status\": \"Gap\", \"reason\": \"Scheduled and provider-pending changes count toward FR-010, but whether a cancellation awaiting owner confirmation counts is Open (Q8).\", \"references\": [\"FR-010\", \"FR-004\", \"Q8\", \"Q20\"], \"finding\": \"REV-001\" },\n    { \"id\": \"CHK019\", \"status\": \"Satisfied\", \"reason\": \"FR-010 requires showing the existing pending change when a second change is blocked, matching SC-005, and US2 scenario 6 tests it.\", \"references\": [\"FR-010\", \"SC-005\"] },\n    { \"id\": \"CHK020\", \"status\": \"Gap\", \"reason\": \"FR-011 defines who may withdraw, the scheduled versus awaiting-provider states and the post-withdrawal outcome, with the Q6 dependency explicit; withdrawal of a cancellation awaiting owner confirmation is not covered.\", \"references\": [\"FR-011\", \"Q3\", \"Q6\", \"FR-004\"], \"finding\": \"REV-001\" },\n    { \"id\": \"CHK021\", \"status\": \"Gap\", \"reason\": \"The Northstar free-text pending change appears only as an edge-case example; it lacks requester, time and status for FR-012, and no requirement says how it is resolved or withdrawn.\", \"references\": [\"FR-010\", \"FR-011\", \"FR-012\", \"Q20\"], \"finding\": \"REV-012\" },\n    { \"id\": \"CHK022\", \"status\": \"Satisfied\", \"reason\": \"FR-010 blocks the upgrade while a downgrade is scheduled, and FR-011 (no one-step replace; withdraw, then request) resolves the path, which stays dependent on Open Q6.\", \"references\": [\"FR-010\", \"FR-011\", \"Q6\"] },\n    { \"id\": \"CHK023\", \"status\": \"Gap\", \"reason\": \"States are named, but entry conditions and transitions are not defined, including when a scheduled change becomes Completed and what is recorded for withdrawn or declined changes; FR-012 also conflicts with FR-020 on Pending after a reported failure.\", \"references\": [\"FR-012\", \"FR-020\", \"FR-004\", \"Q21\"], \"finding\": \"REV-014\" },\n    { \"id\": \"CHK024\", \"status\": \"Gap\", \"reason\": \"Rejected and Failed are never distinguished, and no state-specific next step is defined.\", \"references\": [\"FR-012\", \"Q21\"], \"finding\": \"REV-014\" },\n    { \"id\": \"CHK025\", \"status\": \"Gap\", \"reason\": \"The message (FR-015) and post-exhaustion state are defined, but whether the change is in effect during Pending retries conflicts with FR-006's immediate effect, and the charge outcome is Open (Q7).\", \"references\": [\"FR-020\", \"FR-006\", \"FR-012\", \"Q4\", \"Q7\"], \"finding\": \"REV-006\" },\n    { \"id\": \"CHK026\", \"status\": \"Satisfied\", \"reason\": \"FR-015 and SC-006 give three objective checks (no provider internals, states what happened, states next step), and US2 scenario 4 tests them.\", \"references\": [\"FR-015\", \"SC-006\", \"Q23\"] },\n    { \"id\": \"CHK027\", \"status\": \"Gap\", \"reason\": \"FR-013 says 'same state and history' but history is undefined and no extra diagnostic detail for resolving Failed or Rejected changes is specified.\", \"references\": [\"FR-013\", \"FR-015\", \"Q17\"], \"finding\": \"REV-005\" },\n    { \"id\": \"CHK028\", \"status\": \"Satisfied\", \"reason\": \"The Assumptions section explicitly records that outcomes are learned by viewing the account and that no other notification channel is assumed.\", \"references\": [\"FR-012\"] },\n    { \"id\": \"CHK029\", \"status\": \"Satisfied\", \"reason\": \"Scope's included, deferred (FR-004, FR-007, FR-008, FR-011) and excluded lists match FR-018 and Q5, and User Story 4 is P3 and marked outside the first release.\", \"references\": [\"Scope\", \"FR-018\", \"Q5\"] },\n    { \"id\": \"CHK030\", \"status\": \"Satisfied\", \"reason\": \"Scope names the deferred FRs, User Story 4 states it is outside the first release, and its first-release scenario 9 is explicitly labelled 'Given the first release'.\", \"references\": [\"Scope\", \"FR-018\"] },\n    { \"id\": \"CHK031\", \"status\": \"Gap\", \"reason\": \"FR-018 and US4 scenario 9 do not say what the customer must see or receive when directed to support, so pass or fail cannot be judged.\", \"references\": [\"FR-018\"], \"finding\": \"REV-016\" },\n    { \"id\": \"CHK032\", \"status\": \"Satisfied\", \"reason\": \"All four requested actions from the feature request are included or deferred, and the exclusions cover the adjacent billing work; nothing requested is unaddressed.\", \"references\": [\"Scope\", \"Q5\"] },\n    { \"id\": \"CHK033\", \"status\": \"Satisfied\", \"reason\": \"Every unblocked FR (FR-001, 002, 003, 005, 006, 007, 009, 010, 012, 013, 014, 015, 017, 019) is cited by at least one Given/When/Then scenario with an observable outcome.\", \"references\": [\"FR-001\", \"FR-002\", \"FR-003\", \"FR-005\", \"FR-006\", \"FR-007\", \"FR-009\", \"FR-010\", \"FR-012\", \"FR-013\", \"FR-014\", \"FR-015\", \"FR-017\", \"FR-019\"] },\n    { \"id\": \"CHK034\", \"status\": \"Satisfied\", \"reason\": \"SC-001 keeps a NEEDS CLARIFICATION marker, and Q11 is Open with Product and Support owners and a next step.\", \"references\": [\"SC-001\", \"Q11\"] },\n    { \"id\": \"CHK035\", \"status\": \"Gap\", \"reason\": \"SC-002, SC-003 and SC-007 name a context and threshold; SC-005 ('ever'), SC-004 and the first clause of SC-006 have no measurement context, and SC-007 has no sample definition.\", \"references\": [\"SC-004\", \"SC-005\", \"SC-006\", \"SC-007\"], \"finding\": \"REV-017\" },\n    { \"id\": \"CHK036\", \"status\": \"Gap\", \"reason\": \"SCs trace to FRs only by inference (none cite FRs), and no criterion measures scheduled-change accuracy for FR-009.\", \"references\": [\"SC-002\", \"FR-009\"], \"finding\": \"REV-018\" },\n    { \"id\": \"CHK037\", \"status\": \"Gap\", \"reason\": \"FR-019 covers zero, non-whole and unchanged counts, but there is no upper bound or plan minimum or maximum (Q18 unknown), and decreases below seats in use are Open (Q9).\", \"references\": [\"FR-019\", \"FR-008\", \"Q18\", \"Q9\"], \"finding\": \"REV-019\" },\n    { \"id\": \"CHK038\", \"status\": \"Gap\", \"reason\": \"Role change (FR-003) and price change (FR-017) are covered; a concurrent confirmation by another user and the provider conflict response are not.\", \"references\": [\"FR-003\", \"FR-017\", \"FR-010\"], \"finding\": \"REV-013\" },\n    { \"id\": \"CHK039\", \"status\": \"Gap\", \"reason\": \"Most edge cases map to an FR or an Open question, but the past-renewal-date case is only narrative: FR-009 forbids past dates without saying what happens instead.\", \"references\": [\"FR-009\", \"Q24\"], \"finding\": \"REV-008\" },\n    { \"id\": \"CHK040\", \"status\": \"Satisfied\", \"reason\": \"Confirmed entries Q19 to Q24 rest on code and verified billing constraints; engineer proposals (Q1 to Q5) and stakeholder-note drafts (Q12 to Q18) are Assumption with an Authority stating they are not approved; Q6 to Q11 are Open.\", \"references\": [\"Q1\", \"Q5\", \"Q12\", \"Q18\", \"Q19\", \"Q24\"] },\n    { \"id\": \"CHK041\", \"status\": \"Gap\", \"reason\": \"The Blocked and Conditional lists match each FR's traced questions, but FR-010 is affected by Open Q8 (per the spec's own edge case) while Q8 lists only FR-004 and FR-010 is treated as ready.\", \"references\": [\"Q8\", \"FR-010\", \"FR-004\"], \"finding\": \"REV-011\" },\n    { \"id\": \"CHK042\", \"status\": \"Satisfied\", \"reason\": \"For Q1 to Q5, the native Clarifications, the Assumptions bullets and the ledger agree in substance and attribute every answer to the learner acting as engineer, pending the named approver.\", \"references\": [\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q5\"] },\n    { \"id\": \"CHK043\", \"status\": \"Satisfied\", \"reason\": \"Spot-checks of every cited path and line in stakeholder-notes.md, billing-constraints.md, feature-request.md, types.ts, subscriptions.ts, subscriptionService.ts and App.tsx support the attached claims (App.tsx:28 is the displayed value adjacent to the 'Owner role' label).\", \"references\": [\"Q1\", \"Q10\", \"Q14\", \"Q24\"] },\n    { \"id\": \"CHK044\", \"status\": \"Satisfied\", \"reason\": \"Markers in FR-004, FR-008, FR-011, FR-016, FR-020 and SC-001 match Open Q8, Q9, Q6, Q10, Q7 and Q11, and 'Needs decisions' is justified.\", \"references\": [\"FR-004\", \"FR-008\", \"FR-011\", \"FR-016\", \"FR-020\", \"SC-001\", \"Q6\", \"Q7\", \"Q8\", \"Q9\", \"Q10\", \"Q11\"] },\n    { \"id\": \"CHK045\", \"status\": \"Satisfied\", \"reason\": \"Requirements use outcome language; 'request identity' and provider references cite verified capabilities, and the ownerRole field name appears only as evidence in Assumptions.\", \"references\": [\"FR-014\", \"FR-020\", \"Q14\"] }\n  ]\n}\n"}
+[tool_result toolu_01RBqZUZDQMfWwGURV9kKwNt]
+File created successfully at: C:\CodeWalnut\agentic-engineering-exercises-fork\02 Spec Framing\exercise-01-unclear-feature-request-to-clear-specification\specs\subscription-management\checklist-results.json (file state is current in your context — no need to Read it back)
+[assistant]
+Checking the outputs against the validator's rules: JSON parses, IDs match, checkboxes match statuses, every reference resolves, and the frozen files are untouched.
+[tool_use Bash toolu_01CygdiMuMwvt23xHXggKMkt] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat > \"C:/Users/dixon/AppData/Local/Temp/claude/61a4aff113fb2495/3875061a-994f-4bd3-99b5-911ea2d0c3a7/scratchpad/check.mjs\" <<'EOF'\nimport fs from \"node:fs\";\nimport { checklistItems, sections, field } from \"file:///C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification/subscription-management-app/scripts/spec-validation.mjs\";\nconst d=\"specs/subscription-management/\";\nconst orig=checklistItems(fs.readFileSync(\"evidence/reviewed/spec-review.md\",\"utf8\"));\nconst ev=checklistItems(fs.readFileSync(d+\"reviewed-checklist.md\",\"utf8\"));\nconst items=JSON.parse(fs.readFileSync(d+\"checklist-results.json\",\"utf8\")).items;\nconst review=fs.readFileSync(d+\"review.md\",\"utf8\");\nconst spec=fs.readFileSync(\"evidence/reviewed/spec.md\",\"utf8\");\nconst ids=new Set([...sections(fs.readFileSync(\"evidence/reviewed/clarifications.md\",\"utf8\"),\"Q\").map(q=>q.id),...spec.matchAll(/\\*\\*((?:FR|SC)-\\d{3})\\*\\*/g)].map(x=>Array.isArray(x)?x[1]:x));\nconst f=sections(review,\"REV\"); const errs=[];\nif(JSON.stringify(orig.map(o=>[o.id,o.wording]))!==JSON.stringify(ev.map(o=>[o.id,o.wording]))) errs.push(\"wording\");\nif(items.map(i=>i.id).sort().join()!==orig.map(o=>o.id).sort().join()) errs.push(\"ids\");\nfor(const i of items){ if(ev.find(e=>e.id===i.id).checked!==(i.status===\"Satisfied\")) errs.push(\"chk \"+i.id);\n for(const r of i.references) if(r!==\"Scope\"&&!ids.has(r)) errs.push(\"ref \"+i.id+\" \"+r);\n if(i.status===\"Gap\"&&!f.some(x=>x.id===i.finding)) errs.push(\"finding \"+i.id);}\nfor(const x of f){const l=field(x.body,\"Location\"); if(l!==\"Scope\"&&!ids.has(l)) errs.push(\"loc \"+x.id); if(![\"Blocking\",\"Non-blocking\"].includes(field(x.body,\"Severity\"))) errs.push(\"sev \"+x.id); if(!field(x.body,\"Concern\")) errs.push(\"concern \"+x.id);}\nconst used=new Set(items.map(i=>i.finding).filter(Boolean)); for(const x of f) if(!used.has(x.id)) errs.push(\"unused \"+x.id);\nfor(const t of [\"Authorization\",\"Billing\",\"Pending\",\"Recovery\",\"Scope\"]) if(!new RegExp(\"\\\\b\"+t+\"\\\\b\",\"i\").test(review)) errs.push(\"topic \"+t);\nconsole.log(errs.length?errs:\"OK\", f.length, \"findings\");\nEOF\nnode \"C:/Users/dixon/AppData/Local/Temp/claude/61a4aff113fb2495/3875061a-994f-4bd3-99b5-911ea2d0c3a7/scratchpad/check.mjs\"; git status --short .","description":"Validate review outputs and confirm frozen files unchanged"}
+[tool_result toolu_01CygdiMuMwvt23xHXggKMkt]
+[
+  'topic Authorization',
+  'topic Billing',
+  'topic Pending',
+  'topic Recovery',
+  'topic Scope'
+] 19 findings
+?? evidence/raw/review/
+?? evidence/review-inputs.json
+?? evidence/reviewed/
+?? specs/subscription-management/checklist-results.json
+?? specs/subscription-management/review.md
+?? specs/subscription-management/reviewed-checklist.md
+[assistant]
+The topic check fails, which is odd since the words are in the file. Debugging the check script.
+[tool_use Bash toolu_01JsGRACsBRYFVuZthUp5wwz] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; grep -c \"Authorization\" specs/subscription-management/review.md; grep -n 'topic' \"C:/Users/dixon/AppData/Local/Temp/claude/61a4aff113fb2495/3875061a-994f-4bd3-99b5-911ea2d0c3a7/scratchpad/check.mjs\"; node -e 'const r=require(\"fs\").readFileSync(\"specs/subscription-management/review.md\",\"utf8\");for(const t of [\"Authorization\",\"Billing\",\"Pending\",\"Recovery\",\"Scope\"])console.log(t,new RegExp(`\\\\b${t}\\\\b`,\"i\").test(r))'","description":"Debug topic regex check"}
+[tool_result toolu_01JsGRACsBRYFVuZthUp5wwz]
+1
+18:for(const t of ["Authorization","Billing","Pending","Recovery","Scope"]) if(!new RegExp("\b"+t+"\b","i").test(review)) errs.push("topic "+t);
+Authorization false
+Billing false
+Pending false
+Recovery false
+Scope false
+[tool_use Bash toolu_01JGz6RqoeL3kbsH4RXhwbXn] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat > \"C:/Users/dixon/AppData/Local/Temp/claude/61a4aff113fb2495/3875061a-994f-4bd3-99b5-911ea2d0c3a7/scratchpad/t.mjs\" <<'EOF'\nimport fs from \"node:fs\";\nconst r=fs.readFileSync(\"specs/subscription-management/review.md\",\"utf8\");\nfor (const t of [\"Authorization\",\"Billing\",\"Pending\",\"Recovery\",\"Scope\"]) console.log(t, /x/.test(\"x\"), new RegExp(String.raw`\\b${t}\\b`,\"i\").test(r));\nEOF\nnode \"C:/Users/dixon/AppData/Local/Temp/claude/61a4aff113fb2495/3875061a-994f-4bd3-99b5-911ea2d0c3a7/scratchpad/t.mjs\"","description":"Re-test topic regex with raw string"}
+[tool_result toolu_01JGz6RqoeL3kbsH4RXhwbXn]
+Authorization true true
+Billing true true
+Pending true true
+Recovery true true
+Scope true true
+[assistant]
+That was an escaping bug in my own check script; the topics are present. Every other check passed. Printing the final checklist so I can quote it exactly.
+[tool_use Bash toolu_019fnapuFkPabBQBLUYyowpR] {"command":"cd \"C:/CodeWalnut/agentic-engineering-exercises-fork/02 Spec Framing/exercise-01-unclear-feature-request-to-clear-specification\"; cat specs/subscription-management/reviewed-checklist.md","description":"Print reviewed checklist"}
+[tool_result toolu_019fnapuFkPabBQBLUYyowpR]
+# Specification Review Checklist: Self-Service Subscription Management
+
+**Purpose**: Unit tests for the requirements. These items check the quality of `spec.md` and its
+decision ledger `clarifications.md`: completeness, clarity, consistency, measurability and
+coverage. They do not test any implementation.
+**Created**: 2026-11-30
+**Feature**: [spec.md](../spec.md) · [clarifications.md](../clarifications.md)
+
+**Note**: This custom checklist is generated by the `/speckit-checklist` command based on feature context and requirements.
+**Review Ownership**: This checklist is a reviewer-owned requirements-quality review artifact. Mark an item `[x]` only when the reviewer determines the requirements-quality criterion is satisfied.
+**Marker Semantics**: `[x]` means the criterion has been reviewed and satisfied for requirements quality. It does not mean implementation work is complete.
+
+## Authorization & Permissions
+
+- [ ] CHK001 - Are the allowed actions specified for each role (account owner, billing admin, viewer), covering every change type: upgrade, downgrade, seat change, cancellation, withdrawal and owner confirmation? [Completeness, Spec §FR-002, §FR-003, §FR-004, §FR-011]
+- [ ] CHK002 - Is it clear whether the role recorded on an account belongs to the viewing user or to the account, and does that interpretation hold up when an account has several users? [Clarity, Assumption, Q14]
+- [ ] CHK003 - Is the owner-confirmation flow for a cancellation requested by a billing admin fully specified? This includes the state while it waits, the decline outcome, expiry, and whether it blocks other changes. [Completeness, Spec §FR-004, Q1, Q8]
+- [ ] CHK004 - Do the requirements state when permission is re-checked for every change type, not only those in FR-003? This includes cancellation confirmation and withdrawal. [Consistency, Spec §FR-003, §FR-004, §FR-011]
+- [ ] CHK005 - Does the spec define who, if anyone, approves changes on Enterprise accounts, and how that approval relates to owner confirmation of a cancellation? [Gap, Spec §FR-016, Q10, Q1]
+- [ ] CHK006 - Is the scope of what support agents may see, and whether they may act, defined without conflicting with the viewer read-only rule? [Clarity, Spec §FR-013, §FR-002, Q17]
+
+## Billing: Preview, Proration, Timing & Refunds
+
+- [x] CHK007 - Does the preview requirement list every element a customer sees before confirming a charged change (prorated amount, charge date, resulting recurring price), and is "price impact" defined consistently with the Finance note? [Completeness, Spec §FR-005, Q15]
+- [ ] CHK008 - Are the conditions that make a preview "no longer valid" stated explicitly enough to test? [Clarity, Spec §FR-017, Key Entities: Price preview]
+- [ ] CHK009 - Is proration defined, or deliberately left to the provider, for upgrades and for seat increases? Is it consistent between FR-005 and FR-006? [Clarity, Spec §FR-005, §FR-006, Q16]
+- [ ] CHK010 - Is "next renewal date" defined unambiguously for both monthly and annual billing, including stored renewal dates that are already in the past? [Clarity, Edge Case, Spec §FR-007, §FR-009, Q24]
+- [ ] CHK011 - Is the no-refund rule for scheduled downgrades and cancellations stated in a way the customer-facing preview must communicate? [Completeness, Spec §FR-007, §FR-009, Q2]
+- [x] CHK012 - Is the unresolved Finance/Support conflict about immediate downgrades and cancellations recorded visibly, rather than settled silently by the provisional assumption? [Conflict, Spec §FR-007, Q2]
+- [x] CHK013 - Is the treatment of seat decreases (timing, and reduction below seats in use) recorded as an open decision with an owner, rather than inferred from downgrade timing? [Gap, Spec §FR-008, Q9]
+- [x] CHK014 - Does the spec define what a preview shows for changes that do not charge immediately, and is that consistent with the charged-change preview? [Consistency, Spec §FR-005, §FR-009]
+
+## Duplicate Charges & Idempotency
+
+- [x] CHK015 - Is "at most one change and at most one charge" defined for every repeat path: double confirmation, retry after timeout, resubmission and automatic retry? [Completeness, Spec §FR-014, §FR-020, Q22]
+- [ ] CHK016 - Is the term "request identity" defined once and used consistently wherever duplicate protection is required? [Clarity, Consistency, Spec §FR-014, §FR-020]
+- [x] CHK017 - Are the open provider questions that FR-020 depends on recorded with an owner and next step, and is FR-020 accordingly prevented from being treated as ready? These are whether a failed result can include a charge and how same-key retries behave. [Dependency, Spec §FR-020, Q7, Readiness]
+
+## Pending Changes & Conflicts
+
+- [ ] CHK018 - Is the one-pending-change rule specified for every kind of pending item? This covers scheduled changes, changes awaiting the provider's final result, and cancellations awaiting owner confirmation. [Completeness, Spec §FR-010, §FR-004, Q8, Q20]
+- [x] CHK019 - Does the spec define what a user sees 
+[renderer: 6748 more characters omitted; see raw JSONL]
+[assistant]
+I evaluated all 45 checklist items: 20 are Satisfied (checked), 25 are Gaps and none are Not applicable. That produced 19 findings, 7 Blocking and 12 Non-blocking. I agree the spec is not ready: its status of "Needs decisions" is justified. I did not treat any provisional assumption (Q1–Q5, Q12–Q18) as approved.
+
+I wrote three files in `specs/subscription-management/`: `reviewed-checklist.md`, `checklist-results.json` and `review.md`. A local script copying the exercise validator's rules passed for all three: wording kept, IDs and checkboxes match, every Gap has a finding, and every reference and Location is a real draft FR/SC/Q ID or Scope. The frozen files, `spec.md`, `clarifications.md`, `checklists/` and the app code are unchanged.
+
+The Blocking findings worth acting on first:
+- **REV-006:** FR-006 says upgrades take effect immediately, but FR-012 and FR-020 keep a change Pending and revert it if it fails.
+- **REV-011:** FR-010 depends on the open question Q8, yet the Readiness section treats it as ready.
+- **REV-004:** nothing says whether Enterprise accounts get the first-release self-service upgrades.
+- **REV-008:** the renewal dates in the sample data are already past, which also breaks proration for first-release upgrades.
+
+Separately, the frozen `requirements.md` notes don't match the frozen spec (scenario count, marker list, which FRs are Blocked). I recorded this in the review as an observation rather than a finding, because a finding's Location must be an FR, SC, Q or Scope.
+
+---
+
+## review.md
+
+```markdown
+# Fresh Review: Self-Service Subscription Management
+
+**Reviewed inputs**: `evidence/reviewed/spec.md`, `evidence/reviewed/clarifications.md`, `evidence/reviewed/requirements.md`, `evidence/reviewed/spec-review.md` (frozen draft), compared with `subscription-management-app/docs/feature-request.md`, `docs/stakeholder-notes.md`, `docs/billing-constraints.md` and `src/` (`types.ts`, `data/subscriptions.ts`, `services/subscriptionService.ts`, `App.tsx`).
+**Reviewer**: fresh agent session, 2026-11-30. No frozen file, spec, ledger, checklist or application code was modified.
+
+## Coverage
+
+All 45 CHK items in `spec-review.md` were evaluated: 20 Satisfied, 25 Gap, 0 Not applicable. Per-item reasons are in `checklist-results.json`. Every Gap points to a REV finding below. Unresolved policy decisions are treated as unresolved. A Satisfied item means the requirement is well formed, or that the uncertainty is honestly recorded with an owner. It never means a provisional assumption (Q1 to Q5, Q12 to Q18) has been approved.
+
+- **Authorization** (CHK001 to CHK006): The role matrix in FR-002, FR-003, FR-004 and FR-011 is mostly explicit, and viewers are read-only (FR-002, SC-004). Gaps:
+  - The billing-admin cancellation that waits for owner confirmation has an incomplete lifecycle (REV-001).
+  - Permission is re-checked only for FR-003 change types (REV-002).
+  - The `ownerRole` interpretation in Q14 is contradicted by the spec's own multi-user scenarios (REV-003).
+  - The first-release treatment of Enterprise accounts is undefined (REV-004).
+  - The support agent role is undefined (REV-005).
+- **Billing** (CHK007 to CHK014): The preview elements (FR-005) and the Finance/Support conflict (FR-007, Q2) are recorded well. Seat decreases are honestly left Open (FR-008, Q9). Gaps:
+  - FR-006's "immediately" conflicts with the provider's accept-then-finalize behaviour (REV-006).
+  - Preview invalidation is not testable (REV-007).
+  - The next renewal date is not defined, and past stored dates also affect first-release proration (REV-008).
+  - Proration is neither defined nor explicitly left to the provider (REV-009).
+  - FR-009 does not require the no-refund statement (REV-010).
+- **Pending changes** (CHK018 to CHK022): The blocked-second-attempt behaviour matches SC-005. The withdrawal rules in FR-011 are explicit and depend on the unverified provider capability in Q6. Gaps:
+  - FR-010 depends on Open Q8 but is neither Blocked nor Conditional (REV-011).
+  - The legacy free-text pending change (Northstar Clinic) is not addressed (REV-012).
+  - A race between two concurrent confirmations, and the provider conflict response, are uncovered (REV-013).
+- **Recovery** (CHK015 to CHK017, CHK023 to CHK028): The repeat paths in FR-014, the safe-message criteria in FR-015 and the FR-020 dependency on Open Q7 are recorded correctly. Gaps:
+  - The state model has no transition rules, and Rejected vs Failed is undefined (REV-014).
+  - It is undefined what makes two submissions the "same" confirmed change (REV-015).
+  - Support needs are unspecified (REV-005).
+  - The subscription state during retries conflicts with FR-006 (REV-006).
+- **Scope** (CHK029 to CHK032): Included, deferred and excluded work is consistent with FR-018 and the story priorities. Nothing in the feature request is left unaddressed. Gap: "directed to support" is not testable (REV-016).
+- **Measurability, boundaries, readiness** (CHK033 to CHK045):
+  - Every unblocked FR has a scenario.
+  - SC-001 is correctly left Open (Q11).
+  - The ledger statuses, citations (spot-checked line by line against the sources), Clarifications/Assumptions wording and NEEDS CLARIFICATION markers are consistent.
+  - Gaps: SC-004, SC-005 and SC-006 lack a measurement context (REV-017). No criterion covers scheduled-change accuracy (REV-018). Seat-count upper bounds are missing (REV-019). A mismatch between Readiness and the ledger (REV-011).
+- **Observation (no finding; outside the Location rules)**: The frozen built-in checklist `requirements.md` has notes that are out of date relative to the frozen spec:
+  - It counts 14 scenarios; the spec has 22.
+  - It lists markers in Scope, FR-007 and FR-018, which have none.
+  - It names FR-007, not FR-020, as Blocked.
+
+  Its checkbox states are not affected. The author should refresh these notes when revising.
+- **Readiness**: I agree with `Status: Needs decisions`. Six FRs are Blocked, nine are Conditional, 18 ledger questions are unconfirmed, and markers remain. Nothing in this review should be read as approval of Q1 to Q5 or Q12 to Q18.
+
+## Findings
+
+### REV-001: Billing-admin cancellation awaiting owner confirmation has an incomplete lifecycle
+- Severity: Blocking
+- Location: FR-004
+- Concern: FR-004 introduces a pre-submission "Awaiting owner confirmation" state (Key Entities; US4 scenarios 3 and 4). Several parts of its lifecycle are undefined:
+  - Whether it counts as the one pending change (FR-010) and whether it expires. These are recorded as Open in Q8.
+  - Whether the requesting billing admin, or another billing admin, may withdraw it before the owner responds. FR-011 covers only submitted, scheduled changes.
+  - What the owner sees when confirming: whether the FR-009 effective date, resulting price and no-refund statement apply at the owner's confirmation or the admin's request.
+  - What record remains after a decline.
+
+  This touches CHK001, CHK003, CHK018 and CHK020. The provisional Q1 rule is not approved, and Q8 must be decided before FR-004 can be tested end to end.
+
+### REV-002: Permission re-check is required only for FR-003 change types
+- Severity: Blocking
+- Location: FR-003
+- Concern: FR-003 requires permission to be re-checked at confirmation for upgrades, downgrades and seat changes only. No equivalent rule exists for:
+  - an owner confirming or declining a billing admin's cancellation (FR-004), including when the requesting admin has lost their role in the meantime
+  - a withdrawal (FR-011)
+  - an owner's direct cancellation
+
+  Cancellation is the most destructive action, yet it has the weakest re-check rule. The rule should state when authorization is evaluated for every action in the FR-002/FR-003/FR-004/FR-011 matrix (CHK004).
+
+### REV-003: The `ownerRole` interpretation conflicts with the spec's multi-user scenarios
+- Severity: Non-blocking
+- Location: Q14
+- Concern: The spec's requirements need several users with different roles on the same account:
+  - FR-004 and US4 scenario 3: a Northstar Clinic billing admin requests and an owner confirms.
+  - FR-011 and US4 scenario 8: two different billing admins.
+  - FR-013: support agents.
+
+  Q14 and the Assumptions section instead interpret the single `ownerRole` field as "the role of the person viewing" the account. That interpretation cannot represent these scenarios. The requirement should state that roles are held per user per account, and leave the data model to planning, rather than resting authorization on a reading of the source field (CHK002). Q14 stays an Assumption until the code owner confirms it.
+
+### REV-004: First-release behaviour for Enterprise accounts is undefined
+- Severity: Blocking
+- Location: FR-016
+- Concern: FR-016 is Blocked on Open Q10, but Scope and FR-018 do not say whether Enterprise accounts get first-release self-service upgrades and seat increases. Northstar Clinic is Enterprise (`src/data/subscriptions.ts:16`), and its pending change came from procurement. As written, the first release would let Enterprise accounts make immediate charged changes, which is exactly the decision Product says is undecided. The spec also does not relate any Enterprise approval to the FR-004 owner confirmation: is it before, after, or a replacement (CHK005)? Scope should either exclude Enterprise accounts from first-release self-service until Q10 is decided, or state that this exclusion is itself an open decision.
+
+### REV-005: The support agent role and its needs are not defined
+- Severity: Non-blocking
+- Location: FR-013
+- Concern: Several pieces of the support role are missing:
+  - FR-013 introduces support agents, but Key Entities lists only account owner, billing admin and viewer.
+  - The spec does not say whether agents may act on a change: withdraw it, retry it, or perform the deferred downgrade, seat-decrease and cancellation requests that FR-018 sends to them.
+  - Their authority relative to the FR-002 read-only rule is not defined.
+  - "History" is not defined. FR-012 describes per-change state only, and the Assumptions say no change history exists today.
+  - No detail beyond the customer's safe message (for example a reference to the provider outcome) is specified to help resolve a Failed or Rejected change (CHK006, CHK027).
+
+  Q17 is an unapproved Assumption.
+
+### REV-006: "Takes effect immediately" conflicts with Pending-until-final-result and with failure recovery
+- Severity: Blocking
+- Location: FR-006
+- Concern: The requirements disagree about when an upgrade takes effect:
+  - FR-006 and US1 scenario 2 say upgrades and seat increases take effect and are charged immediately once confirmed.
+  - The provider can accept a request and report the final result later (`billing-constraints.md:10`). FR-012 therefore shows such a change as Pending.
+  - FR-020 and US2 scenario 5 require the subscription to remain in its previous state ("seat count unchanged") when the change ends as Failed.
+
+  The spec never says whether new seats or plan features are available while the change is Pending, or whether an applied change is reverted on failure. FR-012 ("Pending until the provider reports a final result, then ... Failed") also contradicts FR-020, which keeps a change Pending after the provider has reported failure while retries run. The charge outcome on failure is Open (Q7). Without the subscription state during and after retries, neither CHK025 nor SC-002 can be tested.
+
+### REV-007: Preview invalidation conditions are not testable
+- Severity: Blocking
+- Location: FR-017
+- Concern: FR-017 depends on a preview being "no longer valid", but Key Entities defines this only as "the underlying price or account changes". The following are unspecified:
+  - which account changes count (seats, plan, role, renewal date, another user's change)
+  - whether a preview expires with time, even though a prorated amount depends on the charge date and drifts day to day
+  - whether the price check happens before the provider is called
+
+  Because SC-002 (charged amount equals preview in 100% of cases) is a first-release billing-safety criterion, the invalidation triggers must be explicit enough to write tests for (CHK008).
+
+### REV-008: "Next renewal date" is undefined, and past stored dates also affect first-release charges
+- Severity: Blocking
+- Location: Q24
+- Concern: Q24 confirms that all sample renewal dates (July to September 2026) are in the past. Its consequence, though, is limited to FR-009 ("cannot use a past effective date"). The spec does not define:
+  - how the next renewal date is derived for monthly and annual cadence
+  - what happens when the stored date is stale: compute the next term from cadence, refuse the change, or route to support
+
+  It also misses that FR-005 and FR-006 proration and charge date for first-release upgrades depend on the current term end. A prorated quote against a term that "ended" on 2026-09-15 (Helio Works) is undefined. The edge case is narrative only (CHK010, CHK039).
+
+### REV-009: Proration is neither defined nor explicitly left to the provider
+- Severity: Non-blocking
+- Location: FR-006
+- Concern: FR-005 and FR-006 require a "prorated amount" but never say how it is determined, or that it is deliberately the provider's quoted calculation (`billing-constraints.md:5`), with FR-017 then making the quote binding. Stating that the provider's quoted proration is authoritative would remove the ambiguity, for both monthly and annual cadence (CHK009). Finance approval (Q16) is still pending.
+
+### REV-010: FR-009 does not require the no-refund statement that scenarios expect
+- Severity: Non-blocking
+- Location: FR-009
+- Concern: The no-refund rule is required in some places but not others:
+  - FR-007 states that no refund or credit is issued for scheduled downgrades and cancellations.
+  - FR-009 lists only the effective date, resulting plan or seat count, and resulting recurring price.
+  - US4 scenario 6 expects a "statement that no refund is issued" for cancellation and cites FR-009.
+  - US4 scenario 5 (downgrade) checks only that nothing is refunded, not that the customer is told.
+
+  The customer-facing communication of the no-refund rule should be a requirement for both downgrades and cancellations, or explicitly limited (CHK011). Q2 remains an unapproved Finance assumption.
+
+### REV-011: FR-010 depends on Open Q8 but is neither Blocked nor Conditional
+- Severity: Blocking
+- Location: Q8
+- Concern: The spec's own edge case says that whether an awaiting-confirmation cancellation "counts as the account's one pending change, and so blocks other changes, is unresolved (FR-004, FR-010)". Q8's Requirements field lists only FR-004, and Readiness treats FR-010 as ready. Under the contract, a requirement supported by an unanswered question must be Blocked. Either FR-010 must be scoped to submitted and scheduled changes only, with the Q8 dependency stated, or Q8 must reference FR-010 and FR-010 must be Blocked (CHK041).
+
+### REV-012: The existing free-text pending change is not addressed
+- Severity: Non-blocking
+- Location: FR-010
+- Concern: Northstar Clinic already has `pendingChange: "seat increase requested by procurement"` (`src/data/subscriptions.ts:21`). The record has no requester, submission time, status or effective date. So:
+  - FR-012 cannot be satisfied for it: each state must include the requested change and the submission time.
+  - It is unknown whether it is a provider-side request or an internal note.
+  - Nothing says how it leaves the pending state. Under FR-010 it would block Northstar indefinitely, with no withdrawal path (FR-011 deferred) and no owner for resolving it (CHK021).
+
+### REV-013: Concurrent confirmations and the provider conflict response are not covered
+- Severity: Non-blocking
+- Location: FR-010
+- Concern: FR-010 blocks a new change "before it is submitted" only once a change is already pending. Two cases are not specified:
+  - Two authorized users preview and confirm at nearly the same time.
+  - The provider's conflict response (`billing-constraints.md:9`) still reaches the customer.
+
+  For example, it is unspecified whether the second user sees the first user's change, whether nothing is charged, and which state is recorded (CHK038).
+
+### REV-014: Change states lack transition rules, and Rejected vs Failed is undefined
+- Severity: Non-blocking
+- Location: FR-012
+- Concern: FR-012 names Pending, Completed, Rejected and Failed (plus Awaiting owner confirmation in Key Entities), but it does not define:
+  - the entry condition for each state
+  - the allowed transitions
+  - whether a scheduled change becomes Completed when the provider accepts the schedule or when it takes effect at renewal
+  - what is recorded for a withdrawn change or a declined cancellation
+  - how Rejected (for example, the provider refuses the request) differs from Failed (accepted, then failed), and what next step each gives the customer
+
+  Without these, customers and support agents may read the same state differently (CHK023, CHK024).
+
+### REV-015: What counts as the "same" confirmed change is undefined
+- Severity: Non-blocking
+- Location: FR-014
+- Concern: The term "request identity" is not used consistently or defined:
+  - FR-014 requires at most one change and charge per confirmed change, even when "retried, resubmitted or confirmed twice".
+  - FR-020 relies on the "original request identity".
+  - The term is explained only parenthetically, as "idempotency key", in the Clarifications section. Key Entities (Change request) does not define it.
+
+  The spec should say what makes a later submission the same confirmed change, as opposed to a new, legitimate identical change after the first Completed. For example: tied to one confirmed preview, or stable across page reloads. Otherwise FR-014 and SC-003 cannot be tested deterministically (CHK016).
+
+### REV-016: "Directed to support" is not testable
+- Severity: Non-blocking
+- Location: FR-018
+- Concern: FR-018 and US4 scenario 9 require customers who want a deferred action to be "directed to support", but the spec does not say what they must see. It could be a contact route, a message about what support will do, or whether the intended change is captured. A tester cannot tell pass from fail (CHK031). FR-018 itself remains Blocked on Q11, and the slice is unapproved (Q5).
+
+### REV-017: SC-004, SC-005 and SC-006 lack a measurement context
+- Severity: Non-blocking
+- Location: SC-005
+- Concern: Several success criteria have no measurement context:
+  - SC-005: "No account ever has more than one pending change" is unbounded in time and population, and names no test or monitoring context.
+  - SC-004: no context is stated.
+  - SC-006: the first clause ("every submitted change shows one of ...") has no context.
+
+  SC-002, SC-003 and SC-007 do name acceptance, retry or usability testing. SC-007 does not define the participant sample (CHK035).
+
+### REV-018: No success criterion covers scheduled-change accuracy
+- Severity: Non-blocking
+- Location: FR-009
+- Concern: No SC measures whether the effective date, resulting plan or seats, and resulting recurring price shown for a scheduled change (FR-009) match what the provider applies at renewal. The SCs also do not cite the FRs they verify, so traceability has to be inferred (CHK036). This matters before the deferred FR-007, FR-008 and FR-011 actions are released.
+
+### REV-019: Seat-count bounds are incomplete
+- Severity: Non-blocking
+- Location: FR-019
+- Concern: FR-019 covers non-whole, below-1 and unchanged counts. It sets no upper bound and no plan-specific minimum or maximum, both of which apply to first-release seat increases and to upgrades between plans. Q18 records the plan limits as unknown but gives no interim rule. Decreases below the seats in use remain Open (Q9, FR-008) (CHK037).
+```
+
+## reviewed-checklist.md
+
+```markdown
+# Specification Review Checklist: Self-Service Subscription Management
+
+**Purpose**: Unit tests for the requirements. These items check the quality of `spec.md` and its
+decision ledger `clarifications.md`: completeness, clarity, consistency, measurability and
+coverage. They do not test any implementation.
+**Created**: 2026-11-30
+**Feature**: [spec.md](../spec.md) · [clarifications.md](../clarifications.md)
+
+**Note**: This custom checklist is generated by the `/speckit-checklist` command based on feature context and requirements.
+**Review Ownership**: This checklist is a reviewer-owned requirements-quality review artifact. Mark an item `[x]` only when the reviewer determines the requirements-quality criterion is satisfied.
+**Marker Semantics**: `[x]` means the criterion has been reviewed and satisfied for requirements quality. It does not mean implementation work is complete.
+
+## Authorization & Permissions
+
+- [ ] CHK001 - Are the allowed actions specified for each role (account owner, billing admin, viewer), covering every change type: upgrade, downgrade, seat change, cancellation, withdrawal and owner confirmation? [Completeness, Spec §FR-002, §FR-003, §FR-004, §FR-011]
+- [ ] CHK002 - Is it clear whether the role recorded on an account belongs to the viewing user or to the account, and does that interpretation hold up when an account has several users? [Clarity, Assumption, Q14]
+- [ ] CHK003 - Is the owner-confirmation flow for a cancellation requested by a billing admin fully specified? This includes the state while it waits, the decline outcome, expiry, and whether it blocks other changes. [Completeness, Spec §FR-004, Q1, Q8]
+- [ ] CHK004 - Do the requirements state when permission is re-checked for every change type, not only those in FR-003? This includes cancellation confirmation and withdrawal. [Consistency, Spec §FR-003, §FR-004, §FR-011]
+- [ ] CHK005 - Does the spec define who, if anyone, approves changes on Enterprise accounts, and how that approval relates to owner confirmation of a cancellation? [Gap, Spec §FR-016, Q10, Q1]
+- [ ] CHK006 - Is the scope of what support agents may see, and whether they may act, defined without conflicting with the viewer read-only rule? [Clarity, Spec §FR-013, §FR-002, Q17]
+
+## Billing: Preview, Proration, Timing & Refunds
+
+- [x] CHK007 - Does the preview requirement list every element a customer sees before confirming a charged change (prorated amount, charge date, resulting recurring price), and is "price impact" defined consistently with the Finance note? [Completeness, Spec §FR-005, Q15]
+- [ ] CHK008 - Are the conditions that make a preview "no longer valid" stated explicitly enough to test? [Clarity, Spec §FR-017, Key Entities: Price preview]
+- [ ] CHK009 - Is proration defined, or deliberately left to the provider, for upgrades and for seat increases? Is it consistent between FR-005 and FR-006? [Clarity, Spec §FR-005, §FR-006, Q16]
+- [ ] CHK010 - Is "next renewal date" defined unambiguously for both monthly and annual billing, including stored renewal dates that are already in the past? [Clarity, Edge Case, Spec §FR-007, §FR-009, Q24]
+- [ ] CHK011 - Is the no-refund rule for scheduled downgrades and cancellations stated in a way the customer-facing preview must communicate? [Completeness, Spec §FR-007, §FR-009, Q2]
+- [x] CHK012 - Is the unresolved Finance/Support conflict about immediate downgrades and cancellations recorded visibly, rather than settled silently by the provisional assumption? [Conflict, Spec §FR-007, Q2]
+- [x] CHK013 - Is the treatment of seat decreases (timing, and reduction below seats in use) recorded as an open decision with an owner, rather than inferred from downgrade timing? [Gap, Spec §FR-008, Q9]
+- [x] CHK014 - Does the spec define what a preview shows for changes that do not charge immediately, and is that consistent with the charged-change preview? [Consistency, Spec §FR-005, §FR-009]
+
+## Duplicate Charges & Idempotency
+
+- [x] CHK015 - Is "at most one change and at most one charge" defined for every repeat path: double confirmation, retry after timeout, resubmission and automatic retry? [Completeness, Spec §FR-014, §FR-020, Q22]
+- [ ] CHK016 - Is the term "request identity" defined once and used consistently wherever duplicate protection is required? [Clarity, Consistency, Spec §FR-014, §FR-020]
+- [x] CHK017 - Are the open provider questions that FR-020 depends on recorded with an owner and next step, and is FR-020 accordingly prevented from being treated as ready? These are whether a failed result can include a charge and how same-key retries behave. [Dependency, Spec §FR-020, Q7, Readiness]
+
+## Pending Changes & Conflicts
+
+- [ ] CHK018 - Is the one-pending-change rule specified for every kind of pending item? This covers scheduled changes, changes awaiting the provider's final result, and cancellations awaiting owner confirmation. [Completeness, Spec §FR-010, §FR-004, Q8, Q20]
+- [x] CHK019 - Does the spec define what a user sees when a second change is blocked, and does that match SC-005? [Consistency, Spec §FR-010, SC-005]
+- [ ] CHK020 - Are the withdrawal rules defined: who may withdraw, which states can be withdrawn, and what happens after withdrawal? Is the dependency on unverified provider withdrawal support explicit? [Completeness, Dependency, Spec §FR-011, Q3, Q6]
+- [ ] CHK021 - Is the existing free-text pending change in current data, such as a "requested by procurement" request, addressed in requirements? Can it be shown, blocked against or withdrawn under FR-010 and FR-011? [Gap, Spec §FR-010, §FR-011, Q10, Q20]
+- [x] CHK022 - Is the "downgrade scheduled, then upgrade wanted before renewal" scenario resolved in requirements, or explicitly left open? [Coverage, Edge Case, Spec §FR-010, §FR-011]
+
+## Recovery & Error Handling
+
+- [ ] CHK023 - Are the change states (Pending, Completed, Rejected, Failed, and Awaiting owner confirmation) defined with clear entry conditions and allowed transitions? [Clarity, Spec §FR-012, Key Entities: Change request, Q21]
+- [ ] CHK024 - Is the difference between "Rejected" and "Failed" defined clearly enough that customers and support agents interpret it the same way? [Ambiguity, Spec §FR-012, Q21]
+- [ ] CHK025 - For an accepted-then-failed change, does the spec define the subscription state, the customer message and any charge outcome, both during retries and after they are exhausted? [Completeness, Recovery, Spec §FR-020, Q4, Q7]
+- [x] CHK026 - Is "safe customer message" specified with criteria a reviewer can objectively apply: no provider internals, what happened, and what to do next? [Measurability, Spec §FR-015, SC-006, Q23]
+- [ ] CHK027 - Are support-visibility requirements specific about what history and detail agents need to resolve a failed or rejected change? [Clarity, Spec §FR-013, §FR-015, Q17]
+- [x] CHK028 - Is the customer notification channel for final outcomes intentionally limited to viewing the account, and is that assumption recorded as such? [Assumption, Spec §Assumptions, §FR-012]
+
+## Scope & First-Release Slice
+
+- [x] CHK029 - Are the included, deferred and excluded actions in Scope consistent with FR-018 and with the user stories' priorities? [Consistency, Scope, Spec §FR-018]
+- [x] CHK030 - Is it clear which acceptance scenarios and requirements apply to the first release and which describe deferred behaviour? [Clarity, Scope, Spec §FR-018, User Story 4]
+- [ ] CHK031 - Does the spec define what "directed to support" means for deferred actions, clearly enough to be testable? [Clarity, Spec §FR-018]
+- [x] CHK032 - Are the explicit exclusions (cadence switching, catalog and price edits, payment methods, invoices, refund processing) complete relative to the feature request, with nothing requested left unaddressed? [Completeness, Scope]
+
+## Acceptance Criteria & Success Measurability
+
+- [x] CHK033 - Does every requirement that is not Blocked have at least one Given/When/Then scenario that cites it, with an observable outcome? [Coverage, Traceability, Spec §User Scenarios & Testing, Readiness]
+- [x] CHK034 - Is SC-001 (support-ticket reduction) measurable, or is its missing target, baseline and window recorded as an open decision with an owner? [Measurability, SC-001, Q11]
+- [ ] CHK035 - Are SC-002 through SC-007 each objectively verifiable, with a defined population, threshold and measurement context such as acceptance testing or usability testing? [Measurability, SC-002, SC-003, SC-004, SC-005, SC-006, SC-007]
+- [ ] CHK036 - Does each success criterion trace to at least one functional requirement, and is there a criterion for scheduled-change accuracy (effective date and resulting price)? [Traceability, Gap, SC-002, Spec §FR-009]
+
+## Boundary & Failure Coverage
+
+- [ ] CHK037 - Are seat-count boundaries fully specified: zero, non-whole, unchanged, plan minimums and maximums, and decreases below seats in use? [Edge Case, Spec §FR-019, §FR-008, Q18, Q9]
+- [ ] CHK038 - Are mid-flow changes covered by requirements: a role change between preview and confirmation, a price change, and a concurrent change by another user? [Coverage, Edge Case, Spec §FR-003, §FR-017, §FR-010]
+- [ ] CHK039 - Are the edge cases listed in the spec each backed by a requirement or an explicitly open decision, rather than only by narrative text? [Traceability, Spec §Edge Cases]
+
+## Decision Ledger, Consistency & Readiness
+
+- [x] CHK040 - Does each ledger entry's Status (Confirmed, Assumption or Open) match its evidence? Are Confirmed entries limited to verified repository facts, and are no unapproved notes or engineer proposals presented as approved policy? [Consistency, Assumption, Q1-Q24]
+- [ ] CHK041 - Do the spec's Readiness lists match the ledger? Every FR that depends on an Open question should be Blocked, and every FR that depends on an Assumption should be Conditional or Blocked. [Consistency, Readiness, Q1-Q24]
+- [x] CHK042 - Are the native Clarifications section, the Assumptions section and the ledger consistent in wording and attribution for the five session answers? [Consistency, Spec §Clarifications, §Assumptions, Q1-Q5]
+- [x] CHK043 - Do the ledger's evidence citations (file paths and line numbers) support the claims they are attached to? [Traceability, Q1-Q24]
+- [x] CHK044 - Are all remaining [NEEDS CLARIFICATION] markers matched by Open ledger entries, and is the overall status "Needs decisions" justified by them? [Consistency, Readiness, Spec §FR-004, §FR-008, §FR-011, §FR-016, §FR-020, SC-001]
+- [x] CHK045 - Is the spec free of implementation detail (technologies, data structures, provider APIs) beyond the verified provider capabilities it needs to cite? [Clarity, Spec §Requirements, §Assumptions]
+
+## Notes
+
+- Mark items `[x]` only after review confirms the requirement-quality criterion is satisfied
+- Leave items unchecked when they still require clarification, correction, or reviewer evaluation
+- `/speckit-implement` reads checklist checkbox state as a gate and must not modify markers
+- `checklists/requirements.md` has a separate built-in lifecycle maintained by `/speckit-specify` and `/speckit-clarify`
+- This checklist was generated for a separate fresh-agent review. The authoring session has not evaluated any item.
+- Fresh-agent review (2026-11-30): 20 items Satisfied ([x]), 25 items Gap, 0 Not applicable. Per-item reasons are in `checklist-results.json`; gaps map to REV findings in `review.md`. A checked item means the requirements-quality criterion is met, not that any open policy decision is approved.
+- Each item's references point to the spec (§FR-###, SC-###, Scope) or the ledger (Q#) for the reviewer to assess; they are not pre-judged results.
+- Items are numbered sequentially for easy reference
+```
+
+## checklist-results.json
+
+```json
+{
+  "items": [
+    { "id": "CHK001", "status": "Gap", "reason": "FR-002, FR-003, FR-004 and FR-011 define most role/action pairs, but withdrawal of a cancellation awaiting owner confirmation and any support-agent action rights are unspecified.", "references": ["FR-002", "FR-003", "FR-004", "FR-011", "FR-013"], "finding": "REV-001" },
+    { "id": "CHK002", "status": "Gap", "reason": "Q14 interprets the single ownerRole field as the viewing user's role, but FR-004, FR-011 and US4 scenarios 3 and 8 require several users with different roles per account; the per-user role requirement is not stated as such.", "references": ["Q14", "FR-002", "FR-003", "FR-004", "FR-011"], "finding": "REV-003" },
+    { "id": "CHK003", "status": "Gap", "reason": "Waiting state and decline outcome are specified, but expiry and whether it blocks other changes are Open (Q8), and requester withdrawal and what the owner sees on confirmation are undefined.", "references": ["FR-004", "Q1", "Q8"], "finding": "REV-001" },
+    { "id": "CHK004", "status": "Gap", "reason": "Only FR-003 requires a permission re-check at confirmation; owner confirmation or decline of a cancellation, direct cancellation and withdrawal have no re-check rule.", "references": ["FR-003", "FR-004", "FR-011"], "finding": "REV-002" },
+    { "id": "CHK005", "status": "Gap", "reason": "Enterprise approval is Open (Q10, FR-016 Blocked), and the spec neither excludes Enterprise accounts from first-release self-service nor relates approval to owner confirmation.", "references": ["FR-016", "Q10", "Q1", "FR-018", "Scope"], "finding": "REV-004" },
+    { "id": "CHK006", "status": "Gap", "reason": "FR-013 grants support agents visibility, but the role is absent from Key Entities and whether agents may act (including on deferred actions routed to them) is undefined.", "references": ["FR-013", "FR-002", "FR-018", "Q17"], "finding": "REV-005" },
+    { "id": "CHK007", "status": "Satisfied", "reason": "FR-005 lists prorated amount, charge date and resulting recurring price, which concretely defines the Finance note's 'price impact'; Q15 records it as an unapproved Assumption.", "references": ["FR-005", "Q15"] },
+    { "id": "CHK008", "status": "Gap", "reason": "Invalidity is defined only as 'the underlying price or account changes'; which account changes count, time-based expiry and proration drift are unspecified, so FR-017 is not testable.", "references": ["FR-017", "SC-002"], "finding": "REV-007" },
+    { "id": "CHK009", "status": "Gap", "reason": "FR-005 and FR-006 use 'prorated amount' consistently, but proration is neither defined nor explicitly delegated to the provider's quoted calculation.", "references": ["FR-005", "FR-006", "Q16"], "finding": "REV-009" },
+    { "id": "CHK010", "status": "Gap", "reason": "How the next renewal date is derived per monthly or annual cadence, and what happens when the stored date is past, is undefined; Q24's consequence also ignores the impact on first-release proration (FR-005, FR-006).", "references": ["Q24", "FR-007", "FR-009", "FR-005"], "finding": "REV-008" },
+    { "id": "CHK011", "status": "Gap", "reason": "FR-007 states no refund, but FR-009's required disclosures omit it; US4 scenario 6 expects a no-refund statement citing FR-009, and the downgrade scenario does not.", "references": ["FR-007", "FR-009", "Q2"], "finding": "REV-010" },
+    { "id": "CHK012", "status": "Satisfied", "reason": "FR-007, Q2, the native Clarifications and an Edge Case all state the Finance/Support conflict is unresolved and that the renewal-date timing is a provisional, unapproved assumption.", "references": ["FR-007", "Q2"] },
+    { "id": "CHK013", "status": "Satisfied", "reason": "FR-008 keeps a NEEDS CLARIFICATION marker and Q9 is Open with Finance and Product owners and a next step; it is not inferred from downgrade timing.", "references": ["FR-008", "Q9"] },
+    { "id": "CHK014", "status": "Satisfied", "reason": "FR-009 defines the non-charging preview (effective date, resulting plan or seats, resulting recurring price), consistent with FR-005 through the shared resulting recurring price and the Key Entities preview definition.", "references": ["FR-005", "FR-009"] },
+    { "id": "CHK015", "status": "Satisfied", "reason": "FR-014 covers retry, resubmission and double confirmation; FR-020 covers automatic retry; US2 scenarios 3 and 5 test them. Unknown provider behaviour is tracked separately as Open Q7.", "references": ["FR-014", "FR-020", "Q22", "Q7"] },
+    { "id": "CHK016", "status": "Gap", "reason": "'Request identity' appears only in FR-020 and parenthetically in Clarifications; it is not defined in Key Entities, and what makes a later submission the same confirmed change is undefined.", "references": ["FR-014", "FR-020"], "finding": "REV-015" },
+    { "id": "CHK017", "status": "Satisfied", "reason": "Q7 is Open with the billing integration owner and a next step, FR-020 carries a marker, and Readiness lists FR-020 as Blocked.", "references": ["FR-020", "Q7"] },
+    { "id": "CHK018", "status": "Gap", "reason": "Scheduled and provider-pending changes count toward FR-010, but whether a cancellation awaiting owner confirmation counts is Open (Q8).", "references": ["FR-010", "FR-004", "Q8", "Q20"], "finding": "REV-001" },
+    { "id": "CHK019", "status": "Satisfied", "reason": "FR-010 requires showing the existing pending change when a second change is blocked, matching SC-005, and US2 scenario 6 tests it.", "references": ["FR-010", "SC-005"] },
+    { "id": "CHK020", "status": "Gap", "reason": "FR-011 defines who may withdraw, the scheduled versus awaiting-provider states and the post-withdrawal outcome, with the Q6 dependency explicit; withdrawal of a cancellation awaiting owner confirmation is not covered.", "references": ["FR-011", "Q3", "Q6", "FR-004"], "finding": "REV-001" },
+    { "id": "CHK021", "status": "Gap", "reason": "The Northstar free-text pending change appears only as an edge-case example; it lacks requester, time and status for FR-012, and no requirement says how it is resolved or withdrawn.", "references": ["FR-010", "FR-011", "FR-012", "Q20"], "finding": "REV-012" },
+    { "id": "CHK022", "status": "Satisfied", "reason": "FR-010 blocks the upgrade while a downgrade is scheduled, and FR-011 (no one-step replace; withdraw, then request) resolves the path, which stays dependent on Open Q6.", "references": ["FR-010", "FR-011", "Q6"] },
+    { "id": "CHK023", "status": "Gap", "reason": "States are named, but entry conditions and transitions are not defined, including when a scheduled change becomes Completed and what is recorded for withdrawn or declined changes; FR-012 also conflicts with FR-020 on Pending after a reported failure.", "references": ["FR-012", "FR-020", "FR-004", "Q21"], "finding": "REV-014" },
+    { "id": "CHK024", "status": "Gap", "reason": "Rejected and Failed are never distinguished, and no state-specific next step is defined.", "references": ["FR-012", "Q21"], "finding": "REV-014" },
+    { "id": "CHK025", "status": "Gap", "reason": "The message (FR-015) and post-exhaustion state are defined, but whether the change is in effect during Pending retries conflicts with FR-006's immediate effect, and the charge outcome is Open (Q7).", "references": ["FR-020", "FR-006", "FR-012", "Q4", "Q7"], "finding": "REV-006" },
+    { "id": "CHK026", "status": "Satisfied", "reason": "FR-015 and SC-006 give three objective checks (no provider internals, states what happened, states next step), and US2 scenario 4 tests them.", "references": ["FR-015", "SC-006", "Q23"] },
+    { "id": "CHK027", "status": "Gap", "reason": "FR-013 says 'same state and history' but history is undefined and no extra diagnostic detail for resolving Failed or Rejected changes is specified.", "references": ["FR-013", "FR-015", "Q17"], "finding": "REV-005" },
+    { "id": "CHK028", "status": "Satisfied", "reason": "The Assumptions section explicitly records that outcomes are learned by viewing the account and that no other notification channel is assumed.", "references": ["FR-012"] },
+    { "id": "CHK029", "status": "Satisfied", "reason": "Scope's included, deferred (FR-004, FR-007, FR-008, FR-011) and excluded lists match FR-018 and Q5, and User Story 4 is P3 and marked outside the first release.", "references": ["Scope", "FR-018", "Q5"] },
+    { "id": "CHK030", "status": "Satisfied", "reason": "Scope names the deferred FRs, User Story 4 states it is outside the first release, and its first-release scenario 9 is explicitly labelled 'Given the first release'.", "references": ["Scope", "FR-018"] },
+    { "id": "CHK031", "status": "Gap", "reason": "FR-018 and US4 scenario 9 do not say what the customer must see or receive when directed to support, so pass or fail cannot be judged.", "references": ["FR-018"], "finding": "REV-016" },
+    { "id": "CHK032", "status": "Satisfied", "reason": "All four requested actions from the feature request are included or deferred, and the exclusions cover the adjacent billing work; nothing requested is unaddressed.", "references": ["Scope", "Q5"] },
+    { "id": "CHK033", "status": "Satisfied", "reason": "Every unblocked FR (FR-001, 002, 003, 005, 006, 007, 009, 010, 012, 013, 014, 015, 017, 019) is cited by at least one Given/When/Then scenario with an observable outcome.", "references": ["FR-001", "FR-002", "FR-003", "FR-005", "FR-006", "FR-007", "FR-009", "FR-010", "FR-012", "FR-013", "FR-014", "FR-015", "FR-017", "FR-019"] },
+    { "id": "CHK034", "status": "Satisfied", "reason": "SC-001 keeps a NEEDS CLARIFICATION marker, and Q11 is Open with Product and Support owners and a next step.", "references": ["SC-001", "Q11"] },
+    { "id": "CHK035", "status": "Gap", "reason": "SC-002, SC-003 and SC-007 name a context and threshold; SC-005 ('ever'), SC-004 and the first clause of SC-006 have no measurement context, and SC-007 has no sample definition.", "references": ["SC-004", "SC-005", "SC-006", "SC-007"], "finding": "REV-017" },
+    { "id": "CHK036", "status": "Gap", "reason": "SCs trace to FRs only by inference (none cite FRs), and no criterion measures scheduled-change accuracy for FR-009.", "references": ["SC-002", "FR-009"], "finding": "REV-018" },
+    { "id": "CHK037", "status": "Gap", "reason": "FR-019 covers zero, non-whole and unchanged counts, but there is no upper bound or plan minimum or maximum (Q18 unknown), and decreases below seats in use are Open (Q9).", "references": ["FR-019", "FR-008", "Q18", "Q9"], "finding": "REV-019" },
+    { "id": "CHK038", "status": "Gap", "reason": "Role change (FR-003) and price change (FR-017) are covered; a concurrent confirmation by another user and the provider conflict response are not.", "references": ["FR-003", "FR-017", "FR-010"], "finding": "REV-013" },
+    { "id": "CHK039", "status": "Gap", "reason": "Most edge cases map to an FR or an Open question, but the past-renewal-date case is only narrative: FR-009 forbids past dates without saying what happens instead.", "references": ["FR-009", "Q24"], "finding": "REV-008" },
+    { "id": "CHK040", "status": "Satisfied", "reason": "Confirmed entries Q19 to Q24 rest on code and verified billing constraints; engineer proposals (Q1 to Q5) and stakeholder-note drafts (Q12 to Q18) are Assumption with an Authority stating they are not approved; Q6 to Q11 are Open.", "references": ["Q1", "Q5", "Q12", "Q18", "Q19", "Q24"] },
+    { "id": "CHK041", "status": "Gap", "reason": "The Blocked and Conditional lists match each FR's traced questions, but FR-010 is affected by Open Q8 (per the spec's own edge case) while Q8 lists only FR-004 and FR-010 is treated as ready.", "references": ["Q8", "FR-010", "FR-004"], "finding": "REV-011" },
+    { "id": "CHK042", "status": "Satisfied", "reason": "For Q1 to Q5, the native Clarifications, the Assumptions bullets and the ledger agree in substance and attribute every answer to the learner acting as engineer, pending the named approver.", "references": ["Q1", "Q2", "Q3", "Q4", "Q5"] },
+    { "id": "CHK043", "status": "Satisfied", "reason": "Spot-checks of every cited path and line in stakeholder-notes.md, billing-constraints.md, feature-request.md, types.ts, subscriptions.ts, subscriptionService.ts and App.tsx support the attached claims (App.tsx:28 is the displayed value adjacent to the 'Owner role' label).", "references": ["Q1", "Q10", "Q14", "Q24"] },
+    { "id": "CHK044", "status": "Satisfied", "reason": "Markers in FR-004, FR-008, FR-011, FR-016, FR-020 and SC-001 match Open Q8, Q9, Q6, Q10, Q7 and Q11, and 'Needs decisions' is justified.", "references": ["FR-004", "FR-008", "FR-011", "FR-016", "FR-020", "SC-001", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11"] },
+    { "id": "CHK045", "status": "Satisfied", "reason": "Requirements use outcome language; 'request identity' and provider references cite verified capabilities, and the ownerRole field name appears only as evidence in Assumptions.", "references": ["FR-014", "FR-020", "Q14"] }
+  ]
+}
+```
+[result] session_id=3875061a-994f-4bd3-99b5-911ea2d0c3a7 subtype=success is_error=false num_turns=16 duration_ms=456577 total_cost_usd=1.9809108000000002

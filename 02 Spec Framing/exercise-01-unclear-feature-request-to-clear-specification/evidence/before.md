@@ -20,32 +20,32 @@
 The request (`subscription-management-app/docs/feature-request.md:3`), "Allow users to manage their subscriptions", gives no acceptance criteria. Line 7 says that "No acceptance criteria or final decisions have been approved". The gaps below are grouped by the five contract categories.
 
 **Authorization**
-- Product wants account owners **and** billing admins to manage plans (`stakeholder-notes.md:14`).
-- Security says viewers stay read-only (`:32`), but it's unclear whether every billing admin may cancel, or only the account owner (`:33`).
-- An enterprise approval workflow "has not been decided" (`:15`).
+- Product wants account owners **and** billing admins to manage plans (`stakeholder-notes.md:7`).
+- Security says viewers stay read-only (`:25`), but it's unclear whether every billing admin may cancel, or only the account owner (`:26`).
+- An enterprise approval workflow "has not been decided" (`:8`).
 - The code models only the three roles, `account_owner | billing_admin | viewer` (`src/types.ts:3`), and has no permission logic. `getRenewalRisk` labels a viewer as "permission unclear" (`src/services/subscriptionService.ts:10`).
 
 **Billing**
-- Finance wants upgrades and seat increases charged immediately with proration (`stakeholder-notes.md:20`), and downgrades and cancellations at renewal (`:21`).
-- Support reports that some customers expect them to happen immediately (`:26`). That conflicts with Finance, and no one has approved either view.
-- The provider can preview prices (`billing-constraints.md:3`) and apply changes immediately or at the end of the term (`:4-5`). It can't automatically refund immediate cancellations (`:6`).
-- Duplicate charges are possible when a retry doesn't reuse the idempotency key (`:9`).
+- Finance wants upgrades and seat increases charged immediately with proration (`stakeholder-notes.md:13`), and downgrades and cancellations at renewal (`:14`).
+- Support reports that some customers expect them to happen immediately (`:19`). That conflicts with Finance, and no one has approved either view.
+- The provider can preview prices (`billing-constraints.md:5`) and apply changes immediately or at the end of the term (`:6-7`). It can't automatically refund immediate cancellations (`:8`).
+- Duplicate charges are possible when a retry doesn't reuse the idempotency key (`:11`).
 
 **Pending changes**
-- Only one pending request is allowed per account, and a second one returns a conflict (`billing-constraints.md:7`).
-- Support wants no accidental conflicting second request (`stakeholder-notes.md:28`).
+- Only one pending request is allowed per account, and a second one returns a conflict (`billing-constraints.md:9`).
+- Support wants no accidental conflicting second request (`stakeholder-notes.md:21`).
 - The data model has one free-text `pendingChange?: string` (`src/types.ts:13`), and sample account ACCT-1188 has a pending seat increase (`src/data/subscriptions.ts`).
 - Nothing defines what happens when someone tries a second change: whether it's blocked, queued, or replaces the first.
 
 **Recovery**
-- A request can be accepted before its final result arrives by webhook (`billing-constraints.md:8`).
-- Provider errors contain internal details and must be translated into safe messages (`:10`, `stakeholder-notes.md:34`).
-- Support needs clear pending, rejected and failed states (`:27`).
+- A request can be accepted before its final result arrives by webhook (`billing-constraints.md:10`).
+- Provider errors contain internal details and must be translated into safe messages (`:12`, `stakeholder-notes.md:27`).
+- Support needs clear pending, rejected and failed states (`:20`).
 - Nothing defines retry behaviour, timeouts, or how a customer learns of a failure that happens after submission.
 
 **Scope**
 - The request lists upgrades, downgrades, cancellations and seat changes (`feature-request.md:5`).
-- Product says the first release should "feel complete" even if some actions stay out of scope (`stakeholder-notes.md:16`).
+- Product says the first release should "feel complete" even if some actions stay out of scope (`stakeholder-notes.md:9`).
 - Nothing says which actions are in the first release.
 - The UI is read-only today. `src/App.tsx:10` says "The management workflow is intentionally unspecified".
 
